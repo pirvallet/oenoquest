@@ -44,6 +44,21 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await shot('06-savoie');
   await page.click('#ovBack');
 
+  // Le cours : sommaire, toutes les pages, un lien vers une fiche, puis l'exercice
+  await page.click('#tabs [data-t="jeux"]');
+  await page.click('#coursBtn');
+  await shot('07-cours-sommaire');
+  await page.click('#cPage [data-go="0"]');
+  await shot('08-cours-page1');
+  const nPages = await page.evaluate(() => COURS.length);
+  for (let k = 1; k < nPages; k++) { await page.click('#cPage .cnav .btn:last-child'); if (k === 7) await shot('09-cours-methode'); }
+  if (await page.evaluate(() => coursK) !== nPages - 1) throw new Error('le cours ne va pas jusqu\'au bout');
+  await page.click('#cPage [data-fa]'); await page.click('#sheet .close');
+  await page.click('#cQuit');
+  await page.click('#coursBtn'); await page.click('#cPage [data-k="2"]'); await page.click('#cPage [data-ex]');
+  if (!(await page.isVisible('#game'))) throw new Error('l\'exercice du cours ne se lance pas');
+  await page.click('#quit');
+
   // Joue une partie complète d'un mode. step(page) répond à une question.
   async function play(mode, step, name) {
     await page.click('#tabs [data-t="jeux"]');

@@ -143,6 +143,18 @@ button.chip:disabled{opacity:.4}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px} .pair .col{display:flex;flex-direction:column;gap:8px}
 .pair .opt{padding:12px;font-size:14px;min-height:52px} .opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin-bottom:8px} .chain .chip.ok{background:#eaf4ee;color:var(--ok)} .chain .chip.ko{background:#fbeceb;color:var(--ko)}
+/* Le cours */
+.schema{background:var(--tint);border-radius:16px;padding:18px 12px;margin-top:16px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px}
+.node{padding:9px 14px;border:1px solid #e6d6cb;border-radius:10px;background:var(--bg);font-size:13.5px;text-align:center;max-width:290px;line-height:1.35}
+.node.hi{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.fork{display:flex;gap:8px;justify-content:center;flex-wrap:wrap} .fork .node{max-width:150px}
+.arrow{color:var(--muted);font-size:15px;line-height:1}
+.schema svg text{font-family:Inter,sans-serif;font-size:11.5px;fill:var(--ink)} .schema svg text.m{fill:var(--muted);font-size:10.5px}
+.ess{padding-left:18px;margin:0;display:flex;flex-direction:column;gap:9px;line-height:1.5;font-size:15px}
+.cnav{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px;border-top:1px solid var(--line)}
+.cnav .btn{flex:1}
+.mode.cours{background:var(--tint);border-color:transparent}
 .fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line);animation:in .25s ease}
 .fb .v{font-weight:600;margin-bottom:4px} .fb .v.ok{color:var(--ok)} .fb .v.ko{color:var(--ko)}
 .fb p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -218,6 +230,7 @@ button.chip:disabled{opacity:.4}
   <div class="eyebrow">Choisis ton terrain</div>
   <h1>Jeux</h1>
   <div class="seg" id="jeuReg" style="margin-top:16px"></div>
+  <button class="mode cours" id="coursBtn" style="margin-bottom:8px"></button>
   <div class="list" id="modes"></div>
 </section>
 
@@ -231,6 +244,12 @@ button.chip:disabled{opacity:.4}
   <div class="list" id="anecList"></div>
   <div class="section-t">De la vigne au verre</div>
   <div class="list" id="vinList"></div>
+</section>
+
+<!-- ========== COURS ========== -->
+<section id="cours" class="hidden">
+  <div class="ghead"><button class="x" id="cQuit" aria-label="Fermer le cours"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="cBar"></i></div><span class="n" id="cN"></span></div>
+  <div id="cPage"></div>
 </section>
 
 <!-- ========== PARTIE ========== -->
@@ -299,7 +318,7 @@ const REGIONS = DB.regions, ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps,
 const REGS = DB.regionales, QUIZ = DB.quiz; // appellations régionales (sans commune) et questions sur les crus et classements
 const RABY = Object.fromEntries(REGS.map(a=>[a.id,a]));
 const lc = t => t[0].toLowerCase()+t.slice(1); // « Melon de Bourgogne » → « melon de Bourgogne »
-const MYTHES = DB.mythes;
+const MYTHES = DB.mythes, COURS = DB.cours;
 const FAMS = DB.fams, FBYI = Object.fromEntries(FAMS.map(x=>[x.id,x])); // familles d'arômes
 const RBY = Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
@@ -492,7 +511,7 @@ function drawFrance(el, tap){
 
 /* =================== NAVIGATION =================== */
 let tab='carte', regionOpen=null, zoneOpen=null;
-function show(id){ for(const s of ['carte','jeux','carnet','game','end']) $(s).classList.toggle('hidden', s!==id); $('tabs').classList.toggle('hidden', id==='game'); window.scrollTo(0,0); }
+function show(id){ for(const s of ['carte','jeux','carnet','game','end','cours']) $(s).classList.toggle('hidden', s!==id); $('tabs').classList.toggle('hidden', id==='game'||id==='cours'); window.scrollTo(0,0); }
 function goTab(t){ tab=t; [...$('tabs').querySelectorAll('button')].forEach(b=>b.classList.toggle('on', b.dataset.t===t)); show(t); renderAll(); }
 $('tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goTab(b.dataset.t); });
 
@@ -514,9 +533,9 @@ function renderRegion(){
   $('ovBar').style.width=(100*n/as.length)+'%'; $('ovCount').textContent=`${n} / ${as.length} appellations`;
   drawGeo($('ovMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'zones', tap:c=>{ zoneOpen=COMM_APPS[c][0].zone; renderCarte(); }, tapZone:z=>{ zoneOpen=z; renderCarte(); }});
   const rg=REGS.filter(a=>a.region===r.id);
-  $('ovRegs').innerHTML=rg.length?`<div class="section-t">Appellations régionales</div><p class="muted" style="font-size:13px;margin:-4px 0 10px;line-height:1.45">Elles couvrent toute la région ou presque : elles ne sont pas sur la carte.</p><div class="chips">${rg.map(a=>`<button class="chip" data-ra="${a.id}">${esc(a.nom)}</button>`).join('')}</div>`:'';
+  $('ovRegs').innerHTML=coursChips(COURS.filter(p=>p.region===r.id)) + (rg.length?`<div class="section-t">Appellations régionales</div><p class="muted" style="font-size:13px;margin:-4px 0 10px;line-height:1.45">Elles couvrent toute la région ou presque : elles ne sont pas sur la carte.</p><div class="chips">${rg.map(a=>`<button class="chip" data-ra="${a.id}">${esc(a.nom)}</button>`).join('')}</div>`:'');
 }
-$('ovRegs').addEventListener('click', e=>{ const b=e.target.closest('[data-ra]'); if(b) ficheReg(RABY[b.dataset.ra]); });
+$('ovRegs').addEventListener('click', e=>{ const b=e.target.closest('[data-ra]'); if(b) return ficheReg(RABY[b.dataset.ra]); const p=e.target.closest('[data-cp]'); if(p) openCours(+p.dataset.cp); });
 function renderZone(){
   const z=ZBY[zoneOpen], as=APPS.filter(a=>a.zone===z.id);
   $('zvReg').textContent=RBY[z.region].nom; $('zvTitle').textContent=z.nom; $('zvSol').textContent=z.sol; $('zvSol').classList.toggle('hidden',!z.sol);
@@ -549,7 +568,7 @@ const MODES = [
   {id:'deg', t:'Dégustation à l\u2019aveugle', d:'Une robe, un nez, une bouche : de quel vin s\u2019agit-il ?'},
   {id:'qr', t:'Questions-réponses', d:'Devine le cépage en posant des questions : rouge ? tannique ? fruits noirs ?'},
   {id:'inv', t:'Dégustation inversée', d:'Expert : compose la fiche d\u2019un vin, puis compare-la à la référence'},
-  {id:'vin', t:'De la vigne au verre', d:'Remets les étapes de la vinification dans l\u2019ordre'},
+  {id:'vin', t:'De la vigne au verre', d:'L\u2019exercice du cours : remets les étapes de la vinification dans l\u2019ordre'},
   {id:'iti', t:'Itinéraire', d:'Du nord au sud, nomme les appellations traversées'},
   {id:'lien', t:'Relier, l\u2019intrus, la chaîne', d:'Les liens entre appellations, cépages et régions'},
   {id:'mythe', t:'Vrai ou idée reçue', d:'Démêle les faits des clichés sur le vin'},
@@ -557,11 +576,15 @@ const MODES = [
 ];
 let jeuReg = S.opt.jeuReg || 'Tout';
 if(jeuReg!=='Tout' && !RBY[jeuReg]) jeuReg=(REGIONS.find(r=>r.nom===jeuReg)||{id:'Tout'}).id; // ancien format : le nom
+const BOOK='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/>';
 function renderJeux(){
+  const lu=COURS.filter(p=>(S.opt.coursVu||{})[p.id]).length;
+  $('coursBtn').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BOOK}</svg><span><b>Le cours : comment naît un vin</b><small>${COURS.length} pages, de la vigne aux méthodes particulières · ${lu?lu+' lue'+(lu>1?'s':''):'à découvrir'}</small></span>`;
   $('jeuReg').innerHTML=[{id:'Tout', nom:'Tout'}, ...PLAYABLE].map(r=>`<button data-r="${r.id}" class="${r.id===jeuReg?'on':''}">${esc(r.nom)}</button>`).join('');
   $('modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m.id]}</svg><span><b>${m.t}</b><small>${m.d}</small></span></button>`).join('');
 }
 $('jeuReg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; jeuReg=b.dataset.r; S.opt.jeuReg=jeuReg; save(); renderJeux(); });
+$('coursBtn').onclick=()=>openCours(-1);
 $('modes').addEventListener('click', e=>{ const b=e.target.closest('[data-m]'); if(b) start(b.dataset.m, jeuReg); });
 
 /* --- Carnet --- */
@@ -587,7 +610,7 @@ let sheetOpen=false;
 function openSheet(html){ $('pane').innerHTML='<div class="grab"></div>'+html; $('sheet').classList.remove('hidden'); $('pane').scrollTop=0; sheetOpen=true; }
 function closeSheet(){ $('sheet').classList.add('hidden'); sheetOpen=false; if(onSheetClose){ const f=onSheetClose; onSheetClose=null; f(); } }
 let onSheetClose=null;
-$('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); const r=e.target.closest('[data-ra]'); if(r) return ficheReg(RABY[r.dataset.ra]); });
+$('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); const r=e.target.closest('[data-ra]'); if(r) return ficheReg(RABY[r.dataset.ra]); const p=e.target.closest('[data-cp]'); if(p){ closeSheet(); return openCours(+p.dataset.cp); } });
 const mastChip = k => `<span class="chip" title="${esc(nextTxt(k))}">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${seen(k)?' · '+score(k)+' / 100':''}</span>`;
 const nextLine = k => seen(k) ? `<p class="muted" style="font-size:12.5px;margin:6px 0 0;text-align:right">${esc(nextTxt(k)[0].toUpperCase()+nextTxt(k).slice(1))}</p>` : '';
 const closeBtn = '<button class="close back" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button>';
@@ -603,6 +626,7 @@ function ficheApp(a, also=[]){
   <p style="margin:0;font-size:14px">${a.cids.map(c=>esc(CF[c].properties.nom)).join(', ')}</p>
   ${z.sol?`<div class="section-t">Sols</div><p style="margin:0;font-size:14px;line-height:1.5">${esc(z.sol)}</p>`:''}
   ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}
+  ${coursChips(COURS.filter(p=>(p.apps||[]).includes(a.id)))}
   ${also.length?`<div class="section-t">Sur la même commune</div><div class="chips">${also.map(b=>`<button class="chip" data-fa="${b.id}">${esc(b.nom)}</button>`).join('')}</div>`:''}`);
 }
 function ficheReg(a){
@@ -614,8 +638,10 @@ function ficheReg(a){
   <div class="chips">${a.ceps.map(c=>`<button class="chip" data-fc="${c}"><span class="dot ${CBY[c].couleur}"></span>${esc(CBY[c].nom)}</button>`).join('')}</div>
   <div class="section-t">Où</div>
   <p style="margin:0;font-size:14px;line-height:1.5">Dans toute la région ${esc(RBY[a.region].nom)}, ou presque.</p>
-  ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}`);
+  ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}
+  ${coursChips(COURS.filter(p=>(p.regs||[]).includes(a.id)))}`);
 }
+const coursChips = ps => ps.length && $('game').classList.contains('hidden') ? `<div class="section-t">Dans le cours</div><div class="chips">${ps.map(p=>`<button class="chip" data-cp="${COURS.indexOf(p)}">${esc(p.titre)}</button>`).join('')}</div>` : '';
 const LEAF = `<svg class="leaf" width="230" height="120" viewBox="0 0 300 172" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M90 150 C70 140 40 128 32 100 C44 100 52 96 54 88 C40 80 30 62 36 44 C52 50 64 56 70 62 C70 44 78 28 90 18 C102 28 110 44 110 62 C116 56 128 50 144 44 C150 62 140 80 126 88 C128 96 136 100 148 100 C140 128 110 140 90 150Z"/><path d="M90 166 L90 40 M90 110 L52 72 M90 110 L128 72 M90 132 L46 102 M90 132 L134 102" stroke-width="0.8"/><path d="M232 10 C230 22 232 28 232 34 M232 22 C244 16 252 18 258 24"/><g>${[[214,42],[232,42],[250,42],[205,58],[223,58],[241,58],[259,58],[214,74],[232,74],[250,74],[223,90],[241,90],[232,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g></svg>`;
 const dots = n => `<span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
 function ficheCep(c){
@@ -643,6 +669,62 @@ function ficheRegion(r){
   <p class="muted" style="font-size:14px;line-height:1.5;margin:12px 0 0">Ses appellations arrivent bientôt dans le jeu. En attendant, les autres régions t\u2019attendent.</p>`);
 }
 function ficheFor(x){ return x.type==='a' ? ()=>ficheApp(ABY[x.id]) : x.type==='c' ? ()=>ficheCep(CBY[x.id]) : ()=>ficheVin(x.id); }
+
+/* =================== LE COURS =================== */
+// Un sommaire (k = -1), puis une page par étape ; on avance d'un geste du doigt vers la gauche, on revient vers la droite
+let coursK=-1, coursFrom='jeux';
+function schemaHtml(sc){
+  const lab = t => { const hi=t.startsWith('*'); return {hi, t:hi?t.slice(1):t}; };
+  if(sc.type==='cycle'){ // les étapes autour d'un cercle, dans le sens des aiguilles d'une montre
+    const n=sc.etapes.length, cx=170, cy=128, r=78; let g='';
+    sc.etapes.forEach((e,i)=>{ const {hi,t}=lab(e), a=-Math.PI/2+2*Math.PI*i/n, x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+      const [nom, mois]=t.split(' ('), lx=cx+(r+14)*Math.cos(a), ly=cy+(r+14)*Math.sin(a), anc=Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end', dy=Math.sin(a)<-.9?-14:Math.sin(a)>.9?12:0;
+      g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hi?7:5}" fill="${hi?'var(--acc)':'var(--bg)'}" stroke="var(--acc)" stroke-width="1.5"/>
+      <text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anc}"${hi?' style="font-weight:600;fill:var(--acc)"':''}>${esc(nom)}</text>${mois?`<text class="m" x="${lx.toFixed(1)}" y="${(ly+dy+13).toFixed(1)}" text-anchor="${anc}">${esc(mois.replace(')',''))}</text>`:''}`; });
+    return `<svg viewBox="0 0 340 250" width="100%" role="img" aria-label="Schéma"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e0cfc4" stroke-width="1.5" stroke-dasharray="3 4"/>${g}</svg>`;
+  }
+  const node = e => { const {hi,t}=lab(e); return `<div class="node${hi?' hi':''}">${esc(t)}</div>`; };
+  return `<div class="flow">${sc.etapes.map(e=>Array.isArray(e)?`<div class="fork">${e.map(node).join('')}</div>`:node(e)).join('<div class="arrow">↓</div>')}</div>`;
+}
+function openCours(k){ if(!['cours'].includes(currentView())) coursFrom=tab; coursK=k; show('cours'); renderCours(); }
+function closeCours(){ goTab(coursFrom||'jeux'); }
+const currentView = () => ['carte','jeux','carnet','game','end','cours'].find(s=>!$(s).classList.contains('hidden'));
+function renderCours(){
+  const vu=S.opt.coursVu=S.opt.coursVu||{}, n=COURS.length;
+  $('cBar').style.width=(coursK<0?0:100*(coursK+1)/n)+'%'; $('cN').textContent=coursK<0?'Sommaire':`${coursK+1} / ${n}`;
+  if(coursK<0){
+    const parts=[...new Set(COURS.map(p=>p.part))];
+    $('cPage').innerHTML=`<div class="eyebrow">Le cours</div><h1>Comment naît un vin</h1><p class="sol">De la vigne au verre, puis les méthodes qui font les vins à part. Fais glisser les pages du doigt.</p>
+    ${parts.map(pt=>`<div class="section-t">${esc(pt)}</div><div class="list">${COURS.map((p,i)=>p.part!==pt?'':`<button class="row" data-k="${i}"><span><b>${i+1}. ${esc(p.titre)}</b>${p.region?`<small>${esc(RBY[p.region].nom)}</small>`:''}</span><span class="muted">${vu[p.id]?'✓':''}</span></button>`).join('')}</div>`).join('')}
+    <div class="cnav"><button class="btn" data-go="0">Commencer</button></div>`;
+  } else {
+    const p=COURS[coursK]; vu[p.id]=1; save();
+    const liens=[p.region?`<button class="chip" data-cr="${p.region}">Carte : ${esc(RBY[p.region].nom)}</button>`:'', ...(p.apps||[]).map(a=>`<button class="chip" data-fa="${a}">${esc(ABY[a].nom)}</button>`), ...(p.regs||[]).map(a=>`<button class="chip line" data-ra="${a}">${esc(RABY[a].nom)}</button>`)].join('');
+    $('cPage').innerHTML=`<div class="eyebrow">${esc(p.part)} · ${coursK+1} / ${n}</div><h1>${esc(p.titre)}</h1>
+    <div class="schema">${schemaHtml(p.schema)}</div>
+    <div class="section-t">L\u2019essentiel</div><ul class="ess">${p.essentiel.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="savez"><div class="eyebrow">Anecdote</div><p>${esc(p.anecdote)}</p></div>
+    ${liens?`<div class="section-t">Pour aller plus loin</div><div class="chips">${liens}</div>`:''}
+    ${p.vin?`<button class="btn ghost" data-ex="${p.vin}" style="margin-top:18px">S\u2019exercer : De la vigne au verre (${p.vin})</button>`:''}
+    <div class="cnav"><button class="btn ghost" data-go="${coursK-1}">${coursK?'Précédent':'Sommaire'}</button><button class="btn" data-go="${coursK+1<n?coursK+1:-1}">${coursK+1<n?'Suivant':'Sommaire'}</button></div>`;
+  }
+  window.scrollTo(0,0);
+}
+$('cPage').addEventListener('click', e=>{
+  const go=e.target.closest('[data-go]'); if(go){ coursK=+go.dataset.go; return renderCours(); }
+  const k=e.target.closest('[data-k]'); if(k){ coursK=+k.dataset.k; return renderCours(); }
+  const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]);
+  const r=e.target.closest('[data-ra]'); if(r) return ficheReg(RABY[r.dataset.ra]);
+  const c=e.target.closest('[data-cr]'); if(c){ regionOpen=c.dataset.cr; zoneOpen=null; return goTab('carte'); }
+  const x=e.target.closest('[data-ex]'); if(x){ start('vin'); G.qs=[{k:'vin', t:x.dataset.ex}]; G.i=0; next(); }
+});
+$('cQuit').onclick=closeCours;
+// Le geste : glisser vers la gauche pour avancer, vers la droite pour revenir
+let tx=null, ty=null;
+$('cours').addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+$('cours').addEventListener('touchend', e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+  if(Math.abs(dx)<60 || Math.abs(dx)<1.5*Math.abs(dy)) return;
+  if(dx<0 && coursK<COURS.length-1){ coursK++; renderCours(); } else if(dx>0 && coursK>-1){ coursK--; renderCours(); } }, {passive:true});
 
 /* =================== PARTIE =================== */
 let G=null, timer=null;
@@ -1067,6 +1149,7 @@ if(NATIVE){
   const App = CAP.registerPlugin('App');
   App.addListener('backButton', ()=>{
     if(sheetOpen) closeSheet();
+    else if(!$('cours').classList.contains('hidden')) closeCours();
     else if(!$('game').classList.contains('hidden')) $('quit').click();
     else if(!$('end').classList.contains('hidden') || tab!=='carte') goTab('carte');
     else if(zoneOpen) $('zvBack').click();

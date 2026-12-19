@@ -1,0 +1,336 @@
+[
+ {
+  "id": "cycle",
+  "part": "Tronc commun",
+  "titre": "Le cycle de la vigne",
+  "schema": {
+   "type": "cycle",
+   "etapes": [
+    "Taille (hiver)",
+    "Débourrement (avril)",
+    "Floraison (juin)",
+    "Nouaison",
+    "Véraison (août)",
+    "*Vendanges (sept.)"
+   ]
+  },
+  "essentiel": [
+   "La vigne passe l’hiver au repos : c’est le moment de la taille, qui règle le nombre de grappes.",
+   "Au printemps, les bourgeons s’ouvrent : c’est le débourrement, la période la plus exposée aux gelées.",
+   "En juin, la floraison, puis la nouaison : les fleurs deviennent de petits grains verts.",
+   "En été, la véraison : les raisins changent de couleur et commencent à accumuler du sucre, tandis que l’acidité baisse.",
+   "Le vigneron vendange quand le sucre, l’acidité et la maturité des peaux et des pépins sont en équilibre."
+  ],
+  "anecdote": "On compte en général une centaine de jours entre la floraison et les vendanges."
+ },
+ {
+  "id": "vendange",
+  "part": "Tronc commun",
+  "titre": "La vendange",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Contrôle de la maturité",
+    [
+     "Vendange à la main",
+     "Vendange à la machine"
+    ],
+    "*Transport rapide au chai"
+   ]
+  },
+  "essentiel": [
+   "La date de vendange fixe le style du vin : tôt, plus d’acidité et moins d’alcool ; tard, plus de sucre et des arômes plus mûrs.",
+   "À la main, on peut trier les grappes et les garder entières : c’est indispensable pour certaines méthodes.",
+   "La machine secoue les ceps et ne récolte que les baies ; elle va vite et peut travailler la nuit, au frais.",
+   "Les raisins doivent arriver vite et intacts au chai, pour éviter qu’ils ne s’oxydent ou ne commencent à fermenter."
+  ],
+  "anecdote": "En Champagne, la vendange se fait obligatoirement à la main, car les grappes doivent être pressées entières.",
+  "region": "champagne"
+ },
+ {
+  "id": "rouge",
+  "part": "Tronc commun",
+  "titre": "Le vin rouge",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Éraflage et foulage",
+    "*Cuvaison : fermentation et macération",
+    "Écoulage et pressurage",
+    "Fermentation malolactique"
+   ]
+  },
+  "essentiel": [
+   "La couleur et les tanins viennent des peaux : on laisse donc le jus fermenter avec elles, pendant la cuvaison.",
+   "Pendant la cuvaison, on remonte le jus sur le chapeau de peaux (remontage) ou on l’enfonce (pigeage) pour extraire couleur, tanins et arômes.",
+   "On sépare ensuite le vin de goutte, qui s’écoule seul, du vin de presse, plus tannique, obtenu en pressant le marc.",
+   "La fermentation malolactique transforme l’acide malique, dur, en acide lactique, plus doux : le vin s’assouplit."
+  ],
+  "anecdote": "Le pigeage se faisait autrefois avec les pieds, en entrant dans la cuve ; certains domaines de Bourgogne le pratiquent encore.",
+  "vin": "rouge",
+  "apps": [
+   "pommard",
+   "gevrey"
+  ]
+ },
+ {
+  "id": "blanc",
+  "part": "Tronc commun",
+  "titre": "Le vin blanc",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "*Pressurage",
+    "Débourbage",
+    "Fermentation au frais",
+    "Malolactique (ou non)"
+   ]
+  },
+  "essentiel": [
+   "On presse les raisins dès leur arrivée : le jus est séparé des peaux avant la fermentation.",
+   "Le débourbage laisse reposer le jus quelques heures pour éliminer les particules en suspension.",
+   "La fermentation se fait plutôt au frais, autour de 16 à 20 °C, pour garder les arômes de fruits et de fleurs.",
+   "On peut bloquer la fermentation malolactique pour garder la vivacité, ou la laisser se faire pour un vin plus rond, comme souvent en Bourgogne."
+  ],
+  "anecdote": "Les vins « orange » sont des blancs vinifiés comme des rouges : les peaux macèrent avec le jus, ce qui leur donne leur couleur ambrée et un peu de tanins.",
+  "vin": "blanc",
+  "apps": [
+   "meursault",
+   "sancerre"
+  ]
+ },
+ {
+  "id": "rose",
+  "part": "Tronc commun",
+  "titre": "Le rosé",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Raisins noirs",
+    [
+     "*Pressurage direct",
+     "*Saignée"
+    ],
+    "Fermentation au frais"
+   ]
+  },
+  "essentiel": [
+   "Le rosé est fait avec des raisins noirs : sa couleur vient d’un bref contact entre le jus et les peaux.",
+   "Pressurage direct : on presse tout de suite les raisins ; le jus se teinte à peine. C’est la voie des rosés très pâles de Provence.",
+   "Saignée : on laisse macérer quelques heures, puis on tire une partie du jus. Le rosé est plus coloré et plus vineux.",
+   "En France, on ne fait pas un rosé tranquille en mélangeant du blanc et du rouge ; seule la Champagne l’autorise, pour ses rosés."
+  ],
+  "anecdote": "La couleur se joue en quelques heures : plus la macération dure, plus le rosé fonce. Un Tavel macère bien plus longtemps qu’un rosé de Provence.",
+  "apps": [
+   "tavel",
+   "cotesprovence",
+   "bandol"
+  ]
+ },
+ {
+  "id": "elevage",
+  "part": "Tronc commun",
+  "titre": "L’élevage",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Fin des fermentations",
+    [
+     "Cuve inox ou béton",
+     "*Fût de chêne"
+    ],
+    "Soutirages et ouillage",
+    "Assemblage"
+   ]
+  },
+  "essentiel": [
+   "L’élevage, c’est la période entre la fin des fermentations et la mise en bouteille : de quelques semaines à plusieurs années.",
+   "En cuve inox ou en béton, le vin garde son fruit et sa fraîcheur.",
+   "En fût de chêne, il reçoit un peu d’oxygène à travers le bois, ses tanins s’assouplissent, et le bois neuf apporte des notes de vanille, de grillé ou d’épices.",
+   "On peut aussi élever le vin sur ses lies (levures mortes), en les remuant : c’est le bâtonnage, qui donne du gras.",
+   "On complète les fûts pour compenser l’évaporation (ouillage) et on sépare le vin de ses dépôts (soutirage)."
+  ],
+  "anecdote": "La barrique bordelaise contient 225 litres, la pièce bourguignonne 228 litres.",
+  "apps": [
+   "meursault",
+   "pauillac",
+   "muscadet"
+  ]
+ },
+ {
+  "id": "bouteille",
+  "part": "Tronc commun",
+  "titre": "La mise en bouteille",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Collage",
+    "Filtration",
+    "Stabilisation",
+    "*Mise en bouteille et bouchage"
+   ]
+  },
+  "essentiel": [
+   "Le collage clarifie le vin : on y ajoute une matière (bentonite, blanc d’œuf…) qui entraîne les particules au fond.",
+   "La filtration retire les dernières impuretés ; certains vignerons s’en passent pour garder plus de matière.",
+   "On stabilise le vin, par exemple au froid, pour éviter les cristaux de tartre dans la bouteille.",
+   "Un peu de soufre protège le vin de l’oxydation et des bactéries. Puis vient le bouchage : liège, capsule à vis ou bouchon synthétique."
+  ],
+  "anecdote": "Le liège vient de l’écorce du chêne-liège, que l’on récolte environ tous les neuf ans sans abattre l’arbre."
+ },
+ {
+  "id": "traditionnelle",
+  "part": "Méthodes particulières",
+  "titre": "La méthode traditionnelle",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Vin de base et assemblage",
+    "Tirage : sucre et levures",
+    "*Prise de mousse en bouteille",
+    "Vieillissement sur lies",
+    "Remuage et dégorgement",
+    "Dosage"
+   ]
+  },
+  "essentiel": [
+   "On part d’un vin tranquille, le vin de base, souvent assemblé à partir de plusieurs cépages, crus et années.",
+   "On le met en bouteille avec un peu de sucre et de levures : une seconde fermentation s’y produit et le gaz, prisonnier, forme les bulles.",
+   "Le vin vieillit ensuite sur ses lies : au moins 15 mois pour un champagne non millésimé, dont 12 sur lies ; 9 mois sur lies pour un crémant. Les lies donnent les notes de brioche.",
+   "Le remuage fait glisser le dépôt dans le col ; on le gèle et on l’expulse : c’est le dégorgement.",
+   "On complète avec la liqueur de dosage, plus ou moins sucrée : brut nature, extra brut, brut, demi-sec…"
+  ],
+  "anecdote": "Selon la tradition, la veuve Clicquot aurait inventé la table de remuage vers 1816, en perçant des trous dans une table de cuisine.",
+  "region": "champagne",
+  "apps": [
+   "mesnil",
+   "avize",
+   "bouzy",
+   "cremantlimoux"
+  ],
+  "regs": [
+   "champagneaoc",
+   "cremantalsace",
+   "cremantbourgogne",
+   "cremantloire"
+  ]
+ },
+ {
+  "id": "voile",
+  "part": "Méthodes particulières",
+  "titre": "Le vin jaune, sous voile",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Savagnin vendangé mûr",
+    "Fermentation classique",
+    "*Fût non ouillé : voile de levures",
+    "Au moins 6 ans et 3 mois",
+    "Clavelin de 62 cl"
+   ]
+  },
+  "essentiel": [
+   "Le vin jaune est fait uniquement de savagnin, dans le Jura.",
+   "Après la fermentation, on le laisse en fût sans compléter l’évaporation : on ne fait pas d’ouillage.",
+   "Un voile de levures se forme à la surface. Il protège le vin d’une oxydation brutale, tout en lui donnant des arômes de noix, de curry et d’épices.",
+   "Il reste en fût jusqu’au mois de décembre de la sixième année après la vendange, soit au moins six ans et trois mois."
+  ],
+  "anecdote": "On dit que le clavelin, sa bouteille de 62 cl, contient ce qui reste d’un litre de vin après ces années d’évaporation.",
+  "region": "jura",
+  "apps": [
+   "chateauchalon",
+   "arbois",
+   "etoile",
+   "cotesjura"
+  ]
+ },
+ {
+  "id": "carbonique",
+  "part": "Méthodes particulières",
+  "titre": "La macération carbonique",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Grappes entières",
+    "*Cuve remplie de gaz carbonique",
+    "Fermentation dans les baies",
+    "Pressurage",
+    "Fin de la fermentation"
+   ]
+  },
+  "essentiel": [
+   "On met les grappes entières, sans les écraser, dans une cuve saturée de gaz carbonique.",
+   "Privées d’oxygène, les baies commencent à fermenter de l’intérieur : c’est la fermentation intracellulaire.",
+   "On presse ensuite les raisins, et la fermentation s’achève comme pour un vin rouge.",
+   "Le vin est peu tannique, très fruité, aux arômes de fruits rouges, de banane ou de bonbon anglais. Dans le Beaujolais, on pratique surtout la macération semi-carbonique, où le gaz vient de la fermentation des baies écrasées au fond de la cuve."
+  ],
+  "anecdote": "Le Beaujolais nouveau, souvent vinifié ainsi, est mis en vente le troisième jeudi de novembre.",
+  "region": "beaujolais",
+  "apps": [
+   "morgon",
+   "fleurie",
+   "beaujolaisvillages"
+  ]
+ },
+ {
+  "id": "mutage",
+  "part": "Méthodes particulières",
+  "titre": "Le mutage des vins doux naturels",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Raisins très mûrs",
+    "Début de fermentation",
+    "*Mutage : ajout d’alcool",
+    "Élevage oxydatif ou réducteur"
+   ]
+  },
+  "essentiel": [
+   "Pendant la fermentation, on ajoute de l’alcool neutre : les levures s’arrêtent et une partie du sucre naturel du raisin reste dans le vin.",
+   "Le vin est donc doux et riche en alcool (au moins 15 %), sans sucre ajouté.",
+   "À Banyuls ou à Maury, on mute parfois sur les grains : l’alcool est versé sur le raisin avec ses peaux, pour garder couleur et tanins.",
+   "Élevé à l’abri de l’air, il garde son fruit (style grenat, rimage) ; élevé au contact de l’air, parfois au soleil dans des bonbonnes, il prend des notes de noix et de cacao (style tuilé, rancio)."
+  ],
+  "anecdote": "Selon la tradition, Arnaud de Villeneuve, médecin à Montpellier, aurait mis au point le mutage à la fin du XIIIe siècle.",
+  "region": "languedoc",
+  "apps": [
+   "banyuls",
+   "maury",
+   "rivesaltes",
+   "muscatfrontignan",
+   "muscatcapcorse"
+  ]
+ },
+ {
+  "id": "pourriture",
+  "part": "Méthodes particulières",
+  "titre": "La pourriture noble",
+  "schema": {
+   "type": "flux",
+   "etapes": [
+    "Brumes du matin, soleil l’après-midi",
+    "*Botrytis cinerea perce la peau",
+    "Les baies se concentrent",
+    "Tries successives à la main",
+    "Pressurage lent"
+   ]
+  },
+  "essentiel": [
+   "Un champignon, le Botrytis cinerea, perce la peau des raisins mûrs ; l’eau s’évapore et le sucre, l’acidité et les arômes se concentrent.",
+   "Il lui faut des matins brumeux et des après-midi ensoleillés, comme près du Ciron et de la Garonne, à Sauternes.",
+   "On vendange en plusieurs passages, les tries, en ne cueillant que les baies prêtes : les rendements sont très faibles.",
+   "Le vin est liquoreux, aux arômes de miel, d’abricot sec et de safran, avec une acidité qui l’équilibre.",
+   "À ne pas confondre avec le passerillage, où les raisins sèchent sur pied sans champignon, comme à Jurançon."
+  ],
+  "anecdote": "Par temps trop humide, le même champignon devient la pourriture grise et ruine la récolte.",
+  "region": "bordeaux",
+  "apps": [
+   "sauternes",
+   "barsac",
+   "monbazillac",
+   "layon",
+   "quartschaume",
+   "jurancon"
+  ]
+ }
+]

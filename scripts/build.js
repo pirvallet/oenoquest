@@ -68,6 +68,16 @@ const degust = JSON.parse(rd('data/degustation.json'));
 for (const d of degust) { const g = d.grille; if (!g || !(g.ac >= 1 && g.ac <= 3 && g.tan >= 0 && g.tan <= 3 && g.corps >= 1 && g.corps <= 3 && g.sucre >= 0 && g.sucre <= 2) || !g.fam.length || g.fam.some(x => !FBY[x])) throw new Error('dégustation : grille de ' + d.id); }
 for (const d of degust) { if (!CBY[d.cepage]) throw new Error('dégustation : cépage ' + d.cepage); if (!apps.find(a => a.id === d.app)) throw new Error('dégustation : appellation ' + d.app); }
 
+// Le cours « Comment naît un vin »
+const cours = JSON.parse(rd('data/cours.json'));
+for (const p of cours) {
+  if (!p.titre || !p.essentiel.length || !p.schema || !p.schema.etapes.length) throw new Error('page de cours incomplète : ' + p.id);
+  for (const a of p.apps || []) if (!apps.find(x => x.id === a)) throw new Error('cours : appellation ' + a);
+  for (const a of p.regs || []) if (!regionales.find(x => x.id === a)) throw new Error('cours : appellation régionale ' + a);
+  if (p.region && !RBY[p.region]) throw new Error('cours : région ' + p.region);
+  if (p.vin && !vinif[p.vin]) throw new Error('cours : exercice ' + p.vin);
+}
+
 // --- Contours : communes viticoles (france-geojson, d'après l'IGN) et départements ---
 // data/raw/communes-<code>-<nom>.geojson et dep-<code>-<nom>.geojson ; on ne lit que les départements utiles
 const FILES = {}; for (const f of fs.readdirSync(path.join(ROOT, 'data/raw'))) { const m = f.match(/^dep-(\w+?)-(.+)\.geojson$/); if (m) FILES[m[1]] = m[1] + '-' + m[2]; }
@@ -91,7 +101,7 @@ const topo = simplify(topojson.topology({ communes: { type: 'FeatureCollection',
 const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', features: france } }, 1e4), 0.5);
 
 for (const r of regions) delete r.deps;
-const DB = { regions, zones, cepages, fams, apps, regionales, quiz, mythes, vinif, degust, topo, ftopo };
+const DB = { regions, zones, cepages, fams, apps, regionales, quiz, mythes, cours, vinif, degust, topo, ftopo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 
