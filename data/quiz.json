@@ -1,0 +1,374 @@
+[
+ {
+  "id": "1855expo",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "À quelle occasion le classement des vins de Bordeaux de 1855 a-t-il été établi ?",
+  "ok": "L’Exposition universelle de Paris",
+  "ko": [
+   "Le couronnement de Napoléon III",
+   "La création des AOC",
+   "Un traité de commerce avec l’Angleterre"
+  ],
+  "texte": "Napoléon III voulait présenter les meilleurs vins de Bordeaux à l’Exposition universelle de 1855."
+ },
+ {
+  "id": "1855qui",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "Sur quoi les courtiers de Bordeaux se sont-ils appuyés pour établir le classement de 1855 ?",
+  "ok": "Les prix de vente des vins",
+  "ko": [
+   "Une grande dégustation à l’aveugle",
+   "La taille des domaines",
+   "L’âge des vignes"
+  ],
+  "texte": "Les courtiers ont classé les châteaux d’après les prix atteints par leurs vins depuis des décennies."
+ },
+ {
+  "id": "1855nb",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "Combien de vins rouges sont aujourd’hui premiers grands crus classés en 1855 ?",
+  "ok": "5",
+  "ko": [
+   "3",
+   "4",
+   "7"
+  ],
+  "texte": "Lafite Rothschild, Latour, Margaux, Haut-Brion et, depuis 1973, Mouton Rothschild."
+ },
+ {
+  "id": "mouton",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "Quel château a été promu de deuxième à premier grand cru classé en 1973 ?",
+  "ok": "Mouton Rothschild",
+  "ko": [
+   "Lynch-Bages",
+   "Palmer",
+   "Pichon Longueville Comtesse de Lalande"
+  ],
+  "texte": "C’est la seule promotion de l’histoire du classement de 1855.",
+  "app": "pauillac"
+ },
+ {
+  "id": "latour",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "Dans quelle appellation se trouvent les châteaux Latour et Lafite Rothschild ?",
+  "ok": "Pauillac",
+  "ko": [
+   "Margaux",
+   "Saint-Julien",
+   "Saint-Estèphe"
+  ],
+  "texte": "Pauillac compte trois des cinq premiers grands crus : Lafite Rothschild, Latour et Mouton Rothschild.",
+  "app": "pauillac"
+ },
+ {
+  "id": "hautbrion",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "Quel château, seul hors du Médoc, figure parmi les premiers grands crus de 1855 ?",
+  "ok": "Haut-Brion",
+  "ko": [
+   "Cheval Blanc",
+   "Petrus",
+   "Pape Clément"
+  ],
+  "texte": "Haut-Brion, à Pessac, est aussi classé dans le classement des Graves.",
+  "app": "pessac"
+ },
+ {
+  "id": "yquem",
+  "region": "bordeaux",
+  "theme": "Classement de 1855",
+  "q": "Quel château de Sauternes est le seul classé premier cru supérieur en 1855 ?",
+  "ok": "Yquem",
+  "ko": [
+   "Climens",
+   "Rieussec",
+   "Suduiraut"
+  ],
+  "texte": "Les liquoreux de Sauternes et de Barsac ont leur propre classement de 1855 ; Yquem y est seul à son rang.",
+  "app": "sauternes"
+ },
+ {
+  "id": "stemrythme",
+  "region": "bordeaux",
+  "theme": "Saint-Émilion",
+  "q": "À quel rythme le classement de Saint-Émilion est-il révisé ?",
+  "ok": "Environ tous les dix ans",
+  "ko": [
+   "Chaque année",
+   "Jamais : il date de 1855",
+   "Tous les cinquante ans"
+  ],
+  "texte": "Créé en 1955, il est révisé environ tous les dix ans : un château peut y monter ou en descendre.",
+  "app": "saintemilion"
+ },
+ {
+  "id": "stemA",
+  "region": "bordeaux",
+  "theme": "Saint-Émilion",
+  "q": "Quels châteaux sont premiers grands crus classés « A » dans le classement de Saint-Émilion de 2022 ?",
+  "ok": "Figeac et Pavie",
+  "ko": [
+   "Ausone et Cheval Blanc",
+   "Angélus et Ausone",
+   "Petrus et Figeac"
+  ],
+  "texte": "Ausone, Cheval Blanc et Angélus se sont retirés du classement avant 2022.",
+  "app": "saintemilion"
+ },
+ {
+  "id": "pomerol",
+  "region": "bordeaux",
+  "theme": "Saint-Émilion",
+  "q": "Comment sont classés les vins de Pomerol ?",
+  "ok": "Il n’existe aucun classement",
+  "ko": [
+   "Comme en 1855, en cinq crus",
+   "Comme à Saint-Émilion",
+   "En crus bourgeois"
+  ],
+  "texte": "Pomerol n’a jamais eu de classement, ce qui n’empêche pas Petrus d’être l’un des vins les plus chers du monde.",
+  "app": "pomerol"
+ },
+ {
+  "id": "bourgeois",
+  "region": "bordeaux",
+  "theme": "Médoc",
+  "q": "Quels sont les trois niveaux des crus bourgeois du Médoc depuis 2020 ?",
+  "ok": "Cru bourgeois, supérieur, exceptionnel",
+  "ko": [
+   "Premier, deuxième, troisième",
+   "Grand cru, premier cru, village",
+   "A, B et C"
+  ],
+  "texte": "Le classement des crus bourgeois concerne des châteaux du Médoc qui ne sont pas dans le classement de 1855."
+ },
+ {
+  "id": "hierarchie",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "Quels sont les quatre niveaux d’appellation en Bourgogne, du plus simple au plus prestigieux ?",
+  "ok": "Régionale, village, premier cru, grand cru",
+  "ko": [
+   "Village, cru, grand cru, premier cru",
+   "Régionale, cru bourgeois, cru classé, grand cru",
+   "Village, supérieur, réserve, grand cru"
+  ],
+  "texte": "En Bourgogne, le grand cru est le sommet : il a sa propre appellation, comme Chambertin ou Montrachet.",
+  "reg": "bourgogneaoc"
+ },
+ {
+  "id": "gcnb",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "Combien de grands crus compte la Bourgogne ?",
+  "ok": "33",
+  "ko": [
+   "12",
+   "51",
+   "101"
+  ],
+  "texte": "32 en Côte de Nuits et en Côte de Beaune, plus le Chablis grand cru."
+ },
+ {
+  "id": "chablisgc",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "En combien de climats se divise le Chablis grand cru ?",
+  "ok": "7",
+  "ko": [
+   "3",
+   "12",
+   "33"
+  ],
+  "texte": "Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur et Vaudésir.",
+  "app": "chablisgc"
+ },
+ {
+  "id": "drc",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "Quel grand cru appartient, comme la Romanée-Conti, tout entier au Domaine de la Romanée-Conti ?",
+  "ok": "La Tâche",
+  "ko": [
+   "Richebourg",
+   "Échezeaux",
+   "Musigny"
+  ],
+  "texte": "On appelle monopole un grand cru qui appartient tout entier à un seul domaine.",
+  "app": "tache"
+ },
+ {
+  "id": "vougeot",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "Qui a créé le Clos de Vougeot ?",
+  "ok": "Les moines cisterciens de Cîteaux",
+  "ko": [
+   "Les ducs de Bourgogne",
+   "Les moines bénédictins de Cluny",
+   "Napoléon"
+  ],
+  "texte": "Les Cisterciens ont entouré le clos de murs et y ont observé la vigne pendant des siècles.",
+  "app": "closvougeot"
+ },
+ {
+  "id": "doublenom",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "Pourquoi des villages s’appellent-ils Gevrey-Chambertin ou Puligny-Montrachet ?",
+  "ok": "Ils ont ajouté à leur nom celui de leur grand cru le plus célèbre",
+  "ko": [
+   "Ils sont nés de la fusion de deux villages",
+   "C’est le nom de leur seigneur",
+   "Pour distinguer le rouge du blanc"
+  ],
+  "texte": "Au XIXe siècle, Gevrey est devenu Gevrey-Chambertin, Puligny est devenu Puligny-Montrachet… pour profiter de la réputation de leur grand cru.",
+  "app": "gevrey"
+ },
+ {
+  "id": "charlemagne",
+  "region": "bourgogne",
+  "theme": "Bourgogne",
+  "q": "Selon la tradition, quel empereur a laissé son nom à un grand cru blanc de la colline de Corton ?",
+  "ok": "Charlemagne",
+  "ko": [
+   "Napoléon",
+   "Charles Quint",
+   "Jules César"
+  ],
+  "texte": "On raconte que Charlemagne y fit planter du blanc pour ne plus tacher sa barbe.",
+  "app": "cortoncharlemagne"
+ },
+ {
+  "id": "champgc",
+  "region": "champagne",
+  "theme": "Champagne",
+  "q": "Combien de communes de Champagne sont classées grand cru ?",
+  "ok": "17",
+  "ko": [
+   "7",
+   "33",
+   "51"
+  ],
+  "texte": "Parmi elles : Aÿ, Bouzy, Ambonnay, Verzenay, Cramant, Avize, Oger et Le Mesnil-sur-Oger.",
+  "app": "bouzy"
+ },
+ {
+  "id": "echelle",
+  "region": "champagne",
+  "theme": "Champagne",
+  "q": "Sur quoi reposait à l’origine « l’échelle des crus » de Champagne ?",
+  "ok": "Le prix du raisin, en pourcentage d’un prix de référence",
+  "ko": [
+   "La pente des coteaux",
+   "L’âge des maisons de champagne",
+   "Le nombre de bouteilles produites"
+  ],
+  "texte": "Une commune grand cru touchait 100 % du prix fixé, un premier cru de 90 à 99 %.",
+  "reg": "champagneaoc"
+ },
+ {
+  "id": "alsacegc",
+  "region": "alsace",
+  "theme": "Alsace",
+  "q": "Combien de grands crus compte l’Alsace ?",
+  "ok": "51",
+  "ko": [
+   "17",
+   "33",
+   "101"
+  ],
+  "texte": "Chacun est une appellation à part entière, comme Alsace grand cru Schlossberg.",
+  "app": "schlossberg"
+ },
+ {
+  "id": "alsacecep",
+  "region": "alsace",
+  "theme": "Alsace",
+  "q": "Quels cépages sont en principe autorisés en Alsace grand cru ?",
+  "ok": "Riesling, muscat, pinot gris et gewurztraminer",
+  "ko": [
+   "Tous les cépages d’Alsace",
+   "Riesling seul",
+   "Pinot noir et chardonnay"
+  ],
+  "texte": "Quelques grands crus font exception : le sylvaner au Zotzenberg, les assemblages à l’Altenberg de Bergheim et au Kaefferkopf.",
+  "app": "zotzenberg"
+ },
+ {
+  "id": "cremant",
+  "region": "france",
+  "theme": "Appellations",
+  "q": "Quelle est la différence entre un crémant et un champagne ?",
+  "ok": "La même méthode traditionnelle, mais hors de Champagne",
+  "ko": [
+   "Le crémant n’a pas de bulles",
+   "Le crémant est toujours rosé",
+   "Le crémant fermente en cuve close"
+  ],
+  "texte": "Le crémant suit les mêmes étapes que le champagne (seconde fermentation en bouteille), dans une autre région.",
+  "reg": "cremantbourgogne"
+ },
+ {
+  "id": "cremantnb",
+  "region": "france",
+  "theme": "Appellations",
+  "q": "Laquelle de ces appellations de crémant n’existe pas ?",
+  "ok": "Crémant de Provence",
+  "ko": [
+   "Crémant de Die",
+   "Crémant de Limoux",
+   "Crémant du Jura"
+  ],
+  "texte": "Les appellations de crémant sont Alsace, Bordeaux, Bourgogne, Die, Jura, Limoux et Loire ; la Provence n’en a pas."
+ },
+ {
+  "id": "cdr",
+  "region": "rhone",
+  "theme": "Appellations",
+  "q": "Quelle est l’appellation la plus vaste de la vallée du Rhône ?",
+  "ok": "Côtes du Rhône",
+  "ko": [
+   "Châteauneuf-du-Pape",
+   "Crozes-Hermitage",
+   "Côtes du Rhône Villages"
+  ],
+  "texte": "Au-dessus viennent les Côtes du Rhône Villages, puis les crus comme Gigondas ou Châteauneuf-du-Pape.",
+  "reg": "cdr"
+ },
+ {
+  "id": "alsacelabel",
+  "region": "alsace",
+  "theme": "Appellations",
+  "q": "Qu’indique presque toujours l’étiquette d’un vin d’Alsace, contrairement à la plupart des vins français ?",
+  "ok": "Le cépage",
+  "ko": [
+   "Le millésime",
+   "Le nom du sol",
+   "Le degré de sucre"
+  ],
+  "texte": "En Alsace, on parle de vins de cépage : riesling, gewurztraminer, pinot gris…",
+  "reg": "alsaceaoc"
+ },
+ {
+  "id": "monopole",
+  "region": "france",
+  "theme": "Appellations",
+  "q": "Que signifie « monopole » sur une étiquette de Bourgogne ?",
+  "ok": "Le climat appartient tout entier à un seul domaine",
+  "ko": [
+   "Le vin est fait d’un seul cépage",
+   "Seul l’État peut le vendre",
+   "Le vin est produit une seule année"
+  ],
+  "texte": "La Romanée-Conti, La Tâche et le Clos de Tart sont des monopoles.",
+  "app": "clostart"
+ }
+]

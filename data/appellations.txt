@@ -1,4 +1,4 @@
-# Appellations : id|nom|zone|couleurs (r rouge, b blanc, o rosé)|cépages|communes (dép:nom, séparés par ;)|note
+# Appellations : id|nom|zone|couleurs (r rouge, b blanc, o rosé)|cépages|communes (dép:nom, séparés par ;)|note|rang (gc = grand cru, facultatif)
 # Une note incertaine reste vide : mieux vaut rien qu'une erreur.
 chablis|Chablis|chablis|b|chardonnay|89:Chablis|Seul le chardonnay y est autorisé. Sept climats du coteau, face à la ville, sont classés grands crus.
 irancy|Irancy|chablis|r|pinotnoir|89:Irancy|Des rouges de pinot noir, auxquels peut s'ajouter un peu de césar, un vieux cépage local.
@@ -160,31 +160,48 @@ pouillyfume|Pouilly-Fumé|centre|b|sauvignon|58:Pouilly-sur-Loire;58:Saint-Andel
 menetou|Menetou-Salon|centre|rbo|sauvignon,pinotnoir|18:Menetou-Salon|
 quincy|Quincy|centre|b|sauvignon|18:Quincy|L'une des premières AOC de la Loire, en 1936, sur des sables et des graviers.
 reuilly|Reuilly|centre|rbo|sauvignon,pinotnoir|36:Reuilly|
-verzenay|Verzenay (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Verzenay|Un grand cru de Champagne, réputé pour son pinot noir, au nord de la Montagne de Reims. Son moulin domine les vignes.
-bouzy|Bouzy (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Bouzy|Un grand cru de Champagne, au sud de la Montagne de Reims, célèbre aussi pour ses rouges tranquilles.
-ambonnay|Ambonnay (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Ambonnay|Un grand cru de Champagne, voisin de Bouzy, sur une pente exposée au sud.
-ay|Aÿ (grand cru)|marne|bo|pinotnoir,chardonnay|51:Aÿ-Champagne|Un grand cru de Champagne réputé pour son pinot noir. Depuis 2016, Aÿ et Mareuil-sur-Aÿ forment la commune d'Aÿ-Champagne.
+verzenay|Verzenay (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Verzenay|Un grand cru de Champagne, réputé pour son pinot noir, au nord de la Montagne de Reims. Son moulin domine les vignes.|gc
+bouzy|Bouzy (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Bouzy|Un grand cru de Champagne, au sud de la Montagne de Reims, célèbre aussi pour ses rouges tranquilles.|gc
+ambonnay|Ambonnay (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Ambonnay|Un grand cru de Champagne, voisin de Bouzy, sur une pente exposée au sud.|gc
+ay|Aÿ (grand cru)|marne|bo|pinotnoir,chardonnay|51:Aÿ-Champagne|Un grand cru de Champagne réputé pour son pinot noir. Depuis 2016, Aÿ et Mareuil-sur-Aÿ forment la commune d'Aÿ-Champagne.|gc
 champagnemarne|Champagne (vallée de la Marne)|marne|bo|meunier,pinotnoir,chardonnay|51:Hautvillers;51:Damery;51:Châtillon-sur-Marne|Le meunier domine dans la vallée. Selon la légende, dom Pérignon aurait mis au point le champagne à l'abbaye d'Hautvillers.
 coteauxchampenois|Coteaux champenois|marne|rbo|pinotnoir,meunier,chardonnay|51:Cumières|Les vins tranquilles, sans bulles, de la Champagne ; Cumières est connu pour ses rouges.
-cramant|Cramant (grand cru)|blancs|bo|chardonnay|51:Cramant|Un grand cru de Champagne, sur la craie de la Côte des Blancs.
-avize|Avize (grand cru)|blancs|bo|chardonnay|51:Avize|Un grand cru de Champagne, au cœur de la Côte des Blancs, avec un lycée viticole réputé.
-mesnil|Le Mesnil-sur-Oger (grand cru)|blancs|bo|chardonnay|51:Mesnil-sur-Oger|Un grand cru de Champagne qui donne des blancs de blancs parmi les plus vifs et les plus longs à vieillir.
-oger|Oger (grand cru)|blancs|bo|chardonnay|51:Blancs-Coteaux|Un grand cru de Champagne. Depuis 2018, Oger fait partie de la commune de Blancs-Coteaux, avec Vertus.
+cramant|Cramant (grand cru)|blancs|bo|chardonnay|51:Cramant|Un grand cru de Champagne, sur la craie de la Côte des Blancs.|gc
+avize|Avize (grand cru)|blancs|bo|chardonnay|51:Avize|Un grand cru de Champagne, au cœur de la Côte des Blancs, avec un lycée viticole réputé.|gc
+mesnil|Le Mesnil-sur-Oger (grand cru)|blancs|bo|chardonnay|51:Mesnil-sur-Oger|Un grand cru de Champagne qui donne des blancs de blancs parmi les plus vifs et les plus longs à vieillir.|gc
+oger|Oger (grand cru)|blancs|bo|chardonnay|51:Blancs-Coteaux|Un grand cru de Champagne. Depuis 2018, Oger fait partie de la commune de Blancs-Coteaux, avec Vertus.|gc
 champagnebar|Champagne (Côte des Bar)|bar|bo|pinotnoir,chardonnay|10:Bar-sur-Seine;10:Celles-sur-Ource|Dans l'Aube, à plus de 100 km d'Épernay ; le pinot noir y domine.
 rosericeys|Rosé des Riceys|bar|o|pinotnoir|10:Riceys|Un rare rosé tranquille de pinot noir ; Les Riceys est la seule commune de France à avoir trois appellations : Champagne, Coteaux champenois et Rosé des Riceys.
-steinklotz|Steinklotz (grand cru)|basrhin|b|riesling,pinotgris,gewurztraminer|67:Marlenheim|Le grand cru le plus au nord de l'Alsace, à l'entrée de la route des vins.
-kirchbergbarr|Kirchberg de Barr (grand cru)|basrhin|b|riesling,pinotgris,gewurztraminer|67:Barr|
-kastelberg|Kastelberg (grand cru)|basrhin|b|riesling|67:Andlau|Un grand cru sur des schistes, rares en Alsace.
-zotzenberg|Zotzenberg (grand cru)|basrhin|b|sylvaner,riesling,gewurztraminer|67:Mittelbergheim|Le seul grand cru d'Alsace où le sylvaner est autorisé.
-frankstein|Frankstein (grand cru)|basrhin|b|riesling,gewurztraminer|67:Dambach-la-Ville|Un grand cru sur des granites, autour de Dambach-la-Ville.
-geisberg|Geisberg (grand cru)|hautrhin|b|riesling|68:Ribeauvillé|
-altenberg|Altenberg de Bergheim (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Bergheim|L'un des grands crus où l'on peut assembler plusieurs cépages, comme on le faisait autrefois.
-rosacker|Rosacker (grand cru)|hautrhin|b|riesling|68:Hunawihr|
-schoenenbourg|Schoenenbourg (grand cru)|hautrhin|b|riesling,pinotgris,gewurztraminer|68:Riquewihr|Le grand cru de Riquewihr, réputé depuis le Moyen Âge.
-schlossberg|Schlossberg (grand cru)|hautrhin|b|riesling|68:Kaysersberg-Vignoble|Le premier grand cru reconnu en Alsace, en 1975, sur des granites.
-kaefferkopf|Kaefferkopf (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Ammerschwihr|Le 51e et dernier grand cru reconnu, en 2007.
-brand|Brand (grand cru)|hautrhin|b|riesling,pinotgris,gewurztraminer|68:Turckheim|Son nom veut dire « brûlé », à cause du soleil qui chauffe ses granites.
-hengst|Hengst (grand cru)|hautrhin|b|gewurztraminer,pinotgris,riesling|68:Wintzenheim|
-eichberg|Eichberg (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Eguisheim|
-kitterle|Kitterlé (grand cru)|hautrhin|b|riesling,gewurztraminer,pinotgris|68:Guebwiller|
-rangen|Rangen (grand cru)|hautrhin|b|riesling,pinotgris|68:Thann;68:Vieux-Thann|Le grand cru le plus au sud de l'Alsace, sur des roches volcaniques très pentues.
+steinklotz|Steinklotz (grand cru)|basrhin|b|riesling,pinotgris,gewurztraminer|67:Marlenheim|Le grand cru le plus au nord de l'Alsace, à l'entrée de la route des vins.|gc
+kirchbergbarr|Kirchberg de Barr (grand cru)|basrhin|b|riesling,pinotgris,gewurztraminer|67:Barr||gc
+kastelberg|Kastelberg (grand cru)|basrhin|b|riesling|67:Andlau|Un grand cru sur des schistes, rares en Alsace.|gc
+zotzenberg|Zotzenberg (grand cru)|basrhin|b|sylvaner,riesling,gewurztraminer|67:Mittelbergheim|Le seul grand cru d'Alsace où le sylvaner est autorisé.|gc
+frankstein|Frankstein (grand cru)|basrhin|b|riesling,gewurztraminer|67:Dambach-la-Ville|Un grand cru sur des granites, autour de Dambach-la-Ville.|gc
+geisberg|Geisberg (grand cru)|hautrhin|b|riesling|68:Ribeauvillé||gc
+altenberg|Altenberg de Bergheim (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Bergheim|L'un des grands crus où l'on peut assembler plusieurs cépages, comme on le faisait autrefois.|gc
+rosacker|Rosacker (grand cru)|hautrhin|b|riesling|68:Hunawihr||gc
+schoenenbourg|Schoenenbourg (grand cru)|hautrhin|b|riesling,pinotgris,gewurztraminer|68:Riquewihr|Le grand cru de Riquewihr, réputé depuis le Moyen Âge.|gc
+schlossberg|Schlossberg (grand cru)|hautrhin|b|riesling|68:Kaysersberg-Vignoble|Le premier grand cru reconnu en Alsace, en 1975, sur des granites.|gc
+kaefferkopf|Kaefferkopf (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Ammerschwihr|Le 51e et dernier grand cru reconnu, en 2007.|gc
+brand|Brand (grand cru)|hautrhin|b|riesling,pinotgris,gewurztraminer|68:Turckheim|Son nom veut dire « brûlé », à cause du soleil qui chauffe ses granites.|gc
+hengst|Hengst (grand cru)|hautrhin|b|gewurztraminer,pinotgris,riesling|68:Wintzenheim||gc
+eichberg|Eichberg (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Eguisheim||gc
+kitterle|Kitterlé (grand cru)|hautrhin|b|riesling,gewurztraminer,pinotgris|68:Guebwiller||gc
+rangen|Rangen (grand cru)|hautrhin|b|riesling,pinotgris|68:Thann;68:Vieux-Thann|Le grand cru le plus au sud de l'Alsace, sur des roches volcaniques très pentues.|gc
+chambertin|Chambertin|nuits|r|pinotnoir|21:Gevrey-Chambertin|Selon la tradition, c'était le vin préféré de Napoléon. Gevrey compte neuf grands crus, plus que tout autre village de Bourgogne.|gc
+closroche|Clos de la Roche|nuits|r|pinotnoir|21:Morey-Saint-Denis||gc
+clostart|Clos de Tart|nuits|r|pinotnoir|21:Morey-Saint-Denis|Des religieuses cisterciennes l'ont planté au XIIe siècle ; c'est aujourd'hui un monopole, qui appartient tout entier à un seul domaine.|gc
+musigny|Musigny|nuits|rb|pinotnoir,chardonnay|21:Chambolle-Musigny|Le seul grand cru de la Côte de Nuits à produire aussi un peu de vin blanc.|gc
+bonnesmares|Bonnes-Mares|nuits|r|pinotnoir|21:Chambolle-Musigny;21:Morey-Saint-Denis|À cheval sur deux communes, Chambolle-Musigny et Morey-Saint-Denis.|gc
+closvougeot|Clos de Vougeot|nuits|r|pinotnoir|21:Vougeot|Entouré de murs par les moines cisterciens de Cîteaux au Moyen Âge, ses 50 hectares sont aujourd'hui partagés entre plus de 80 propriétaires.|gc
+echezeaux|Échezeaux|nuits|r|pinotnoir|21:Flagey-Echezeaux|Flagey-Échezeaux n'a pas d'appellation communale : ses vins de village sont vendus sous le nom de Vosne-Romanée.|gc
+grandsechezeaux|Grands-Échezeaux|nuits|r|pinotnoir|21:Flagey-Echezeaux||gc
+romaneeconti|Romanée-Conti|nuits|r|pinotnoir|21:Vosne-Romanée|Moins de deux hectares, et l'un des vins les plus chers du monde. Il tient son nom du prince de Conti, qui l'acheta en 1760.|gc
+tache|La Tâche|nuits|r|pinotnoir|21:Vosne-Romanée|Comme la Romanée-Conti, c'est un monopole du Domaine de la Romanée-Conti.|gc
+richebourg|Richebourg|nuits|r|pinotnoir|21:Vosne-Romanée||gc
+corton|Corton|beaune|rb|pinotnoir,chardonnay|21:Aloxe-Corton;21:Ladoix-Serrigny;21:Pernand-Vergelesses|Le seul grand cru rouge de la Côte de Beaune, et le plus vaste de Bourgogne.|gc
+cortoncharlemagne|Corton-Charlemagne|beaune|b|chardonnay|21:Aloxe-Corton;21:Pernand-Vergelesses;21:Ladoix-Serrigny|Selon la tradition, Charlemagne possédait des vignes sur cette colline et les aurait fait planter en blanc pour ne plus tacher sa barbe de vin rouge.|gc
+montrachet|Montrachet|beaune|b|chardonnay|21:Puligny-Montrachet;21:Chassagne-Montrachet|Alexandre Dumas disait qu'il faut le boire à genoux et tête découverte.|gc
+batard|Bâtard-Montrachet|beaune|b|chardonnay|21:Puligny-Montrachet;21:Chassagne-Montrachet|Juste en contrebas du Montrachet, à cheval sur Puligny et Chassagne.|gc
+chevalier|Chevalier-Montrachet|beaune|b|chardonnay|21:Puligny-Montrachet|Juste au-dessus du Montrachet, sur un sol plus pierreux.|gc
+chablisgc|Chablis grand cru|chablis|b|chardonnay|89:Chablis|Une seule appellation, en sept climats sur un coteau face à la ville : Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur et Vaudésir.|gc

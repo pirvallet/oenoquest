@@ -76,6 +76,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await play('qui', ans, '20-qui');
   await play('deg', ans, '30-deg');
   await play('vin', ans, '40-vin');
+  await play('quiz', ans, '45-quiz');
   await play('exp', ans, '50-exp');
   await page.click('#tabs [data-t="carnet"]');
   await shot('60-carnet');

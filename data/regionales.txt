@@ -1,0 +1,21 @@
+# Appellations régionales : elles couvrent toute une région (ou presque), on ne les place donc pas sur la carte.
+# id|nom|région|couleurs (r rouge, b blanc, o rosé)|cépages|note
+bourgogneaoc|Bourgogne|bourgogne|rbo|pinotnoir,chardonnay|La base de la hiérarchie bourguignonne, qui compte quatre niveaux : appellation régionale, village, premier cru et grand cru.
+aligoteaoc|Bourgogne Aligoté|bourgogne|b|aligote|Un blanc vif, qu'on mélange à de la crème de cassis pour faire le kir.
+cremantbourgogne|Crémant de Bourgogne|bourgogne|bo|pinotnoir,chardonnay|Un effervescent de méthode traditionnelle, comme le champagne, mais produit en Bourgogne.
+vinsavoie|Vin de Savoie|savoie|rbo|jacquere,mondeuse,gamay|Elle compte seize dénominations de crus (Apremont, Chignin, Arbin…), que l'on ajoute à son nom sur l'étiquette.
+cremantjura|Crémant du Jura|jura|bo|chardonnay,pinotnoir,poulsard|
+macvin|Macvin du Jura|jura|rbo|savagnin,chardonnay,poulsard,trousseau|Un vin de liqueur : du jus de raisin à peine fermenté, auquel on ajoute de l'eau-de-vie de marc du Jura.
+cdr|Côtes du Rhône|rhone|rbo|grenache,syrah,mourvedre,cinsault,clairette|L'appellation la plus vaste de la vallée du Rhône, du nord au sud.
+cdrvillages|Côtes du Rhône Villages|rhone|rbo|grenache,syrah,mourvedre|Un cran au-dessus des Côtes du Rhône ; certains villages peuvent ajouter leur nom sur l'étiquette, comme Sablet ou Plan de Dieu.
+languedocaoc|Languedoc|languedoc|rbo|grenache,syrah,mourvedre,carignan,cinsault|L'appellation régionale du Languedoc et du Roussillon, créée en 2007.
+cotesroussillon|Côtes du Roussillon|languedoc|rbo|carignan,grenache,syrah,mourvedre|
+bordeauxaoc|Bordeaux|bordeaux|rbo|merlot,cabsauv,cabfranc,sauvignon,semillon|On peut la produire dans presque tout le vignoble de la Gironde.
+bordeauxsup|Bordeaux supérieur|bordeaux|rb|merlot,cabsauv,cabfranc|Des règles plus strictes que pour l'appellation Bordeaux, notamment des rendements plus faibles.
+cremantbordeaux|Crémant de Bordeaux|bordeaux|bo|semillon,sauvignon,cabfranc,merlot|
+anjouaoc|Anjou|loire|rbo|chenin,cabfranc|
+touraineaoc|Touraine|loire|rbo|sauvignon,cabfranc,chenin|En Touraine, le blanc est surtout fait de sauvignon, alors que le chenin domine à Vouvray et Montlouis.
+cremantloire|Crémant de Loire|loire|bo|chenin,chardonnay,cabfranc|
+champagneaoc|Champagne|champagne|bo|chardonnay,pinotnoir,meunier|Une seule appellation pour tous les champagnes ; « grand cru » et « premier cru » sont des mentions qui s'ajoutent quand tous les raisins viennent de communes ainsi classées.
+alsaceaoc|Alsace|alsace|rbo|riesling,gewurztraminer,pinotgris,sylvaner,muscat,pinotnoir|L'une des rares appellations françaises où l'on indique presque toujours le cépage sur l'étiquette.
+cremantalsace|Crémant d'Alsace|alsace|bo|riesling,pinotgris,chardonnay,pinotnoir|Le crémant le plus produit de France.

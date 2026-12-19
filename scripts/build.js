@@ -22,11 +22,28 @@ const cepages = lines('data/cepages.txt').map(l => {
 });
 const CBY = Object.fromEntries(cepages.map(c => [c.id, c]));
 const apps = lines('data/appellations.txt').map(l => {
-  const [id, nom, zone, couleurs, ceps, communes, note] = l.split('|');
+  const [id, nom, zone, couleurs, ceps, communes, note, rang] = l.split('|');
   if (!ZBY[zone]) throw new Error('zone inconnue : ' + zone);
   for (const c of ceps.split(',')) if (!CBY[c]) throw new Error('cépage inconnu : ' + c + ' (' + nom + ')');
-  return { id, nom, zone, region: ZBY[zone].region, couleurs: couleurs.split(''), ceps: ceps.split(','), communes: communes.split(';'), note: (note || '').trim() };
+  return { id, nom, zone, region: ZBY[zone].region, couleurs: couleurs.split(''), ceps: ceps.split(','), communes: communes.split(';'), note: (note || '').trim(), rang: (rang || '').trim() };
 });
+for (const a of apps) if (apps.filter(b => b.id === a.id).length > 1) throw new Error('identifiant en double : ' + a.id);
+// Appellations régionales : sans commune, rattachées à une région
+const regionales = lines('data/regionales.txt').map(l => {
+  const [id, nom, region, couleurs, ceps, note] = l.split('|');
+  if (!RBY[region]) throw new Error('région inconnue : ' + region);
+  for (const c of ceps.split(',')) if (!CBY[c]) throw new Error('cépage inconnu : ' + c + ' (' + nom + ')');
+  if (apps.find(a => a.id === id)) throw new Error('identifiant déjà pris : ' + id);
+  return { id, nom, region, couleurs: couleurs.split(''), ceps: ceps.split(','), note: (note || '').trim() };
+});
+// Questions sur les crus et les classements
+const quiz = JSON.parse(rd('data/quiz.json'));
+for (const q of quiz) {
+  if (q.region !== 'france' && !RBY[q.region]) throw new Error('quiz : région ' + q.region);
+  if (q.app && !apps.find(a => a.id === q.app)) throw new Error('quiz : appellation ' + q.app);
+  if (q.reg && !regionales.find(a => a.id === q.reg)) throw new Error('quiz : appellation régionale ' + q.reg);
+  if (q.ko.length !== 3 || q.ko.includes(q.ok)) throw new Error('quiz : propositions de ' + q.id);
+}
 const vinif = JSON.parse(rd('data/vinification.json'));
 const degust = JSON.parse(rd('data/degustation.json'));
 for (const d of degust) { if (!CBY[d.cepage]) throw new Error('dégustation : cépage ' + d.cepage); if (!apps.find(a => a.id === d.app)) throw new Error('dégustation : appellation ' + d.app); }
@@ -54,7 +71,7 @@ const topo = simplify(topojson.topology({ communes: { type: 'FeatureCollection',
 const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', features: france } }, 1e4), 0.5);
 
 for (const r of regions) delete r.deps;
-const DB = { regions, zones, cepages, apps, vinif, degust, topo, ftopo };
+const DB = { regions, zones, cepages, apps, regionales, quiz, vinif, degust, topo, ftopo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 
@@ -69,4 +86,4 @@ let html = rd('src/template.html');
 html = html.replace('/*FONTS*/', () => fonts.join('\n')).replace('/*LIBS*/', () => libs).replace('/*DATA*/', () => 'const DB=' + JSON.stringify(DB) + ';');
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist/index.html'), html);
-console.log('OK', apps.length, 'appellations,', cepages.length, 'cépages,', used.size, 'communes,', (html.length / 1024 | 0) + ' Ko');
+console.log('OK', apps.length, 'appellations +', regionales.length, 'régionales,', quiz.length, 'questions,', cepages.length, 'cépages,', used.size, 'communes,', (html.length / 1024 | 0) + ' Ko');

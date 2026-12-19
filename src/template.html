@@ -184,6 +184,7 @@ nav.tabs button.on{color:var(--acc)}
     <div class="prog"><div class="bar"><i id="ovBar"></i></div><span id="ovCount"></span></div>
     <div class="map ov" id="ovMap"></div>
     <div class="legend"><span><i style="background:#ddd5cb"></i>À découvrir</span><span><i style="background:var(--s1)"></i>Vu</span><span><i style="background:var(--s2)"></i>En cours</span><span><i style="background:var(--s3)"></i>Maîtrisé</span></div>
+    <div id="ovRegs"></div>
   </div>
   <div id="zv" class="hidden">
     <button class="back" id="zvBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="zvReg"></span></button>
@@ -278,6 +279,8 @@ function suggest(input, pool, k=5){
 /* =================== DONNÉES =================== */
 // Organisation : pays > région > zone > appellation (prête pour l'Espagne et l'Italie)
 const REGIONS = DB.regions, ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps, DEG = DB.degust, VINIF = DB.vinif;
+const REGS = DB.regionales, QUIZ = DB.quiz; // appellations régionales (sans commune) et questions sur les crus et classements
+const RABY = Object.fromEntries(REGS.map(a=>[a.id,a]));
 const RBY = Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
 const CBY = Object.fromEntries(CEPS.map(c=>[c.id,c]));
@@ -394,7 +397,8 @@ function drawGeo(el, opts){
   if(opts.labels==='apps'){
     // Étiquettes qui se chevauchent : masquées tant qu'on n'a pas zoomé
     const boxes=[];
-    for(const a of opts.apps){ const [cx,cy0]=path.centroid(appGeom(a)); if(!isFinite(cx)) continue; const dup=opts.apps.filter(b=>b!==a && b.cids.join()===a.cids.join() && b.id<a.id).length;
+    for(const a of opts.apps){ if(a.rang==='gc' && opts.apps.some(b=>b.rang!=='gc' && b.cids.some(c=>a.cids.includes(c)))) continue; // le grand cru reste dans la liste et sur la fiche du village
+      const [cx,cy0]=path.centroid(appGeom(a)); if(!isFinite(cx)) continue; const dup=opts.apps.filter(b=>b!==a && b.cids.join()===a.cids.join() && b.id<a.id).length;
       const cy=cy0+3+dup*12, bw=a.nom.length*5.4+4, bx={x0:cx-bw/2, x1:cx+bw/2, y0:cy-10, y1:cy+2};
       const hit=boxes.some(o=>bx.x0<o.x1 && bx.x1>o.x0 && bx.y0<o.y1 && bx.y1>o.y0); if(!hit) boxes.push(bx);
       s+=`<text class="al${hit?' hid':''}" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(a.nom)}</text>`; }
@@ -489,7 +493,10 @@ function renderRegion(){
   $('ovSub').textContent=`${r.pays} · Étape ${r.ordre} sur ${REGIONS.length}`; $('ovTitle').textContent=r.nom; $('ovAcc').textContent=r.accroche;
   $('ovBar').style.width=(100*n/as.length)+'%'; $('ovCount').textContent=`${n} / ${as.length} appellations`;
   drawGeo($('ovMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'zones', tap:c=>{ zoneOpen=COMM_APPS[c][0].zone; renderCarte(); }, tapZone:z=>{ zoneOpen=z; renderCarte(); }});
+  const rg=REGS.filter(a=>a.region===r.id);
+  $('ovRegs').innerHTML=rg.length?`<div class="section-t">Appellations régionales</div><p class="muted" style="font-size:13px;margin:-4px 0 10px;line-height:1.45">Elles couvrent toute la région ou presque : elles ne sont pas sur la carte.</p><div class="chips">${rg.map(a=>`<button class="chip" data-ra="${a.id}">${esc(a.nom)}</button>`).join('')}</div>`:'';
 }
+$('ovRegs').addEventListener('click', e=>{ const b=e.target.closest('[data-ra]'); if(b) ficheReg(RABY[b.dataset.ra]); });
 function renderZone(){
   const z=ZBY[zoneOpen], as=APPS.filter(a=>a.zone===z.id);
   $('zvReg').textContent=RBY[z.region].nom; $('zvTitle').textContent=z.nom; $('zvSol').textContent=z.sol; $('zvSol').classList.toggle('hidden',!z.sol);
@@ -508,6 +515,7 @@ const ICON = {
   qui:'<circle cx="9" cy="9" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="19" r="2"/><path d="M12 6V2"/>',
   deg:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/>',
   vin:'<path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/>',
+  quiz:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/>',
 };
 const MODES = [
   {id:'exp', t:'Expédition', d:'Un peu de tout, choisi selon ce que tu connais le moins'},
@@ -515,6 +523,7 @@ const MODES = [
   {id:'qui', t:'Qui suis-je ?', d:'Trouve le cépage avec le moins d\u2019indices possible'},
   {id:'deg', t:'Dégustation à l\u2019aveugle', d:'Une robe, un nez, une bouche : de quel vin s\u2019agit-il ?'},
   {id:'vin', t:'De la vigne au verre', d:'Remets les étapes de la vinification dans l\u2019ordre'},
+  {id:'quiz', t:'Crus et classements', d:'Grands crus, classement de 1855, appellations régionales'},
 ];
 let jeuReg = S.opt.jeuReg || 'Tout';
 if(jeuReg!=='Tout' && !RBY[jeuReg]) jeuReg=(REGIONS.find(r=>r.nom===jeuReg)||{id:'Tout'}).id; // ancien format : le nom
@@ -548,7 +557,7 @@ let sheetOpen=false;
 function openSheet(html){ $('pane').innerHTML='<div class="grab"></div>'+html; $('sheet').classList.remove('hidden'); $('pane').scrollTop=0; sheetOpen=true; }
 function closeSheet(){ $('sheet').classList.add('hidden'); sheetOpen=false; if(onSheetClose){ const f=onSheetClose; onSheetClose=null; f(); } }
 let onSheetClose=null;
-$('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); });
+$('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); const r=e.target.closest('[data-ra]'); if(r) return ficheReg(RABY[r.dataset.ra]); });
 const mastChip = k => `<span class="chip" title="${esc(nextTxt(k))}">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${seen(k)?' · '+score(k)+' / 100':''}</span>`;
 const nextLine = k => seen(k) ? `<p class="muted" style="font-size:12.5px;margin:6px 0 0;text-align:right">${esc(nextTxt(k)[0].toUpperCase()+nextTxt(k).slice(1))}</p>` : '';
 const closeBtn = '<button class="close back" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button>';
@@ -557,7 +566,7 @@ function ficheApp(a, also=[]){
   openSheet(`<div class="ftop">${closeBtn}${mastChip('a:'+a.id)}</div>${nextLine('a:'+a.id)}
   <div class="eyebrow" style="margin-top:6px">${esc(RBY[a.region].nom)} · ${esc(z.nom)}</div>
   <h2 style="font-size:32px;margin-top:4px">${esc(a.nom)}</h2>
-  <div class="chips" style="margin-top:12px">${a.couleurs.map(c=>`<span class="chip line">${COULEUR[c]}</span>`).join('')}</div>
+  <div class="chips" style="margin-top:12px">${a.rang==='gc'?'<span class="chip">Grand cru</span>':''}${a.couleurs.map(c=>`<span class="chip line">${COULEUR[c]}</span>`).join('')}</div>
   <div class="section-t">Cépages</div>
   <div class="chips">${a.ceps.map(c=>`<button class="chip" data-fc="${c}"><span class="dot ${CBY[c].couleur}"></span>${esc(CBY[c].nom)}</button>`).join('')}</div>
   <div class="section-t">Commune${a.cids.length>1?'s':''}</div>
@@ -565,6 +574,17 @@ function ficheApp(a, also=[]){
   ${z.sol?`<div class="section-t">Sols</div><p style="margin:0;font-size:14px;line-height:1.5">${esc(z.sol)}</p>`:''}
   ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}
   ${also.length?`<div class="section-t">Sur la même commune</div><div class="chips">${also.map(b=>`<button class="chip" data-fa="${b.id}">${esc(b.nom)}</button>`).join('')}</div>`:''}`);
+}
+function ficheReg(a){
+  openSheet(`<div class="ftop">${closeBtn}<span class="chip line">Appellation régionale</span></div>
+  <div class="eyebrow" style="margin-top:6px">${esc(RBY[a.region].nom)}</div>
+  <h2 style="font-size:32px;margin-top:4px">${esc(a.nom)}</h2>
+  <div class="chips" style="margin-top:12px">${a.couleurs.map(c=>`<span class="chip line">${COULEUR[c]}</span>`).join('')}</div>
+  <div class="section-t">Cépages principaux</div>
+  <div class="chips">${a.ceps.map(c=>`<button class="chip" data-fc="${c}"><span class="dot ${CBY[c].couleur}"></span>${esc(CBY[c].nom)}</button>`).join('')}</div>
+  <div class="section-t">Où</div>
+  <p style="margin:0;font-size:14px;line-height:1.5">Dans toute la région ${esc(RBY[a.region].nom)}, ou presque.</p>
+  ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}`);
 }
 const LEAF = `<svg class="leaf" width="230" height="120" viewBox="0 0 300 172" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M90 150 C70 140 40 128 32 100 C44 100 52 96 54 88 C40 80 30 62 36 44 C52 50 64 56 70 62 C70 44 78 28 90 18 C102 28 110 44 110 62 C116 56 128 50 144 44 C150 62 140 80 126 88 C128 96 136 100 148 100 C140 128 110 140 90 150Z"/><path d="M90 166 L90 40 M90 110 L52 72 M90 110 L128 72 M90 132 L46 102 M90 132 L134 102" stroke-width="0.8"/><path d="M232 10 C230 22 232 28 232 34 M232 22 C244 16 252 18 258 24"/><g>${[[214,42],[232,42],[250,42],[205,58],[223,58],[241,58],[259,58],[214,74],[232,74],[250,74],[223,90],[241,90],[232,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g></svg>`;
 const dots = n => `<span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
@@ -578,7 +598,7 @@ function ficheCep(c){
   <div class="section-t">Arômes</div>
   <div class="chips">${c.aj.split(',').map(s=>s.trim()).map(s=>`<span class="chip">${esc(s[0].toUpperCase()+s.slice(1))}</span>`).join('')}${c.ae?`<span class="chip line">Avec l\u2019âge : ${esc(c.ae[0].toLowerCase()+c.ae.slice(1))}</span>`:''}</div>
   <div class="section-t">Où le trouver dans le jeu</div>
-  <div class="chips">${as.map(a=>`<button class="chip" data-fa="${a.id}">${esc(a.nom)}</button>`).join('')}</div>
+  <div class="chips">${as.map(a=>`<button class="chip" data-fa="${a.id}">${esc(a.nom)}</button>`).join('')}${REGS.filter(a=>a.ceps.includes(c.id)).map(a=>`<button class="chip line" data-ra="${a.id}">${esc(a.nom)}</button>`).join('')}</div>
   ${c.savez?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(c.savez)}</p></div>`:''}`);
 }
 function ficheVin(t){
@@ -590,13 +610,13 @@ function ficheRegion(r){
   <div class="eyebrow" style="margin-top:6px">${esc(r.pays)} · Étape ${r.ordre} sur ${REGIONS.length}</div>
   <h2 style="font-size:32px;margin-top:4px">${esc(r.nom)}</h2>
   <p style="line-height:1.5;margin:12px 0 0">${esc(r.accroche)}</p>
-  <p class="muted" style="font-size:14px;line-height:1.5;margin:12px 0 0">Ses appellations arrivent bientôt dans le jeu. En attendant, la Bourgogne et la Savoie t\u2019attendent.</p>`);
+  <p class="muted" style="font-size:14px;line-height:1.5;margin:12px 0 0">Ses appellations arrivent bientôt dans le jeu. En attendant, les autres régions t\u2019attendent.</p>`);
 }
 function ficheFor(x){ return x.type==='a' ? ()=>ficheApp(ABY[x.id]) : x.type==='c' ? ()=>ficheCep(CBY[x.id]) : ()=>ficheVin(x.id); }
 
 /* =================== PARTIE =================== */
 let G=null, timer=null;
-const TOTALS={loc:10, qui:5, deg:6, vin:1, exp:8};
+const TOTALS={loc:10, qui:5, deg:6, vin:1, quiz:8, exp:8};
 function plan(mode, reg){
   const as=appsOf(reg), cs=CEPS.filter(c=>reg==='Tout'||cepRegions(c).includes(reg)), ds=DEG.filter(d=>reg==='Tout'||ABY[d.app].region===reg);
   // « Proche de ce que tu connais » : une zone où tu as déjà situé une appellation, un cépage déjà rencontré
@@ -605,11 +625,13 @@ function plan(mode, reg){
   const qui=n=>pickW(cs, c=>'c:'+c.id, n, c=>APPS.some(a=>a.ceps.includes(c.id) && seen('a:'+a.id))).map(c=>({k:'qui', c}));
   const deg=n=>pickW(ds, d=>'d:'+d.id, n, d=>seen('c:'+d.cepage)).map(d=>({k:'deg', d}));
   const triv=n=>{ const all=['rouge','blanc'].flatMap(t=>VINIF[t].etapes.map((e,i)=>({t,i,e}))); return pickW(all, x=>'s:'+x.t+':'+x.i, n).map(x=>({k:'triv', ...x})); };
+  const qz=n=>pickW(QUIZ.filter(x=>reg==='Tout'||x.region===reg||x.region==='france'), x=>'q:'+x.id, n).map(x=>({k:'quiz', x}));
+  if(mode==='quiz') return qz(TOTALS.quiz);
   if(mode==='loc') return loc(TOTALS.loc);
   if(mode==='qui') return qui(TOTALS.qui);
   if(mode==='deg') return deg(TOTALS.deg);
   if(mode==='vin') return [{k:'vin', t: score('v:rouge')<=score('v:blanc') ? 'rouge' : 'blanc'}];
-  return shuffle([...loc(3), ...qui(2), ...deg(2), ...triv(1)]);
+  return shuffle([...loc(3), ...qui(2), ...deg(1), ...triv(1), ...qz(1)]);
 }
 function start(mode, reg){
   reg = reg || 'Tout';
@@ -622,7 +644,7 @@ function next(){
   if(G.i>=G.qs.length) return finish();
   const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
   window.scrollTo(0,0);
-  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, vin:askVin})[q.k](q);
+  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, vin:askVin})[q.k](q);
 }
 function meet(type, id){ const k=type+':'+id; if(!G.seen.find(x=>x.k===k)) G.seen.push({k, type, id}); const a=anecdotes().find(x=>x.k===k); if(a && !S.anec[k]){ S.anec[k]=1; G.newAnec.push(a); } }
 // Affiche le verdict sous la question. auto : passe tout seul à la suite (sauf si une fiche est ouverte)
@@ -715,6 +737,17 @@ function askTriv(q){
     const ok=opts[+b.dataset.i]===e.ok; [...$('q').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(opts[+x.dataset.i]===e.ok) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
     credit('s:'+q.t+':'+q.i, ok); if(ok) G.score+=10;
     verdict($('q'), ok, ok?'Exact !':'Pas tout à fait.', esc(e.texte), ()=>ficheVin(q.t), false); };
+}
+
+/* --- Crus et classements : une question, quatre propositions --- */
+function askQuiz(q){
+  const x=q.x, opts=shuffle([x.ok, ...x.ko]);
+  $('q').innerHTML=`<div class="eyebrow qk">Crus et classements · ${esc(x.theme)}</div><div class="stem"><h2>${esc(x.q)}</h2></div>${optsHtml(opts, 'data-i')}`;
+  $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+    const ok=opts[+b.dataset.i]===x.ok; [...$('q').querySelectorAll('.opt')].forEach(o=>{ o.disabled=true; if(opts[+o.dataset.i]===x.ok) o.classList.add('ok'); else if(o===b) o.classList.add('ko'); });
+    credit('q:'+x.id, ok); if(x.app) meet('a', x.app); if(ok) G.score+=10;
+    const fiche = x.app ? ()=>ficheApp(ABY[x.app]) : x.reg ? ()=>ficheReg(RABY[x.reg]) : null;
+    verdict($('q'), ok, ok?'Exact !':`C\u2019était : ${x.ok}.`, esc(x.texte), fiche, false); };
 }
 
 /* --- De la vigne au verre : remettre les étapes dans l'ordre --- */
