@@ -22,3 +22,11 @@ csud|corse|Ajaccio et le Sud|Granites décomposés en arène, autour d'Ajaccio e
 lherault|languedoc|Hérault|Schistes à Faugères et Saint-Chinian, calcaires au Pic Saint-Loup, sables et calcaires près de l'étang de Thau.
 laude|languedoc|Aude|Une mosaïque de calcaires, de schistes et de marnes, entre la Montagne noire et les Corbières.
 roussillon|languedoc|Roussillon|Schistes noirs, en terrasses au-dessus de la Méditerranée à Banyuls et Collioure, et dans la vallée de l'Agly à Maury.
+medoc|bordeaux|Médoc|Croupes de graves, des galets et des graviers déposés par la Garonne, qui drainent l'eau et gardent la chaleur.
+graves|bordeaux|Graves et Sauternais|Graves et sables sur la rive gauche de la Garonne ; à Sauternes, les brumes d'automne du Ciron favorisent la pourriture noble.
+libournais|bordeaux|Libournais|Plateau calcaire et côtes argilo-calcaires à Saint-Émilion, argiles et graves à Pomerol.
+entredeux|bordeaux|Entre-deux-Mers|Plateau d'argiles et de calcaires entre la Garonne et la Dordogne.
+bergeracois|sudouest|Bergeracois|Coteaux calcaires et argileux de la Dordogne, dans le prolongement du vignoble bordelais.
+lot|sudouest|Cahors et la vallée du Lot|Terrasses de graves dans les méandres du Lot, et plateaux calcaires des causses.
+toulousain|sudouest|Toulousain et Tarn|Terrasses de graves et de limons (les boulbènes) à Fronton, calcaires et graves à Gaillac.
+pyrenees|sudouest|Piémont pyrénéen|Coteaux d'argiles et de galets au pied des Pyrénées, sous un climat océanique.

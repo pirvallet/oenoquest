@@ -238,5 +238,65 @@
   "nez": "Raisin frais, rose, abricot confit",
   "bouche": "Douce, onctueuse, finale fraîche",
   "pourquoi": "Un vin qui sent le raisin frais, doux et onctueux : un muscat à petits grains muté, un vin doux naturel."
+ },
+ {
+  "id": "pauillac",
+  "vin": "Pauillac",
+  "cepage": "cabsauv",
+  "app": "pauillac",
+  "robe": "Rubis profond, presque opaque",
+  "nez": "Cassis, cèdre, une pointe de poivron, notes boisées",
+  "bouche": "Tanins fermes et serrés, acidité fraîche, longue finale",
+  "pourquoi": "Le cassis, le cèdre et des tanins puissants faits pour vieillir : le cabernet sauvignon, roi des graves du Médoc, à Pauillac."
+ },
+ {
+  "id": "pomerol",
+  "vin": "Pomerol",
+  "cepage": "merlot",
+  "app": "pomerol",
+  "robe": "Grenat profond",
+  "nez": "Prune, cerise noire, truffe",
+  "bouche": "Ronde et veloutée, tanins souples, corps ample",
+  "pourquoi": "Un vin rond et velouté, aux fruits noirs mûrs et à la truffe : le merlot sur les argiles de Pomerol."
+ },
+ {
+  "id": "sauternes",
+  "vin": "Sauternes",
+  "cepage": "semillon",
+  "app": "sauternes",
+  "robe": "Or intense",
+  "nez": "Abricot sec, miel, safran, agrumes confits",
+  "bouche": "Liquoreuse, riche, équilibrée par une belle acidité",
+  "pourquoi": "Le miel et le safran, avec une grande douceur : la pourriture noble du sémillon, la signature de Sauternes."
+ },
+ {
+  "id": "cahors",
+  "vin": "Cahors",
+  "cepage": "malbec",
+  "app": "cahors",
+  "robe": "Pourpre très sombre, presque noir",
+  "nez": "Mûre, prune, violette, réglisse",
+  "bouche": "Tanins puissants, corps plein, fraîcheur",
+  "pourquoi": "Une robe presque noire et des fruits noirs : le malbec, ou côt, qui a valu à Cahors son surnom de « vin noir »."
+ },
+ {
+  "id": "madiran",
+  "vin": "Madiran",
+  "cepage": "tannat",
+  "app": "madiran",
+  "robe": "Grenat sombre",
+  "nez": "Mûre, cassis, épices, une note de cuir",
+  "bouche": "Très tannique, corps puissant, finale ferme",
+  "pourquoi": "Des tanins aussi puissants trahissent le tannat, le cépage roi de Madiran."
+ },
+ {
+  "id": "jurancon",
+  "vin": "Jurançon moelleux",
+  "cepage": "petitmanseng",
+  "app": "jurancon",
+  "robe": "Or",
+  "nez": "Ananas, mangue, coing, épices",
+  "bouche": "Douce mais très vive, finale fraîche",
+  "pourquoi": "Des fruits exotiques et une douceur portée par une acidité vive : le petit manseng passerillé du Jurançon."
  }
 ]

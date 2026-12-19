@@ -117,3 +117,30 @@ banyuls|Banyuls|roussillon|rb|grenache|66:Banyuls-sur-Mer;66:Cerbère|Un vin dou
 maury|Maury|roussillon|r|grenache|66:Maury|Un vin doux naturel de grenache sur des schistes noirs ; il existe aussi en vin sec depuis 2011.
 rivesaltes|Rivesaltes|roussillon|rb|grenache|66:Rivesaltes;66:Espira-de-l'Agly|Le Roussillon produit l'essentiel des vins doux naturels de France.
 cotesroussillonvillages|Côtes du Roussillon Villages|roussillon|r|carignan,grenache,syrah,mourvedre|66:Latour-de-France;66:Caramany;66:Lesquerde|Seuls les villages du nord du département, dans la vallée de l'Agly, y ont droit.
+saintestephe|Saint-Estèphe|medoc|r|cabsauv,merlot,cabfranc|33:Saint-Estèphe|La plus septentrionale des quatre grandes appellations communales du Médoc ; ses sols plus argileux donnent des vins plus fermes.
+pauillac|Pauillac|medoc|r|cabsauv,merlot,cabfranc|33:Pauillac|Trois des cinq premiers grands crus du classement de 1855 s'y trouvent : Lafite, Latour et Mouton Rothschild.
+saintjulien|Saint-Julien|medoc|r|cabsauv,merlot,cabfranc|33:Saint-Julien-Beychevelle|Aucun premier grand cru, mais onze crus classés en 1855.
+margaux|Margaux|medoc|r|cabsauv,merlot,cabfranc|33:Margaux-Cantenac;33:Soussans;33:Arsac;33:Labarde|L'appellation qui compte le plus de crus classés en 1855, dont le château Margaux, premier grand cru.
+listrac|Listrac-Médoc|medoc|rb|cabsauv,merlot|33:Listrac-Médoc|
+moulis|Moulis-en-Médoc|medoc|r|cabsauv,merlot|33:Moulis-en-Médoc|
+hautmedoc|Haut-Médoc|medoc|r|cabsauv,merlot,cabfranc|33:Saint-Laurent-Médoc;33:Cussac-Fort-Médoc;33:Ludon-Médoc|Elle entoure les grandes appellations communales du Médoc, de Blanquefort à Saint-Seurin-de-Cadourne.
+medocaoc|Médoc|medoc|r|cabsauv,merlot|33:Saint-Yzans-de-Médoc;33:Bégadan;33:Lesparre-Médoc|Le nord de la presqu'île, autrefois appelé Bas-Médoc.
+pessac|Pessac-Léognan|graves|rb|cabsauv,merlot,sauvignon,semillon|33:Pessac;33:Léognan;33:Martillac|Le château Haut-Brion, à Pessac, est le seul vin hors du Médoc classé premier grand cru en 1855.
+gravesaoc|Graves|graves|rb|cabsauv,merlot,sauvignon,semillon|33:Podensac;33:Portets;33:Langon|Elle porte le nom de son sol : les graves, ces graviers roulés par la Garonne.
+sauternes|Sauternes|graves|b|semillon,sauvignon|33:Sauternes;33:Bommes;33:Fargues;33:Preignac|Le château d'Yquem fut le seul classé premier cru supérieur en 1855.
+barsac|Barsac|graves|b|semillon,sauvignon|33:Barsac|Ses liquoreux peuvent porter l'appellation Barsac ou l'appellation Sauternes.
+saintemilion|Saint-Émilion|libournais|r|merlot,cabfranc|33:Saint-Émilion;33:Saint-Christophe-des-Bardes;33:Saint-Hippolyte|Son classement des crus est révisé environ tous les dix ans. Le village et ses vignes sont inscrits au patrimoine mondial de l'Unesco.
+pomerol|Pomerol|libournais|r|merlot,cabfranc|33:Pomerol|Aucun classement officiel, et pourtant des vins parmi les plus chers du monde, comme Petrus, presque pur merlot sur argile bleue.
+lalande|Lalande-de-Pomerol|libournais|r|merlot,cabfranc|33:Lalande-de-Pomerol;33:Néac|
+fronsac|Fronsac|libournais|r|merlot,cabfranc|33:Fronsac;33:Saint-Michel-de-Fronsac|
+entredeuxmers|Entre-deux-Mers|entredeux|b|sauvignon,semillon|33:Créon;33:Targon;33:Sauveterre-de-Guyenne|Son nom désigne la terre entre deux fleuves, la Garonne et la Dordogne. L'appellation ne produit que des blancs secs.
+bergeracaoc|Bergerac|bergeracois|rbo|merlot,cabsauv,cabfranc,malbec,semillon,sauvignon|24:Bergerac;24:Gardonne;24:Prigonrieux|
+monbazillac|Monbazillac|bergeracois|b|semillon,sauvignon|24:Monbazillac;24:Pomport;24:Colombier|Un liquoreux de pourriture noble, comme Sauternes. C'est l'une des premières AOC françaises, en 1936.
+pecharmant|Pécharmant|bergeracois|r|merlot,cabsauv,cabfranc,malbec|24:Creysse;24:Lembras|Son nom viendrait de « pech », la colline en occitan.
+cahors|Cahors|lot|r|malbec,merlot,tannat|46:Prayssac;46:Puy-l'Évêque;46:Luzech;46:Parnac|Le « vin noir » de Cahors était déjà réputé au Moyen Âge. Le malbec, ici appelé côt, doit y représenter au moins 70 % de l'assemblage.
+fronton|Fronton|toulousain|ro|negrette,syrah,cabfranc|31:Fronton;31:Villaudric|La négrette, cépage local, doit représenter au moins la moitié de l'assemblage.
+gaillac|Gaillac|toulousain|rbo|mauzac,syrah|81:Gaillac;81:Cahuzac-sur-Vère;81:Lisle-sur-Tarn|L'un des plus anciens vignobles de France, planté dès l'époque romaine. On y fait aussi des effervescents de méthode ancestrale.
+madiran|Madiran|pyrenees|r|tannat,cabsauv,cabfranc|65:Madiran;32:Viella;64:Crouseilles|Le tannat doit y représenter au moins 60 %. C'est ici qu'est née, en 1991, la micro-oxygénation, pour assouplir ses tanins.
+pacherenc|Pacherenc du Vic-Bilh|pyrenees|b|petitmanseng|65:Madiran;32:Viella|Les blancs secs ou moelleux de l'aire de Madiran. Son nom viendrait du gascon et voudrait dire « piquets en rang ».
+jurancon|Jurançon|pyrenees|b|petitmanseng|64:Jurançon;64:Monein;64:Gan|On raconte qu'à la naissance du futur Henri IV, on lui frotta les lèvres avec de l'ail et quelques gouttes de jurançon.
+irouleguy|Irouléguy|pyrenees|rbo|tannat,cabfranc|64:Irouléguy;64:Saint-Étienne-de-Baïgorry|Le seul vignoble d'appellation du Pays basque français, en terrasses sur les pentes des Pyrénées.
