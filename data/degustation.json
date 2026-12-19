@@ -298,5 +298,75 @@
   "nez": "Ananas, mangue, coing, épices",
   "bouche": "Douce mais très vive, finale fraîche",
   "pourquoi": "Des fruits exotiques et une douceur portée par une acidité vive : le petit manseng passerillé du Jurançon."
+ },
+ {
+  "id": "muscadet",
+  "vin": "Muscadet Sèvre et Maine sur lie",
+  "cepage": "melon",
+  "app": "muscadet",
+  "robe": "Jaune très pâle, reflets verts",
+  "nez": "Citron, pomme verte, notes iodées et de mie de pain",
+  "bouche": "Vive, légère, un léger perlant",
+  "pourquoi": "Un vin léger et vif, aux notes iodées et de pain que donnent les lies : le melon de Bourgogne, élevé sur lie dans le pays nantais."
+ },
+ {
+  "id": "sancerre",
+  "vin": "Sancerre blanc",
+  "cepage": "sauvignon",
+  "app": "sancerre",
+  "robe": "Jaune pâle, reflets verts",
+  "nez": "Pamplemousse, groseille à maquereau, pierre à fusil",
+  "bouche": "Sèche, vive, finale minérale",
+  "pourquoi": "Les agrumes, une note végétale et la pierre à fusil : le sauvignon sur les silex et les calcaires de Sancerre."
+ },
+ {
+  "id": "vouvray",
+  "vin": "Vouvray demi-sec",
+  "cepage": "chenin",
+  "app": "vouvray",
+  "robe": "Or pâle",
+  "nez": "Coing, pomme cuite, miel, fleurs blanches",
+  "bouche": "Une pointe de sucre, portée par une acidité très vive",
+  "pourquoi": "Le coing, le miel et une acidité qui équilibre la douceur : le chenin de Touraine, à Vouvray."
+ },
+ {
+  "id": "chinon",
+  "vin": "Chinon",
+  "cepage": "cabfranc",
+  "app": "chinon",
+  "robe": "Rubis, reflets violacés",
+  "nez": "Framboise, violette, poivron vert",
+  "bouche": "Tanins souples, fraîche, corps moyen",
+  "pourquoi": "La framboise et le poivron, des tanins souples et de la fraîcheur : le cabernet franc de Touraine."
+ },
+ {
+  "id": "blancdeblancs",
+  "vin": "Champagne blanc de blancs",
+  "cepage": "chardonnay",
+  "app": "mesnil",
+  "robe": "Jaune pâle, bulles fines",
+  "nez": "Citron, fleurs blanches, brioche",
+  "bouche": "Très vive, mousse fine, finale crayeuse",
+  "pourquoi": "Des bulles fines, du citron et des notes de brioche venues du vieillissement sur lies : un chardonnay de la Côte des Blancs, en méthode traditionnelle."
+ },
+ {
+  "id": "riesling",
+  "vin": "Riesling grand cru",
+  "cepage": "riesling",
+  "app": "schlossberg",
+  "robe": "Jaune pâle",
+  "nez": "Citron vert, pêche blanche, une pointe de pétrole",
+  "bouche": "Sèche, très vive, tendue et longue",
+  "pourquoi": "Une acidité tranchante, des agrumes et cette note de pétrole : le riesling d’Alsace, ici sur les granites du Schlossberg."
+ },
+ {
+  "id": "gewurz",
+  "vin": "Gewurztraminer",
+  "cepage": "gewurztraminer",
+  "app": "altenberg",
+  "robe": "Or soutenu",
+  "nez": "Litchi, rose, épices",
+  "bouche": "Ample, ronde, peu acide, une touche de douceur",
+  "pourquoi": "Le litchi et la rose, une bouche ample et peu acide : on reconnaît le gewurztraminer entre tous."
  }
 ]

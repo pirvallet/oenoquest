@@ -30,3 +30,13 @@ bergeracois|sudouest|Bergeracois|Coteaux calcaires et argileux de la Dordogne, d
 lot|sudouest|Cahors et la vallée du Lot|Terrasses de graves dans les méandres du Lot, et plateaux calcaires des causses.
 toulousain|sudouest|Toulousain et Tarn|Terrasses de graves et de limons (les boulbènes) à Fronton, calcaires et graves à Gaillac.
 pyrenees|sudouest|Piémont pyrénéen|Coteaux d'argiles et de galets au pied des Pyrénées, sous un climat océanique.
+nantais|loire|Pays nantais|Roches anciennes : gneiss, micaschistes et gabbros, sous un climat océanique.
+anjou|loire|Anjou et Saumur|Schistes de l'Anjou noir, autour du Layon ; craie tendre, le tuffeau, à Saumur.
+touraine|loire|Touraine|Tuffeau, argiles à silex et terrasses de sables et de graviers le long de la Loire et de la Vienne.
+centre|loire|Centre-Loire|Calcaires de Kimméridge (les « terres blanches »), caillottes et silex, comme à Chablis.
+mreims|champagne|Montagne de Reims|Craie sous une fine couche de terre, sur les pentes d'un plateau boisé.
+marne|champagne|Vallée de la Marne|Argiles, marnes et sables sur la craie, le long de la rivière.
+blancs|champagne|Côte des Blancs|Craie presque affleurante, qui donne aux chardonnays leur finesse.
+bar|champagne|Côte des Bar|Marnes de Kimméridge, les mêmes qu'à Chablis, dans l'Aube.
+basrhin|alsace|Bas-Rhin|Une grande variété de sols : grès, granites, calcaires et marnes, au pied des Vosges.
+hautrhin|alsace|Haut-Rhin|Granites, grès, calcaires et sols volcaniques ; à l'abri des Vosges, Colmar est l'une des villes les plus sèches de France.

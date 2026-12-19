@@ -24,9 +24,13 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await page.reload();
   const shot = async n => { await page.waitForTimeout(450); await page.screenshot({ path: path.join(SHOTS, n + '.png') }); };
   await shot('01-france');
-  await page.click('#frMap g[data-r="alsace"]');
-  await shot('02-region-bientot');
-  await page.click('#sheet .close');
+  // Fiche d'une région encore « bientôt », s'il en reste une
+  const soon = await page.evaluate(() => { const r = REGIONS.find(r => !PLAYABLE.some(p => p.id === r.id)); return r && r.id; });
+  if (soon) {
+    await page.click(`#frMap g[data-r="${soon}"]`);
+    await shot('02-region-bientot');
+    await page.click('#sheet .close');
+  }
   await page.click('#frMap g[data-r="bourgogne"]');
   await shot('03-bourgogne');
   await page.click('#ovMap [data-z]');

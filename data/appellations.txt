@@ -144,3 +144,47 @@ madiran|Madiran|pyrenees|r|tannat,cabsauv,cabfranc|65:Madiran;32:Viella;64:Crous
 pacherenc|Pacherenc du Vic-Bilh|pyrenees|b|petitmanseng|65:Madiran;32:Viella|Les blancs secs ou moelleux de l'aire de Madiran. Son nom viendrait du gascon et voudrait dire « piquets en rang ».
 jurancon|Jurançon|pyrenees|b|petitmanseng|64:Jurançon;64:Monein;64:Gan|On raconte qu'à la naissance du futur Henri IV, on lui frotta les lèvres avec de l'ail et quelques gouttes de jurançon.
 irouleguy|Irouléguy|pyrenees|rbo|tannat,cabfranc|64:Irouléguy;64:Saint-Étienne-de-Baïgorry|Le seul vignoble d'appellation du Pays basque français, en terrasses sur les pentes des Pyrénées.
+muscadet|Muscadet Sèvre et Maine|nantais|b|melon|44:Vallet;44:Clisson;44:Saint-Fiacre-sur-Maine|La mention « sur lie » indique un vin resté sur ses lies tout l'hiver et mis en bouteille au printemps.
+savennieres|Savennières|anjou|b|chenin|49:Savennières|L'un des grands blancs secs de chenin, sur des schistes ; il gagne à vieillir.
+quartschaume|Quarts de Chaume|anjou|b|chenin|49:Rochefort-sur-Loire|Un liquoreux de chenin, premier grand cru de la Loire, reconnu en 2011. Son nom viendrait du quart de la récolte dû au seigneur.
+layon|Coteaux du Layon|anjou|b|chenin|49:Beaulieu-sur-Layon;49:Val-du-Layon|Des moelleux et liquoreux de chenin, grâce à la pourriture noble et au passerillage, le long du Layon.
+saumurchampigny|Saumur-Champigny|anjou|r|cabfranc|49:Saumur;49:Varrains;49:Chacé|Des rouges de cabernet franc souples et fruités, sur le tuffeau.
+saumur|Saumur|anjou|rbo|chenin,cabfranc|49:Brézé;49:Turquant;49:Parnay|Le tuffeau, creusé de galeries, sert de cave à de nombreuses maisons de fines bulles de Saumur.
+chinon|Chinon|touraine|rbo|cabfranc|37:Chinon;37:Cravant-les-Coteaux|Rabelais, né près de Chinon, en a fait le vin de ses géants.
+bourgueil|Bourgueil|touraine|ro|cabfranc|37:Bourgueil;37:Benais|Des rouges de cabernet franc, plus fermes sur les coteaux de tuffeau que sur les graviers.
+saintnicolas|Saint-Nicolas-de-Bourgueil|touraine|ro|cabfranc|37:Saint-Nicolas-de-Bourgueil|
+vouvray|Vouvray|touraine|b|chenin|37:Vouvray;37:Rochecorbon;37:Vernou-sur-Brenne|Du chenin dans tous ses états : sec, demi-sec, moelleux ou pétillant, selon l'année.
+montlouis|Montlouis-sur-Loire|touraine|b|chenin|37:Montlouis-sur-Loire|Face à Vouvray, sur l'autre rive de la Loire, le même chenin sur des sols plus sableux.
+sancerre|Sancerre|centre|rbo|sauvignon,pinotnoir|18:Sancerre;18:Bué;18:Crézancy-en-Sancerre|Le sauvignon y donne des blancs vifs ; Chavignol, hameau de Sancerre, est aussi célèbre pour son crottin de chèvre.
+pouillyfume|Pouilly-Fumé|centre|b|sauvignon|58:Pouilly-sur-Loire;58:Saint-Andelain|Son nom viendrait de la pruine grise qui couvre le raisin mûr, comme de la fumée.
+menetou|Menetou-Salon|centre|rbo|sauvignon,pinotnoir|18:Menetou-Salon|
+quincy|Quincy|centre|b|sauvignon|18:Quincy|L'une des premières AOC de la Loire, en 1936, sur des sables et des graviers.
+reuilly|Reuilly|centre|rbo|sauvignon,pinotnoir|36:Reuilly|
+verzenay|Verzenay (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Verzenay|Un grand cru de Champagne, réputé pour son pinot noir, au nord de la Montagne de Reims. Son moulin domine les vignes.
+bouzy|Bouzy (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Bouzy|Un grand cru de Champagne, au sud de la Montagne de Reims, célèbre aussi pour ses rouges tranquilles.
+ambonnay|Ambonnay (grand cru)|mreims|bo|pinotnoir,chardonnay|51:Ambonnay|Un grand cru de Champagne, voisin de Bouzy, sur une pente exposée au sud.
+ay|Aÿ (grand cru)|marne|bo|pinotnoir,chardonnay|51:Aÿ-Champagne|Un grand cru de Champagne réputé pour son pinot noir. Depuis 2016, Aÿ et Mareuil-sur-Aÿ forment la commune d'Aÿ-Champagne.
+champagnemarne|Champagne (vallée de la Marne)|marne|bo|meunier,pinotnoir,chardonnay|51:Hautvillers;51:Damery;51:Châtillon-sur-Marne|Le meunier domine dans la vallée. Selon la légende, dom Pérignon aurait mis au point le champagne à l'abbaye d'Hautvillers.
+coteauxchampenois|Coteaux champenois|marne|rbo|pinotnoir,meunier,chardonnay|51:Cumières|Les vins tranquilles, sans bulles, de la Champagne ; Cumières est connu pour ses rouges.
+cramant|Cramant (grand cru)|blancs|bo|chardonnay|51:Cramant|Un grand cru de Champagne, sur la craie de la Côte des Blancs.
+avize|Avize (grand cru)|blancs|bo|chardonnay|51:Avize|Un grand cru de Champagne, au cœur de la Côte des Blancs, avec un lycée viticole réputé.
+mesnil|Le Mesnil-sur-Oger (grand cru)|blancs|bo|chardonnay|51:Mesnil-sur-Oger|Un grand cru de Champagne qui donne des blancs de blancs parmi les plus vifs et les plus longs à vieillir.
+oger|Oger (grand cru)|blancs|bo|chardonnay|51:Blancs-Coteaux|Un grand cru de Champagne. Depuis 2018, Oger fait partie de la commune de Blancs-Coteaux, avec Vertus.
+champagnebar|Champagne (Côte des Bar)|bar|bo|pinotnoir,chardonnay|10:Bar-sur-Seine;10:Celles-sur-Ource|Dans l'Aube, à plus de 100 km d'Épernay ; le pinot noir y domine.
+rosericeys|Rosé des Riceys|bar|o|pinotnoir|10:Riceys|Un rare rosé tranquille de pinot noir ; Les Riceys est la seule commune de France à avoir trois appellations : Champagne, Coteaux champenois et Rosé des Riceys.
+steinklotz|Steinklotz (grand cru)|basrhin|b|riesling,pinotgris,gewurztraminer|67:Marlenheim|Le grand cru le plus au nord de l'Alsace, à l'entrée de la route des vins.
+kirchbergbarr|Kirchberg de Barr (grand cru)|basrhin|b|riesling,pinotgris,gewurztraminer|67:Barr|
+kastelberg|Kastelberg (grand cru)|basrhin|b|riesling|67:Andlau|Un grand cru sur des schistes, rares en Alsace.
+zotzenberg|Zotzenberg (grand cru)|basrhin|b|sylvaner,riesling,gewurztraminer|67:Mittelbergheim|Le seul grand cru d'Alsace où le sylvaner est autorisé.
+frankstein|Frankstein (grand cru)|basrhin|b|riesling,gewurztraminer|67:Dambach-la-Ville|Un grand cru sur des granites, autour de Dambach-la-Ville.
+geisberg|Geisberg (grand cru)|hautrhin|b|riesling|68:Ribeauvillé|
+altenberg|Altenberg de Bergheim (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Bergheim|L'un des grands crus où l'on peut assembler plusieurs cépages, comme on le faisait autrefois.
+rosacker|Rosacker (grand cru)|hautrhin|b|riesling|68:Hunawihr|
+schoenenbourg|Schoenenbourg (grand cru)|hautrhin|b|riesling,pinotgris,gewurztraminer|68:Riquewihr|Le grand cru de Riquewihr, réputé depuis le Moyen Âge.
+schlossberg|Schlossberg (grand cru)|hautrhin|b|riesling|68:Kaysersberg-Vignoble|Le premier grand cru reconnu en Alsace, en 1975, sur des granites.
+kaefferkopf|Kaefferkopf (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Ammerschwihr|Le 51e et dernier grand cru reconnu, en 2007.
+brand|Brand (grand cru)|hautrhin|b|riesling,pinotgris,gewurztraminer|68:Turckheim|Son nom veut dire « brûlé », à cause du soleil qui chauffe ses granites.
+hengst|Hengst (grand cru)|hautrhin|b|gewurztraminer,pinotgris,riesling|68:Wintzenheim|
+eichberg|Eichberg (grand cru)|hautrhin|b|gewurztraminer,riesling|68:Eguisheim|
+kitterle|Kitterlé (grand cru)|hautrhin|b|riesling,gewurztraminer,pinotgris|68:Guebwiller|
+rangen|Rangen (grand cru)|hautrhin|b|riesling,pinotgris|68:Thann;68:Vieux-Thann|Le grand cru le plus au sud de l'Alsace, sur des roches volcaniques très pentues.

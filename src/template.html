@@ -383,8 +383,12 @@ function drawGeo(el, opts){
   if(opts.labels==='zones'){
     const zs=[...new Set(opts.apps.map(a=>a.zone))].map(id=>ZBY[id]);
     const L=zs.map(z=>{ const [cx,cy]=path.centroid(zoneGeom(z)); const as=APPS.filter(a=>a.zone===z.id); return {z, x:cx, y:cy, n:as.filter(a=>mastered('a:'+a.id)).length, t:as.length}; }).sort((a,b)=>a.y-b.y);
-    for(let i=1;i<L.length;i++) if(L[i].y-L[i-1].y<34) L[i].y=L[i-1].y+34;
-    for(const l of L){ const lx=Math.max(l.x+14, 0);
+    // Décaler vers le bas seulement les étiquettes qui en chevauchent vraiment une autre
+    const placed=[];
+    for(const l of L){ l.lx=Math.max(l.x+14, 0); l.w=Math.max(l.z.nom.length*8, 110);
+      let moved=true; while(moved){ moved=false; for(const o of placed) if(l.lx<o.lx+o.w && o.lx<l.lx+l.w && Math.abs(l.y-o.y)<33){ l.y=o.y+34; moved=true; } }
+      placed.push(l); }
+    for(const l of L){ const lx=l.lx;
       s+=`<g data-z="${l.z.id}" style="cursor:pointer"><text class="zl" x="${lx}" y="${l.y-1}">${esc(l.z.nom)}</text><text class="zn" x="${lx}" y="${l.y+14}">${l.n} / ${l.t} maîtrisées</text></g>`; }
   }
   if(opts.labels==='apps'){
