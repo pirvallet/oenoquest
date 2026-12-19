@@ -81,6 +81,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
       for (const [x, c] of pairs) { await p.click(`#lnL [data-a="${x}"]`); await p.click(`#lnR [data-c="${c}"]`); }
       return;
     }
+    if (await p.$('#locIn')) { await p.fill('#ans', 'pinot noir'); await p.press('#ans', 'Enter'); return; } // palier 2 : nommer l'appellation en noir
     if (await p.$('#qMap')) { await p.evaluate(() => { const cs = document.querySelectorAll('#qMap path.c'); cs[Math.floor(Math.random() * cs.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); }); return; }
     if (await p.$('#ans')) { await p.fill('#ans', 'pinot noir'); await p.press('#ans', 'Enter'); await p.waitForTimeout(50); if (await p.$('#pass:not([disabled])')) await p.click('#pass'); return; }
     if (await p.$('.pcard')) { // vigne au verre : on place les cartes dans l'ordre en lisant la donnée
@@ -120,6 +121,12 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await play('sol', ans, '49-sol');
   await play('eti', ans, '49b-eti');
   await play('exp', ans, '50-exp');
+  // Les paliers 2 (restituer) et 3 (raisonner) : on fixe la maîtrise des appellations et des cépages, puis on rejoue
+  for (const [sc, tag] of [[35, 'p2'], [60, 'p3']]) {
+    await page.evaluate(sc => { const t = today(); for (const k of [...APPS.map(a => 'a:' + a.id), ...CEPS.map(c => 'c:' + c.id)]) S.k[k] = { s: sc, iv: 5, due: t, last: t, n: 3, lap: 0 }; }, sc);
+    await play('loc', ans, '12-loc-' + tag);
+    await play('qui', ans, '22-qui-' + tag);
+  }
   // Test de positionnement : bouton sur la carte avant, plus après ; un écran de résultat à part
   await page.click('#tabs [data-t="carte"]');
   if (!(await page.isVisible('#placeBtn'))) throw new Error('le bouton du test de positionnement manque');

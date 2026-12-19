@@ -405,6 +405,10 @@ const COULEUR = {r:'Rouge', b:'Blanc', o:'Rosé'};
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
 const scoreOf = iv => iv>0 ? Math.round(100*(1-Math.exp(-(iv+1)/9))) : 5; // 1 j : 20, 4 j : 43, 10 j : 71, 30 j : 97
 const MASTER = 70; // maîtrisé à partir de 70 / 100 (retenu une dizaine de jours)
+// Trois paliers pour les appellations et les cépages : reconnaître (parmi des propositions), restituer (écrire), raisonner (relier, comparer).
+// Restituer dès 25 / 100 (une ou deux bonnes réponses espacées), raisonner dès 45 (retenu près d'une semaine). Une erreur fait redescendre.
+const PALIERS = ['Reconnaître','Restituer','Raisonner'];
+const palierDe = k => { const v=S.k[k] ? S.k[k].s : 0; return v<25 ? 1 : v<45 ? 2 : 3; };
 // Probabilité de s'en souvenir aujourd'hui : 90 % au bout d'un intervalle, puis décroissance
 const recall = (r, t=today()) => r && r.iv ? Math.pow(0.9, Math.max(0, t-r.last)/r.iv) : 0;
 // Reprend les sauvegardes du prototype (niveau 0 à 5) dans le nouveau format
@@ -628,8 +632,8 @@ const ICON = {
 };
 const MODES = [
   {id:'exp', t:'Expédition', d:'Un peu de tout, choisi selon ce que tu connais le moins'},
-  {id:'loc', t:'Où est-ce ?', d:'Situe les appellations sur la carte'},
-  {id:'qui', t:'Qui suis-je ?', d:'Trouve le cépage avec le moins d\u2019indices possible'},
+  {id:'loc', t:'Où est-ce ?', d:'Situe les appellations sur la carte ; une fois connues, nomme-les, puis relie-les entre elles'},
+  {id:'qui', t:'Qui suis-je ?', d:'Trouve le cépage avec le moins d\u2019indices possible ; une fois connu, compare-le aux autres'},
   {id:'deg', t:'Dégustation à l\u2019aveugle', d:'Une robe, un nez, une bouche : de quel vin s\u2019agit-il ?'},
   {id:'qr', t:'Questions-réponses', d:'Devine le cépage en posant des questions : rouge ? tannique ? fruits noirs ?'},
   {id:'inv', t:'Dégustation inversée', d:'Expert : compose la fiche d\u2019un vin, puis compare-la à la référence'},
@@ -685,7 +689,7 @@ function openSheet(html){ $('pane').innerHTML='<div class="grab"></div>'+html; $
 function closeSheet(){ $('sheet').classList.add('hidden'); sheetOpen=false; if(onSheetClose){ const f=onSheetClose; onSheetClose=null; f(); } }
 let onSheetClose=null;
 $('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); const r=e.target.closest('[data-ra]'); if(r) return ficheReg(RABY[r.dataset.ra]); const p=e.target.closest('[data-cp]'); if(p){ closeSheet(); return openCours(+p.dataset.cp); } });
-const mastChip = k => `<span class="chip" title="${esc(nextTxt(k))}">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${seen(k)?' · '+score(k)+' / 100':''}</span>`;
+const mastChip = k => `<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${seen(k) && /^[ac]:/.test(k) ? `<span class="chip line" title="Palier ${palierDe(k)} sur 3">${palierDe(k)} · ${PALIERS[palierDe(k)-1]}</span>` : ''}<span class="chip" title="${esc(nextTxt(k))}">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${seen(k)?' · '+score(k)+' / 100':''}</span></span>`;
 const nextLine = k => seen(k) ? `<p class="muted" style="font-size:12.5px;margin:6px 0 0;text-align:right">${esc(nextTxt(k)[0].toUpperCase()+nextTxt(k).slice(1))}</p>` : '';
 const closeBtn = '<button class="close back" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button>';
 function ficheApp(a, also=[]){
@@ -866,13 +870,62 @@ const ICO = {
 const ico = n => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
 
 /* --- Où est-ce ? --- */
-function askLoc(q){
+function askLoc(q){ const p=palierDe('a:'+q.a.id); return p===1 ? askLoc1(q) : p===2 ? askLocNom(q) : askComp(q); }
+const tagP = p => `<span style="color:var(--acc)">Palier ${p} · ${PALIERS[p-1]}</span>`;
+// La carte d'une question : la zone de l'appellation, plus les appellations voisines de la même région
+function locApps(a){
+  const z=ZBY[a.zone], own=APPS.filter(x=>x.zone===z.id);
+  const [[bx0,by0],[bx1,by1]]=d3.geoBounds({type:'FeatureCollection',features:own.flatMap(x=>x.cids).map(c=>CF[c])});
+  const mx=Math.max(.08,(bx1-bx0)*.25), my=Math.max(.06,(by1-by0)*.25);
+  return APPS.filter(x=>x.region===a.region && (x.zone===z.id || (()=>{ const [cx,cy]=d3.geoCentroid(appGeom(x)); return cx>bx0-mx && cx<bx1+mx && cy>by0-my && cy<by1+my; })()));
+}
+// Palier 2, restituer : l'appellation est en noir sur la carte, il faut écrire son nom.
+// Une autre appellation sur exactement les mêmes communes (un grand cru et son village) est acceptée.
+function askLocNom(q){
+  const a=q.a, z=ZBY[a.zone], key=a.cids.join(), memes=APPS.filter(x=>x.cids.join()===key);
+  const pool=appPool(APPS.filter(x=>x.region===a.region));
+  $('q').innerHTML=`<div class="eyebrow qk">Où est-ce ? · ${esc(z.nom)} · ${tagP(2)}</div><h2>Quelle appellation est en noir ?</h2><div class="map" id="qMap"></div>
+    <div class="field" id="locIn"><label for="ans" class="ans-t" style="margin-bottom:10px">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom de l\u2019appellation"><div class="sugg" id="sugg"></div></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn ghost small" id="pass">Je ne sais pas</button><button class="btn small" id="go">Valider</button></div>`;
+  drawGeo($('qMap'), {apps:locApps(a), cls:c=>a.cids.includes(c)?'q cur':'q', zoom:true, pad:12});
+  const inp=$('ans'); let done=false;
+  inp.oninput=()=>{ $('sugg').innerHTML=suggest(inp.value, pool).map(e=>`<button class="chip" data-s="${esc(e.label)}">${esc(e.label)}</button>`).join(''); };
+  $('sugg').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b){ inp.value=b.dataset.s; submit(); } };
+  inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
+  const end=ok=>{ if(done) return; done=true; inp.disabled=true; $('go').disabled=true; $('pass').disabled=true; $('sugg').innerHTML='';
+    $('qMap').querySelectorAll('.c.cur').forEach(p=>{ p.classList.remove('cur'); p.classList.add(ok?'ok':'tgt'); });
+    credit('a:'+a.id, ok); meet('a', a.id); if(ok) G.score+=20;
+    const aussi=memes.filter(x=>x!==a).map(x=>x.nom);
+    verdict($('q'), ok, ok?'Exact !':`C\u2019était ${a.nom}.`, `${esc(a.nom)}${aussi.length?` (sur les mêmes communes : ${esc(aussi.join(', '))})`:''} · ${esc(z.nom)}.`, ()=>ficheApp(a), false); };
+  const submit=()=>{ const v=inp.value; if(!v.trim()) return; end(memes.some(x=>judge(v, pool, x.id).ok)); };
+  $('go').onclick=submit; $('pass').onclick=()=>end(false);
+}
+// Palier 3, raisonner : qu'ont en commun deux appellations ? (même zone, même cépage principal, même sol, ou rien de tout ça)
+function relations(a, b){ const r={zone:a.zone===b.zone, cep:a.ceps[0]===b.ceps[0]}; if(SOL_DE[a.id] && SOL_DE[b.id]) r.sol=SOL_DE[a.id]===SOL_DE[b.id]; return r; }
+function askComp(q){
+  const a=q.a, avecSol=!!SOL_DE[a.id];
+  // Un partenaire dont la réponse est unique : exactement un point commun, ou aucun ; avec les sols seulement si les deux en ont un
+  const cands=APPS.filter(b=>b!==a && b.cids.join()!==a.cids.join() && (!avecSol || SOL_DE[b.id])).map(b=>{ const r=relations(a,b), n=Object.values(r).filter(Boolean).length; return {b, r, n}; }).filter(x=>x.n<=1);
+  const parType={}; for(const x of cands){ const t=Object.keys(x.r).find(k=>x.r[k])||'aucun'; (parType[t]=parType[t]||[]).push(x); }
+  const types=Object.keys(parType); if(!types.length) return askLoc1(q);
+  const t=pick1(types), {b}=pick1(parType[t]);
+  const L={zone:'La même zone', cep:'Le même cépage principal', sol:'Le même type de sol', aucun:'Aucun de ces trois points'};
+  const keys=['zone','cep', ...(avecSol?['sol']:[]), 'aucun'], labels=keys.map(k=>k==='aucun'&&!avecSol?'Ni l\u2019un ni l\u2019autre':L[k]);
+  const fiche=x=>`<b>${esc(x.nom)}</b> : ${esc(ZBY[x.zone].nom)} (${esc(RBY[x.region].nom)}), ${esc(lc(CBY[x.ceps[0]].nom))}${SOL_DE[x.id]&&avecSol?', '+esc(lc(SOL_DE[x.id].nom)):''}.`;
+  $('q').innerHTML=`<div class="eyebrow qk">Relier · ${tagP(3)}</div><div class="stem"><h2>Qu’ont en commun ${esc(a.nom)} et ${esc(b.nom)} ?</h2></div>${optsHtml(labels, 'data-i')}`;
+  $('q').querySelector('.opts').onclick=ev=>{ const o=ev.target.closest('.opt'); if(!o||o.disabled) return;
+    const good=keys.indexOf(t), ok=+o.dataset.i===good;
+    $('q').querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(+x.dataset.i===good) x.classList.add('ok'); else if(x===o) x.classList.add('ko'); });
+    credit('a:'+a.id, ok); meet('a', a.id); meet('a', b.id); if(ok) G.score+=30;
+    verdict($('q'), ok, ok?'Bien raisonné !':`Réponse : ${lc(labels[good])}.`, `${fiche(a)}<br>${fiche(b)}`, ()=>ficheApp(a), false); };
+}
+function askLoc1(q){
   // Sur la carte : la zone de l'appellation, plus les appellations voisines de la même région (pièges)
   const a=q.a, z=ZBY[a.zone], own=APPS.filter(x=>x.zone===z.id);
   const [[bx0,by0],[bx1,by1]]=d3.geoBounds({type:'FeatureCollection',features:own.flatMap(x=>x.cids).map(c=>CF[c])});
   const mx=Math.max(.08,(bx1-bx0)*.25), my=Math.max(.06,(by1-by0)*.25);
   const as=APPS.filter(x=>x.region===a.region && (x.zone===z.id || (()=>{ const [cx,cy]=d3.geoCentroid(appGeom(x)); return cx>bx0-mx && cx<bx1+mx && cy>by0-my && cy<by1+my; })()));
-  $('q').innerHTML=`<div class="eyebrow qk">Où est-ce ? · ${esc(z.nom)}</div><h2>Où se trouve ${esc(a.nom)} ?</h2><p class="muted" style="font-size:14px;margin:6px 0 0">Touche la commune sur la carte. Tu peux zoomer.</p><div class="map" id="qMap"></div>`;
+  $('q').innerHTML=`<div class="eyebrow qk">Où est-ce ? · ${esc(z.nom)}${seen('a:'+a.id)?' · '+tagP(1):''}</div><h2>Où se trouve ${esc(a.nom)} ?</h2><p class="muted" style="font-size:14px;margin:6px 0 0">Touche la commune sur la carte. Tu peux zoomer.</p><div class="map" id="qMap"></div>`;
   let done=false;
   const m=drawGeo($('qMap'), {apps:as, cls:()=> 'q', zoom:true, pad:12, tap:c=>{
     if(done) return; done=true;
@@ -887,22 +940,45 @@ function askLoc(q){
 }
 
 /* --- Qui suis-je ? --- */
-function askQui(q){
+function askQui(q){ const p=palierDe('c:'+q.c.id); return p===3 ? askCompCep(q) : askQui12(q, p); }
+// Palier 3, raisonner : comparer la structure de quatre cépages de même couleur (profils notés sur 5)
+function askCompCep(q){
+  const c=q.c, autres=CEPS.filter(x=>x!==c && x.couleur===c.couleur), opts=[];
+  const dims=[['tan','tanniques','Tanins'],['ac','acides','Acidité'],['corps','corsés','Corps']].filter(d=>d[0]!=='tan'||c.couleur==='noir');
+  for(const [k, adj, nom] of shuffle(dims)) for(const sens of shuffle([1,-1])){
+    const ok=autres.filter(x=>sens*(c[k]-x[k])>0); if(ok.length>=3){ opts.push({k, adj, nom, sens, L:shuffle([c, ...shuffle(ok).slice(0,3)])}); break; } }
+  if(!opts.length) return askQui12(q, 2);
+  const d=opts[0];
+  $('q').innerHTML=`<div class="eyebrow qk">Qui suis-je ? · ${tagP(3)}</div><div class="stem"><h2>Lequel de ces cépages donne en général les vins les ${d.sens>0?'plus':'moins'} ${d.adj} ?</h2></div>${optsHtml(d.L.map(x=>x.nom), 'data-i')}`;
+  $('q').querySelector('.opts').onclick=ev=>{ const o=ev.target.closest('.opt'); if(!o||o.disabled) return;
+    const good=d.L.indexOf(c), ok=+o.dataset.i===good;
+    $('q').querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(+x.dataset.i===good) x.classList.add('ok'); else if(x===o) x.classList.add('ko'); });
+    credit('c:'+c.id, ok); meet('c', c.id); if(ok) G.score+=30;
+    verdict($('q'), ok, ok?'Bien raisonné !':`C\u2019était le ${lc(c.nom)}.`, `${d.nom} sur 5 : ${[...d.L].sort((x,y)=>d.sens*(y[d.k]-x[d.k])).map(x=>`${esc(lc(x.nom))} ${x[d.k]}`).join(', ')}.`, ()=>ficheCep(c), false); };
+}
+// Palier 1, reconnaître : les indices et quatre propositions ; palier 2, restituer : les indices et la réponse écrite
+function askQui12(q, p){
   const c=q.c; let shown=1, done=false;
+  const props = p===1 ? shuffle([c, ...shuffle(CEPS.filter(x=>x!==c && x.couleur===c.couleur)).slice(0,3)]) : null, rates=new Set();
   const pts=()=>Math.max(10, 50-shown*10);
   const render=()=>{
-    $('q').innerHTML=`<div class="eyebrow qk">Qui suis-je ? · Cépage</div><h2>Trouve le cépage avec le moins d\u2019indices possible</h2>
+    $('q').innerHTML=`<div class="eyebrow qk">Qui suis-je ? · ${seen('c:'+c.id)?tagP(p):'Cépage'}</div><h2>Trouve le cépage avec le moins d\u2019indices possible</h2>
     <div class="stem"><ol class="clues">${c.indices.slice(0,shown).map((t,i)=>`<li><span>${i+1}</span>${esc(t)}</li>`).join('')}${shown<c.indices.length&&!done?`<li class="lock">Indice ${shown+1} · −10 points<button class="btn ghost small" id="reveal">Révéler</button></li>`:''}</ol></div>
-    <div class="field"><label for="ans" class="ans-t" style="margin-bottom:10px">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom du cépage"><div class="sugg" id="sugg"></div></div>
+    ${props ? `<div class="ans-t">Ta réponse</div><div class="opts" id="quiOpts">${props.map((x,i)=>`<button class="opt${rates.has(i)?' ko':''}${done&&x===c?' ok':''}" data-i="${i}"${rates.has(i)||done?' disabled':''}><i>${'ABCD'[i]}</i><span>${esc(x.nom)}</span></button>`).join('')}</div>`
+      : `<div class="field"><label for="ans" class="ans-t" style="margin-bottom:10px">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom du cépage"><div class="sugg" id="sugg"></div></div>`}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:14px"><b>${pts()}</b> <span class="muted">points en jeu</span></span><span style="display:flex;gap:8px"><button class="btn ghost small" id="pass">Je ne sais pas</button><button class="btn small" id="go">Valider</button></span></div>`;
     const inp=$('ans');
     if($('reveal')) $('reveal').onclick=()=>{ shown++; render(); };
+    if(props){ $('quiOpts').onclick=e=>{ const b=e.target.closest('.opt'); if(!b||b.disabled||done) return; const i=+b.dataset.i;
+        if(props[i]===c) return end(true);
+        rates.add(i); if(shown<c.indices.length){ shown++; render(); toast(`Ce n\u2019est pas le ${lc(props[i].nom)} : un indice de plus`); } else end(false); };
+      $('go').onclick=()=>{}; $('go').style.display='none'; $('pass').onclick=()=>end(false); return; }
     inp.oninput=()=>{ $('sugg').innerHTML=suggest(inp.value, CEP_POOL).map(e=>`<button class="chip" data-s="${esc(e.label)}">${esc(e.label)}</button>`).join(''); };
     $('sugg').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b){ inp.value=b.dataset.s; submit(); } };
     inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
     $('go').onclick=submit; $('pass').onclick=()=>end(false);
   };
-  const end=(ok)=>{ done=true; render(); $('ans').disabled=true; $('go').disabled=true; $('pass').disabled=true;
+  const end=(ok)=>{ done=true; render(); if($('ans')) $('ans').disabled=true; $('go').disabled=true; $('pass').disabled=true;
     credit('c:'+c.id, ok); meet('c', c.id); if(ok) G.score+=pts();
     verdict($('q'), ok, ok?`Oui, c\u2019est le ${lc(c.nom)} !`:`C\u2019était le ${lc(c.nom)}.`, esc(c.savez), ()=>ficheCep(c), false); };
   const submit=()=>{ if(done) return; const r=judge($('ans').value, CEP_POOL, c.id); if(r.empty) return;
