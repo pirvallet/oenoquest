@@ -19,9 +19,9 @@ data/zones.txt           Sous-régions : id|région (id)|nom|sols
 data/appellations.txt    205 appellations : id|nom|zone|couleurs|cépages|communes|note|rang (gc = grand cru : son nom ne recouvre pas celui du village sur la carte)
 data/regionales.txt      19 appellations régionales (Bourgogne, Côtes du Rhône, Alsace, crémants…) : id|nom|région|couleurs|cépages|note ; pas sur la carte, listées sous la carte de leur région
 data/quiz.json           27 questions « Crus et classements » (1855, Saint-Émilion, grands crus, appellations régionales), liées à une fiche
-data/cepages.txt         43 cépages : profil, arômes, autres noms, indices de « Qui suis-je ? », anecdote
+data/cepages.txt         43 cépages : profil, arômes, autres noms, indices de « Qui suis-je ? », anecdote, familles d'arômes (12 familles définies dans scripts/build.js ; « ~ » = secondaire ou avec l'âge)
 data/vinification.json   Étapes du vin rouge et du vin blanc, avec une question par étape
-data/degustation.json    37 descriptions de dégustation (robe, nez, bouche) et leur explication
+data/degustation.json    37 descriptions de dégustation (robe, nez, bouche), leur explication et une grille de référence (acidité 1-3, tanins 0-3, corps 1-3, sucre 0-2, familles d'arômes)
 data/raw/                Contours des communes et départements viticoles (52 départements) et de la France, de france-geojson (d'après l'IGN) ; le build ne lit que les départements utiles
 scripts/build.js         Assemble template + données + contours + bibliothèques → dist/index.html
 tests/smoke.js           Joue chaque mode jusqu'au bout et échoue s'il y a une erreur JavaScript ; captures dans tests/shots/
@@ -47,6 +47,8 @@ GitHub : dépôt public https://github.com/pirvallet/oenoquest (code complet). C
   - Qui suis-je ? : indices du plus difficile au plus facile, 40 points puis −10 par indice ; réponse écrite tolérante, avec suggestions.
   - Dégustation à l'aveugle : robe, nez, bouche → choisir le vin parmi 4 (de même couleur si possible), puis l'explication.
   - De la vigne au verre : remettre les étapes dans l'ordre (glisser ou toucher), une question à chaque étape.
+  - Questions-réponses : deviner un cépage en posant des questions fermées (couleur, structure, 12 familles d'arômes, 13 régions) ; réponses oui / plutôt oui / plutôt non / non tirées de la grille du cépage ; un cépage reste possible s'il donnerait une réponse de même sens ; 50 points, −4 par question, −10 par mauvaise réponse (3 au plus).
+  - Dégustation inversée (expert) : composer la fiche d'un vin (3 familles d'arômes, acidité, tanins, corps, sucre), puis la comparer à la grille de référence ; juste à 60 % = réussi.
   - Crus et classements : 8 questions à 4 propositions (`data/quiz.json`), avec l'explication et la fiche liée.
   - Expédition : 8 questions mêlées (3 cartes, 2 cépages, 1 dégustation, 1 étape, 1 cru ou classement), choisies selon la maîtrise.
 - **Écrans de jeu** : l'énoncé dans un encadré teinté (`.stem`, avec pictogrammes robe / nez / bouche en dégustation), puis le titre « Ta réponse » et les propositions repérées A, B, C, D (`optsHtml`).
@@ -64,15 +66,15 @@ GitHub : dépôt public https://github.com/pirvallet/oenoquest (code complet). C
 ## Retours de Pivi sur le prototype (à traiter)
 
 - ~~Lisibilité des écrans de jeu~~ : fait en 0.2.0 (encadré teinté, pictogrammes, « Ta réponse »).
-- **Nouveau mode « Questions-réponses »** : le joueur pose des questions fermées pour identifier un cépage ou une région (« Rouge ? », « Tannique ? », « Fruits rouges ? »). L'app répond oui, plutôt oui, plutôt non ou non. Sans IA : ajouter à chaque cépage et à chaque vin une grille de caractéristiques (couleur, acidité, tanins, corps, familles d'arômes, région, élevage). Le joueur choisit ses questions dans une liste ; les candidats encore possibles se réduisent ; moins de questions = plus de points. C'est ainsi qu'on guide un ami moins connaisseur en dégustation.
-- **Nouveau mode « Dégustation inversée » (expert)** : on donne le vin, le joueur compose sa fiche en choisissant des descripteurs, puis la compare à la fiche de référence.
+- ~~Nouveau mode « Questions-réponses »~~ (fait en 0.8.0 pour les cépages ; les vins et les régions pourront suivre) : le joueur pose des questions fermées pour identifier un cépage ou une région (« Rouge ? », « Tannique ? », « Fruits rouges ? »). L'app répond oui, plutôt oui, plutôt non ou non. Sans IA : ajouter à chaque cépage et à chaque vin une grille de caractéristiques (couleur, acidité, tanins, corps, familles d'arômes, région, élevage). Le joueur choisit ses questions dans une liste ; les candidats encore possibles se réduisent ; moins de questions = plus de points. C'est ainsi qu'on guide un ami moins connaisseur en dégustation.
+- ~~Nouveau mode « Dégustation inversée » (expert)~~ (fait en 0.8.0) : on donne le vin, le joueur compose sa fiche en choisissant des descripteurs, puis la compare à la fiche de référence.
 - **Le cours « Comment naît un vin »** : un parcours transverse, page par page, qu'on fait défiler d'un geste (droite pour avancer, gauche pour revenir), avec un schéma, l'essentiel et une anecdote à chaque étape. Tronc commun (vigne, vendange, rouge, blanc, rosé, élevage, bouteille), puis méthodes particulières reliées à leur région : méthode traditionnelle (Champagne, crémants), vin jaune sous voile (Jura), macération carbonique (Beaujolais), mutage (vins doux naturels), pourriture noble (Sauternes). Le jeu « De la vigne au verre » devient l'exercice de ce cours.
 
 ## Feuille de route de la V1 (validée par Pivi le 19/12/2026, un APK publié à la fin de chaque lot)
 
 1. ~~Le socle~~ : fait en 0.2.0 (carte de France à 13 régions, moteur de maîtrise sur 100 avec révisions, données pays > région > zone, lisibilité, 4 propositions en dégustation).
 2. **Le contenu France** (en cours) : fait en 0.3.0 (Jura, Beaujolais, vallée du Rhône) en 0.4.0 (Provence, Corse, Languedoc-Roussillon) en 0.5.0 (Bordeaux, Sud-Ouest) et en 0.6.0 (Loire, Champagne, Alsace) : les 13 régions sont jouables. 0.7.0 : grands crus de Bourgogne, appellations régionales, mode « Crus et classements ». Reste : les liens INAO. Le site de l'INAO protège ses fiches produits par un CAPTCHA : ne pas le contourner. Pour vérifier les noms, utiliser le référentiel officiel des produits SIQO de l'INAO sur data.gouv.fr (CSV, colonnes appellation / denomination / produit) : toutes les appellations du jeu y ont été vérifiées en 0.7.0. Règles suivies : vérifier chaque nom de commune dans `data/raw` avant de l'écrire (les fusions de communes changent les noms, et l'article est omis : « Étoile », « Castellet », « Baux-de-Provence ») ; vérification : `node scripts/communes.js "dép:Commune;…"` ; les appellations régionales qui couvrent toute une région (Bourgogne, Côtes du Rhône, Crémant du Jura…) ne sont pas encore placées sur la carte, faute de pouvoir les rattacher à quelques communes ; les liens INAO restent à ajouter en vérifiant chaque adresse (ne pas les deviner). Objectif d'ensemble : les appellations des 13 régions (jusqu'aux crus en Bourgogne, à Bordeaux et en Champagne), environ 40 cépages, les sols, le lien vers le cahier des charges INAO sur chaque fiche, des anecdotes. Région par région. Les contours de communes sont déjà dans `data/raw`.
-3. **Jeux de déduction et de liens** : Questions-réponses, Dégustation inversée, Itinéraire, Relier / l'intrus / la chaîne, Vrai ou idée reçue.
+3. **Jeux de déduction et de liens** (en cours) : Questions-réponses et Dégustation inversée faits en 0.8.0 ; restent Itinéraire, Relier / l'intrus / la chaîne, Vrai ou idée reçue.
 4. **Sols, étiquettes et cours** : Coupe de terrain, Étiquette mystère (étiquettes fictives), cours « Comment naît un vin ».
 5. **Finitions** : test de positionnement, trois paliers par notion (reconnaître, restituer, raisonner), insignes et grades, version 1.0.
 

@@ -7,7 +7,17 @@
   "robe": "Or pâle à reflets verts",
   "nez": "Citron, pierre à fusil, coquille d'huître",
   "bouche": "Très vive, tendue, sans boisé, finale saline",
-  "pourquoi": "La vivacité et les notes minérales, sans bois, signent un chardonnay de climat frais sur sol calcaire : c'est le style de Chablis."
+  "pourquoi": "La vivacité et les notes minérales, sans bois, signent un chardonnay de climat frais sur sol calcaire : c'est le style de Chablis.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "agrumes",
+    "mineral"
+   ]
+  }
  },
  {
   "id": "meursault",
@@ -17,7 +27,16 @@
   "robe": "Or soutenu",
   "nez": "Beurre, noisette, brioche, pain grillé",
   "bouche": "Ample et grasse, acidité présente, longue finale",
-  "pourquoi": "Le gras et les notes grillées viennent de l'élevage en fût et sur lies : un chardonnay de la Côte de Beaune, comme Meursault."
+  "pourquoi": "Le gras et les notes grillées viennent de l'élevage en fût et sur lies : un chardonnay de la Côte de Beaune, comme Meursault.",
+  "grille": {
+   "ac": 2,
+   "tan": 0,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "elevage"
+   ]
+  }
  },
  {
   "id": "gevrey",
@@ -27,7 +46,17 @@
   "robe": "Rubis peu foncé",
   "nez": "Cerise, framboise, une touche de sous-bois",
   "bouche": "Acidité vive, tanins fins, corps moyen",
-  "pourquoi": "Couleur claire, fruits rouges et tanins fins : c'est le pinot noir. Le sous-bois et la tenue évoquent la Côte de Nuits."
+  "pourquoi": "Couleur claire, fruits rouges et tanins fins : c'est le pinot noir. Le sous-bois et la tenue évoquent la Côte de Nuits.",
+  "grille": {
+   "ac": 3,
+   "tan": 2,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "evolue"
+   ]
+  }
  },
  {
   "id": "arbin",
@@ -37,7 +66,18 @@
   "robe": "Violacée, intense",
   "nez": "Violette, poivre, fruits noirs",
   "bouche": "Acidité marquée, tanins présents un peu rustiques",
-  "pourquoi": "La violette et le poivre sont la signature de la mondeuse, le grand cépage noir de Savoie."
+  "pourquoi": "La violette et le poivre sont la signature de la mondeuse, le grand cépage noir de Savoie.",
+  "grille": {
+   "ac": 3,
+   "tan": 2,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "floral",
+    "noirs",
+    "epices"
+   ]
+  }
  },
  {
   "id": "apremont",
@@ -47,7 +87,18 @@
   "robe": "Très pâle, presque incolore",
   "nez": "Fleurs blanches, agrumes, pierre à fusil",
   "bouche": "Légère, vive, peu alcoolisée",
-  "pourquoi": "Un blanc léger, vif et peu alcoolisé, aux notes florales : le profil typique de la jacquère."
+  "pourquoi": "Un blanc léger, vif et peu alcoolisé, aux notes florales : le profil typique de la jacquère.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "floral",
+    "agrumes",
+    "mineral"
+   ]
+  }
  },
  {
   "id": "marestel",
@@ -57,7 +108,17 @@
   "robe": "Or",
   "nez": "Miel, coing, amande grillée",
   "bouche": "Ronde, avec une belle fraîcheur qui la porte",
-  "pourquoi": "Le miel et le coing avec l'âge, tout en gardant de la fraîcheur : c'est l'altesse, qui gagne à vieillir."
+  "pourquoi": "Le miel et le coing avec l'âge, tout en gardant de la fraîcheur : c'est l'altesse, qui gagne à vieillir.",
+  "grille": {
+   "ac": 2,
+   "tan": 0,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "evolue",
+    "verger"
+   ]
+  }
  },
  {
   "id": "saintbris",
@@ -67,7 +128,17 @@
   "robe": "Jaune pâle",
   "nez": "Buis, bourgeon de cassis, pamplemousse",
   "bouche": "Vive, fraîche, aromatique",
-  "pourquoi": "Le buis et le bourgeon de cassis trahissent le sauvignon. En Bourgogne, seule l'appellation Saint-Bris l'utilise."
+  "pourquoi": "Le buis et le bourgeon de cassis trahissent le sauvignon. En Bourgogne, seule l'appellation Saint-Bris l'utilise.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "vegetal",
+    "agrumes"
+   ]
+  }
  },
  {
   "id": "bouzeron",
@@ -77,7 +148,17 @@
   "robe": "Jaune très pâle",
   "nez": "Pomme verte, citron",
   "bouche": "Très acidulée, légère, désaltérante",
-  "pourquoi": "Une acidité très marquée et des notes de pomme verte : c'est l'aligoté, le cépage du Bouzeron."
+  "pourquoi": "Une acidité très marquée et des notes de pomme verte : c'est l'aligoté, le cépage du Bouzeron.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "verger",
+    "agrumes"
+   ]
+  }
  },
  {
   "id": "chignin",
@@ -87,7 +168,18 @@
   "robe": "Or",
   "nez": "Abricot, miel, fleurs",
   "bouche": "Ample, ronde, acidité modérée",
-  "pourquoi": "L'ampleur et l'abricot sont typiques de la roussanne, appelée bergeron en Savoie."
+  "pourquoi": "L'ampleur et l'abricot sont typiques de la roussanne, appelée bergeron en Savoie.",
+  "grille": {
+   "ac": 2,
+   "tan": 0,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noyau",
+    "floral",
+    "evolue"
+   ]
+  }
  },
  {
   "id": "crepy",
@@ -97,7 +189,16 @@
   "robe": "Très pâle",
   "nez": "Tilleul, fleurs blanches, amande",
   "bouche": "Légère, peu acide, parfois un léger perlant",
-  "pourquoi": "Peu d'acidité et des notes de tilleul : c'est le chasselas, cépage des bords du Léman."
+  "pourquoi": "Peu d'acidité et des notes de tilleul : c'est le chasselas, cépage des bords du Léman.",
+  "grille": {
+   "ac": 1,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "floral"
+   ]
+  }
  },
  {
   "id": "pommard",
@@ -107,7 +208,17 @@
   "robe": "Rubis soutenu",
   "nez": "Cerise noire, mûre, une note de sous-bois",
   "bouche": "Tanins fermes, corps assez puissant pour un pinot noir, acidité fraîche",
-  "pourquoi": "Un pinot noir plus charpenté que la moyenne : Pommard est réputé pour ses rouges fermes et tanniques, quand Volnay, sa voisine, donne des vins plus délicats."
+  "pourquoi": "Un pinot noir plus charpenté que la moyenne : Pommard est réputé pour ses rouges fermes et tanniques, quand Volnay, sa voisine, donne des vins plus délicats.",
+  "grille": {
+   "ac": 3,
+   "tan": 3,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noirs",
+    "evolue"
+   ]
+  }
  },
  {
   "id": "irancy",
@@ -117,7 +228,17 @@
   "robe": "Rubis clair",
   "nez": "Cerise, framboise, une pointe poivrée",
   "bouche": "Légère et fraîche, tanins souples, finale acidulée",
-  "pourquoi": "Un pinot noir de climat frais, dans l’Yonne près de Chablis : un rouge léger, vif et fruité, moins profond que ceux de la Côte d’Or."
+  "pourquoi": "Un pinot noir de climat frais, dans l’Yonne près de Chablis : un rouge léger, vif et fruité, moins profond que ceux de la Côte d’Or.",
+  "grille": {
+   "ac": 3,
+   "tan": 1,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "epices"
+   ]
+  }
  },
  {
   "id": "vinjaune",
@@ -127,7 +248,18 @@
   "robe": "Or soutenu",
   "nez": "Noix, curry, pomme, épices",
   "bouche": "Sèche, très vive, longue, aux saveurs de noix",
-  "pourquoi": "Les notes de noix et de curry viennent du voile de levures sous lequel le savagnin vieillit plus de six ans : c’est un vin jaune."
+  "pourquoi": "Les notes de noix et de curry viennent du voile de levures sous lequel le savagnin vieillit plus de six ans : c’est un vin jaune.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "evolue",
+    "verger",
+    "epices"
+   ]
+  }
  },
  {
   "id": "arboispoulsard",
@@ -137,7 +269,17 @@
   "robe": "Rouge très pâle, presque rosé",
   "nez": "Groseille, fraise, épices douces",
   "bouche": "Légère, très peu tannique, fraîche",
-  "pourquoi": "Une robe aussi pâle pour un rouge trahit un cépage à la peau très fine : le poulsard du Jura."
+  "pourquoi": "Une robe aussi pâle pour un rouge trahit un cépage à la peau très fine : le poulsard du Jura.",
+  "grille": {
+   "ac": 2,
+   "tan": 1,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "epices"
+   ]
+  }
  },
  {
   "id": "morgon",
@@ -147,7 +289,16 @@
   "robe": "Grenat",
   "nez": "Cerise, fraise écrasée, une note de kirsch",
   "bouche": "Fruitée, tanins souples mais présents, acidité fraîche",
-  "pourquoi": "Le fruit éclatant du gamay, avec plus de corps que la plupart des beaujolais : les crus du nord comme Morgon donnent des vins plus profonds."
+  "pourquoi": "Le fruit éclatant du gamay, avec plus de corps que la plupart des beaujolais : les crus du nord comme Morgon donnent des vins plus profonds.",
+  "grille": {
+   "ac": 3,
+   "tan": 2,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "rouges"
+   ]
+  }
  },
  {
   "id": "coterotie",
@@ -157,7 +308,18 @@
   "robe": "Grenat profond",
   "nez": "Violette, mûre, poivre noir, olive",
   "bouche": "Tanins fins, corps assez puissant, belle fraîcheur",
-  "pourquoi": "La violette et le poivre noir signent la syrah ; la finesse et la touche florale évoquent la Côte-Rôtie, au nord du Rhône."
+  "pourquoi": "La violette et le poivre noir signent la syrah ; la finesse et la touche florale évoquent la Côte-Rôtie, au nord du Rhône.",
+  "grille": {
+   "ac": 2,
+   "tan": 2,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "floral",
+    "noirs",
+    "epices"
+   ]
+  }
  },
  {
   "id": "chateauneuf",
@@ -167,7 +329,18 @@
   "robe": "Grenat",
   "nez": "Fraise cuite, garrigue, épices, réglisse",
   "bouche": "Chaleureuse, riche en alcool, tanins enrobés",
-  "pourquoi": "Fruits cuits, garrigue et chaleur de l’alcool : c’est le grenache du Rhône sud, base des assemblages de Châteauneuf-du-Pape."
+  "pourquoi": "Fruits cuits, garrigue et chaleur de l’alcool : c’est le grenache du Rhône sud, base des assemblages de Châteauneuf-du-Pape.",
+  "grille": {
+   "ac": 1,
+   "tan": 2,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "epices",
+    "vegetal"
+   ]
+  }
  },
  {
   "id": "tavel",
@@ -177,7 +350,17 @@
   "robe": "Rose soutenu, aux reflets rubis",
   "nez": "Fraise, framboise, épices",
   "bouche": "Ample et vineuse pour un rosé, finale légèrement tannique",
-  "pourquoi": "Un rosé coloré et charpenté, fait pour la table : c’est la signature de Tavel, la seule appellation du Rhône qui ne produit que du rosé."
+  "pourquoi": "Un rosé coloré et charpenté, fait pour la table : c’est la signature de Tavel, la seule appellation du Rhône qui ne produit que du rosé.",
+  "grille": {
+   "ac": 2,
+   "tan": 1,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "epices"
+   ]
+  }
  },
  {
   "id": "bandol",
@@ -187,7 +370,18 @@
   "robe": "Grenat très sombre",
   "nez": "Mûre, réglisse, garrigue, une note de cuir",
   "bouche": "Tanins serrés et puissants, corps ample, longue finale",
-  "pourquoi": "Des tanins aussi fermes et ces notes de garrigue et de cuir signent le mourvèdre, majoritaire dans les rouges de Bandol."
+  "pourquoi": "Des tanins aussi fermes et ces notes de garrigue et de cuir signent le mourvèdre, majoritaire dans les rouges de Bandol.",
+  "grille": {
+   "ac": 2,
+   "tan": 3,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noirs",
+    "epices",
+    "evolue"
+   ]
+  }
  },
  {
   "id": "provencerose",
@@ -197,7 +391,18 @@
   "robe": "Rose très pâle, presque pelure d’oignon",
   "nez": "Pêche blanche, agrumes, petits fruits rouges",
   "bouche": "Sèche, légère et fraîche",
-  "pourquoi": "Une robe très pâle, un vin sec et léger : le style des rosés de Provence, où le cinsault apporte la fraîcheur."
+  "pourquoi": "Une robe très pâle, un vin sec et léger : le style des rosés de Provence, où le cinsault apporte la fraîcheur.",
+  "grille": {
+   "ac": 2,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "noyau",
+    "agrumes",
+    "rouges"
+   ]
+  }
  },
  {
   "id": "patrimonio",
@@ -207,7 +412,18 @@
   "robe": "Rubis soutenu",
   "nez": "Cerise, violette, notes de maquis",
   "bouche": "Tanins fermes, acidité vive, belle structure",
-  "pourquoi": "Cerise, maquis et tanins fermes avec une acidité vive : le niellucciu, cousin corse du sangiovese, sur les calcaires de Patrimonio."
+  "pourquoi": "Cerise, maquis et tanins fermes avec une acidité vive : le niellucciu, cousin corse du sangiovese, sur les calcaires de Patrimonio.",
+  "grille": {
+   "ac": 3,
+   "tan": 3,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "floral",
+    "vegetal"
+   ]
+  }
  },
  {
   "id": "banyuls",
@@ -217,7 +433,16 @@
   "robe": "Rouge tuilé",
   "nez": "Pruneau, cacao, figue sèche, café",
   "bouche": "Douce, chaleureuse, riche en alcool",
-  "pourquoi": "Un vin doux et riche en alcool, aux notes de fruits secs et de cacao : un vin doux naturel de grenache, muté puis vieilli, comme à Banyuls."
+  "pourquoi": "Un vin doux et riche en alcool, aux notes de fruits secs et de cacao : un vin doux naturel de grenache, muté puis vieilli, comme à Banyuls.",
+  "grille": {
+   "ac": 1,
+   "tan": 2,
+   "corps": 3,
+   "sucre": 2,
+   "fam": [
+    "evolue"
+   ]
+  }
  },
  {
   "id": "picpoul",
@@ -227,7 +452,18 @@
   "robe": "Jaune très pâle, reflets verts",
   "nez": "Citron, pomme verte, notes iodées",
   "bouche": "Très vive, légère, finale saline",
-  "pourquoi": "Une acidité qui « pique », du citron et des notes iodées : le picpoul, près de l’étang de Thau."
+  "pourquoi": "Une acidité qui « pique », du citron et des notes iodées : le picpoul, près de l’étang de Thau.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "agrumes",
+    "verger",
+    "mineral"
+   ]
+  }
  },
  {
   "id": "frontignan",
@@ -237,7 +473,17 @@
   "robe": "Or",
   "nez": "Raisin frais, rose, abricot confit",
   "bouche": "Douce, onctueuse, finale fraîche",
-  "pourquoi": "Un vin qui sent le raisin frais, doux et onctueux : un muscat à petits grains muté, un vin doux naturel."
+  "pourquoi": "Un vin qui sent le raisin frais, doux et onctueux : un muscat à petits grains muté, un vin doux naturel.",
+  "grille": {
+   "ac": 2,
+   "tan": 0,
+   "corps": 3,
+   "sucre": 2,
+   "fam": [
+    "floral",
+    "noyau"
+   ]
+  }
  },
  {
   "id": "pauillac",
@@ -247,7 +493,18 @@
   "robe": "Rubis profond, presque opaque",
   "nez": "Cassis, cèdre, une pointe de poivron, notes boisées",
   "bouche": "Tanins fermes et serrés, acidité fraîche, longue finale",
-  "pourquoi": "Le cassis, le cèdre et des tanins puissants faits pour vieillir : le cabernet sauvignon, roi des graves du Médoc, à Pauillac."
+  "pourquoi": "Le cassis, le cèdre et des tanins puissants faits pour vieillir : le cabernet sauvignon, roi des graves du Médoc, à Pauillac.",
+  "grille": {
+   "ac": 3,
+   "tan": 3,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noirs",
+    "vegetal",
+    "elevage"
+   ]
+  }
  },
  {
   "id": "pomerol",
@@ -257,7 +514,17 @@
   "robe": "Grenat profond",
   "nez": "Prune, cerise noire, truffe",
   "bouche": "Ronde et veloutée, tanins souples, corps ample",
-  "pourquoi": "Un vin rond et velouté, aux fruits noirs mûrs et à la truffe : le merlot sur les argiles de Pomerol."
+  "pourquoi": "Un vin rond et velouté, aux fruits noirs mûrs et à la truffe : le merlot sur les argiles de Pomerol.",
+  "grille": {
+   "ac": 2,
+   "tan": 1,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noirs",
+    "evolue"
+   ]
+  }
  },
  {
   "id": "sauternes",
@@ -267,7 +534,18 @@
   "robe": "Or intense",
   "nez": "Abricot sec, miel, safran, agrumes confits",
   "bouche": "Liquoreuse, riche, équilibrée par une belle acidité",
-  "pourquoi": "Le miel et le safran, avec une grande douceur : la pourriture noble du sémillon, la signature de Sauternes."
+  "pourquoi": "Le miel et le safran, avec une grande douceur : la pourriture noble du sémillon, la signature de Sauternes.",
+  "grille": {
+   "ac": 2,
+   "tan": 0,
+   "corps": 3,
+   "sucre": 2,
+   "fam": [
+    "noyau",
+    "evolue",
+    "agrumes"
+   ]
+  }
  },
  {
   "id": "cahors",
@@ -277,7 +555,18 @@
   "robe": "Pourpre très sombre, presque noir",
   "nez": "Mûre, prune, violette, réglisse",
   "bouche": "Tanins puissants, corps plein, fraîcheur",
-  "pourquoi": "Une robe presque noire et des fruits noirs : le malbec, ou côt, qui a valu à Cahors son surnom de « vin noir »."
+  "pourquoi": "Une robe presque noire et des fruits noirs : le malbec, ou côt, qui a valu à Cahors son surnom de « vin noir ».",
+  "grille": {
+   "ac": 2,
+   "tan": 3,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noirs",
+    "floral",
+    "epices"
+   ]
+  }
  },
  {
   "id": "madiran",
@@ -287,7 +576,18 @@
   "robe": "Grenat sombre",
   "nez": "Mûre, cassis, épices, une note de cuir",
   "bouche": "Très tannique, corps puissant, finale ferme",
-  "pourquoi": "Des tanins aussi puissants trahissent le tannat, le cépage roi de Madiran."
+  "pourquoi": "Des tanins aussi puissants trahissent le tannat, le cépage roi de Madiran.",
+  "grille": {
+   "ac": 2,
+   "tan": 3,
+   "corps": 3,
+   "sucre": 0,
+   "fam": [
+    "noirs",
+    "epices",
+    "evolue"
+   ]
+  }
  },
  {
   "id": "jurancon",
@@ -297,7 +597,18 @@
   "robe": "Or",
   "nez": "Ananas, mangue, coing, épices",
   "bouche": "Douce mais très vive, finale fraîche",
-  "pourquoi": "Des fruits exotiques et une douceur portée par une acidité vive : le petit manseng passerillé du Jurançon."
+  "pourquoi": "Des fruits exotiques et une douceur portée par une acidité vive : le petit manseng passerillé du Jurançon.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 2,
+   "sucre": 2,
+   "fam": [
+    "exotique",
+    "verger",
+    "epices"
+   ]
+  }
  },
  {
   "id": "muscadet",
@@ -307,7 +618,19 @@
   "robe": "Jaune très pâle, reflets verts",
   "nez": "Citron, pomme verte, notes iodées et de mie de pain",
   "bouche": "Vive, légère, un léger perlant",
-  "pourquoi": "Un vin léger et vif, aux notes iodées et de pain que donnent les lies : le melon de Bourgogne, élevé sur lie dans le pays nantais."
+  "pourquoi": "Un vin léger et vif, aux notes iodées et de pain que donnent les lies : le melon de Bourgogne, élevé sur lie dans le pays nantais.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "agrumes",
+    "verger",
+    "mineral",
+    "elevage"
+   ]
+  }
  },
  {
   "id": "sancerre",
@@ -317,7 +640,17 @@
   "robe": "Jaune pâle, reflets verts",
   "nez": "Pamplemousse, groseille à maquereau, pierre à fusil",
   "bouche": "Sèche, vive, finale minérale",
-  "pourquoi": "Les agrumes, une note végétale et la pierre à fusil : le sauvignon sur les silex et les calcaires de Sancerre."
+  "pourquoi": "Les agrumes, une note végétale et la pierre à fusil : le sauvignon sur les silex et les calcaires de Sancerre.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "agrumes",
+    "mineral"
+   ]
+  }
  },
  {
   "id": "vouvray",
@@ -327,7 +660,18 @@
   "robe": "Or pâle",
   "nez": "Coing, pomme cuite, miel, fleurs blanches",
   "bouche": "Une pointe de sucre, portée par une acidité très vive",
-  "pourquoi": "Le coing, le miel et une acidité qui équilibre la douceur : le chenin de Touraine, à Vouvray."
+  "pourquoi": "Le coing, le miel et une acidité qui équilibre la douceur : le chenin de Touraine, à Vouvray.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 2,
+   "sucre": 1,
+   "fam": [
+    "verger",
+    "evolue",
+    "floral"
+   ]
+  }
  },
  {
   "id": "chinon",
@@ -337,7 +681,18 @@
   "robe": "Rubis, reflets violacés",
   "nez": "Framboise, violette, poivron vert",
   "bouche": "Tanins souples, fraîche, corps moyen",
-  "pourquoi": "La framboise et le poivron, des tanins souples et de la fraîcheur : le cabernet franc de Touraine."
+  "pourquoi": "La framboise et le poivron, des tanins souples et de la fraîcheur : le cabernet franc de Touraine.",
+  "grille": {
+   "ac": 3,
+   "tan": 1,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "rouges",
+    "floral",
+    "vegetal"
+   ]
+  }
  },
  {
   "id": "blancdeblancs",
@@ -347,7 +702,18 @@
   "robe": "Jaune pâle, bulles fines",
   "nez": "Citron, fleurs blanches, brioche",
   "bouche": "Très vive, mousse fine, finale crayeuse",
-  "pourquoi": "Des bulles fines, du citron et des notes de brioche venues du vieillissement sur lies : un chardonnay de la Côte des Blancs, en méthode traditionnelle."
+  "pourquoi": "Des bulles fines, du citron et des notes de brioche venues du vieillissement sur lies : un chardonnay de la Côte des Blancs, en méthode traditionnelle.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 1,
+   "sucre": 0,
+   "fam": [
+    "agrumes",
+    "floral",
+    "elevage"
+   ]
+  }
  },
  {
   "id": "riesling",
@@ -357,7 +723,17 @@
   "robe": "Jaune pâle",
   "nez": "Citron vert, pêche blanche, une pointe de pétrole",
   "bouche": "Sèche, très vive, tendue et longue",
-  "pourquoi": "Une acidité tranchante, des agrumes et cette note de pétrole : le riesling d’Alsace, ici sur les granites du Schlossberg."
+  "pourquoi": "Une acidité tranchante, des agrumes et cette note de pétrole : le riesling d’Alsace, ici sur les granites du Schlossberg.",
+  "grille": {
+   "ac": 3,
+   "tan": 0,
+   "corps": 2,
+   "sucre": 0,
+   "fam": [
+    "agrumes",
+    "noyau"
+   ]
+  }
  },
  {
   "id": "gewurz",
@@ -367,6 +743,17 @@
   "robe": "Or soutenu",
   "nez": "Litchi, rose, épices",
   "bouche": "Ample, ronde, peu acide, une touche de douceur",
-  "pourquoi": "Le litchi et la rose, une bouche ample et peu acide : on reconnaît le gewurztraminer entre tous."
+  "pourquoi": "Le litchi et la rose, une bouche ample et peu acide : on reconnaît le gewurztraminer entre tous.",
+  "grille": {
+   "ac": 1,
+   "tan": 0,
+   "corps": 3,
+   "sucre": 1,
+   "fam": [
+    "exotique",
+    "floral",
+    "epices"
+   ]
+  }
  }
 ]

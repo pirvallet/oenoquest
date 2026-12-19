@@ -16,9 +16,20 @@ const regions = lines('data/regions.txt').map((l, i) => {
 const RBY = Object.fromEntries(regions.map(r => [r.id, r]));
 const zones = lines('data/zones.txt').map(l => { const [id, region, nom, sol] = l.split('|'); if (!RBY[region]) throw new Error('région inconnue : ' + region); return { id, region, nom, sol: sol || '' }; });
 const ZBY = Object.fromEntries(zones.map(z => [z.id, z]));
+// Familles d'arômes, communes à Questions-réponses et à la Dégustation inversée
+const fams = [
+  ['agrumes', 'Agrumes', 'citron, pamplemousse'], ['verger', 'Fruits du verger', 'pomme, poire, coing'], ['noyau', 'Fruits à noyau', 'pêche, abricot'],
+  ['exotique', 'Fruits exotiques', 'litchi, ananas, mangue'], ['rouges', 'Fruits rouges', 'fraise, framboise, cerise'], ['noirs', 'Fruits noirs', 'mûre, cassis, prune'],
+  ['floral', 'Fleurs', 'violette, rose, fleurs blanches'], ['vegetal', 'Végétal', 'herbe, buis, poivron, garrigue'], ['epices', 'Épices', 'poivre, réglisse, épices douces'],
+  ['mineral', 'Minéral', 'pierre à fusil, notes iodées'], ['elevage', 'Notes d\'élevage', 'beurre, brioche, boisé, grillé'], ['evolue', 'Notes d\'évolution', 'miel, fruits secs, sous-bois, cuir'],
+].map(([id, nom, ex]) => ({ id, nom, ex }));
+const FBY = Object.fromEntries(fams.map(x => [x.id, x]));
 const cepages = lines('data/cepages.txt').map(l => {
-  const [id, nom, couleur, ac, tan, corps, aj, ae, alias, indices, savez] = l.split('|');
-  return { id, nom, couleur, ac: +ac, tan: +tan, corps: +corps, aj, ae, alias: alias ? alias.split(',').map(s => s.trim()) : [], indices: indices.split(';'), savez };
+  const [id, nom, couleur, ac, tan, corps, aj, ae, alias, indices, savez, fam] = l.split('|');
+  const fams = (fam || '').split(',').filter(Boolean);
+  for (const x of fams) if (!FBY[x.replace('~', '')]) throw new Error('famille d\'arômes inconnue : ' + x + ' (' + nom + ')');
+  if (!fams.some(x => !x.startsWith('~'))) throw new Error('cépage sans famille d\'arômes : ' + nom);
+  return { id, nom, couleur, ac: +ac, tan: +tan, corps: +corps, aj, ae, alias: alias ? alias.split(',').map(s => s.trim()) : [], indices: indices.split(';'), savez, fam: fams };
 });
 const CBY = Object.fromEntries(cepages.map(c => [c.id, c]));
 const apps = lines('data/appellations.txt').map(l => {
@@ -46,6 +57,7 @@ for (const q of quiz) {
 }
 const vinif = JSON.parse(rd('data/vinification.json'));
 const degust = JSON.parse(rd('data/degustation.json'));
+for (const d of degust) { const g = d.grille; if (!g || !(g.ac >= 1 && g.ac <= 3 && g.tan >= 0 && g.tan <= 3 && g.corps >= 1 && g.corps <= 3 && g.sucre >= 0 && g.sucre <= 2) || !g.fam.length || g.fam.some(x => !FBY[x])) throw new Error('dégustation : grille de ' + d.id); }
 for (const d of degust) { if (!CBY[d.cepage]) throw new Error('dégustation : cépage ' + d.cepage); if (!apps.find(a => a.id === d.app)) throw new Error('dégustation : appellation ' + d.app); }
 
 // --- Contours : communes viticoles (france-geojson, d'après l'IGN) et départements ---
@@ -71,7 +83,7 @@ const topo = simplify(topojson.topology({ communes: { type: 'FeatureCollection',
 const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', features: france } }, 1e4), 0.5);
 
 for (const r of regions) delete r.deps;
-const DB = { regions, zones, cepages, apps, regionales, quiz, vinif, degust, topo, ftopo };
+const DB = { regions, zones, cepages, fams, apps, regionales, quiz, vinif, degust, topo, ftopo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 

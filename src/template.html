@@ -126,6 +126,19 @@ nav.tabs button.on{color:var(--acc)}
 .taste div:first-child{border-top:0}
 .taste svg{flex:none;color:var(--acc);margin-top:1px}
 .taste span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:2px}
+/* Questions-réponses et dégustation inversée */
+.qlog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.qlog li{display:flex;justify-content:space-between;gap:10px} .qlog b{white-space:nowrap}
+.qlog b.a3,.qlog b.a2{color:var(--ok)} .qlog b.a0,.qlog b.a1{color:var(--ko)}
+.qgrp{font-size:12px;color:var(--muted);margin:14px 0 6px}
+button.chip.on{background:var(--ink);color:#fff}
+button.chip:disabled{opacity:.4}
+.cand.out{text-decoration:line-through;opacity:.35}
+.lvl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px}
+.lvl .seg{margin:0;flex:none} .lvl .seg button{padding:8px 10px;font-size:13px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.cmp td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td:first-child{color:var(--muted)} .cmp .ok{color:var(--ok);font-weight:600} .cmp .ko{color:var(--ko)} .cmp .mid{color:#a86b00}
 .fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line);animation:in .25s ease}
 .fb .v{font-weight:600;margin-bottom:4px} .fb .v.ok{color:var(--ok)} .fb .v.ko{color:var(--ko)}
 .fb p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -281,6 +294,7 @@ function suggest(input, pool, k=5){
 const REGIONS = DB.regions, ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps, DEG = DB.degust, VINIF = DB.vinif;
 const REGS = DB.regionales, QUIZ = DB.quiz; // appellations régionales (sans commune) et questions sur les crus et classements
 const RABY = Object.fromEntries(REGS.map(a=>[a.id,a]));
+const FAMS = DB.fams, FBYI = Object.fromEntries(FAMS.map(x=>[x.id,x])); // familles d'arômes
 const RBY = Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
 const CBY = Object.fromEntries(CEPS.map(c=>[c.id,c]));
@@ -515,6 +529,8 @@ const ICON = {
   qui:'<circle cx="9" cy="9" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="19" r="2"/><path d="M12 6V2"/>',
   deg:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/>',
   vin:'<path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/>',
+  qr:'<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 1.9c-.4.2-.5.5-.5.9M12 13.5v.1"/>',
+  inv:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4M9 8h3"/>',
   quiz:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/>',
 };
 const MODES = [
@@ -522,6 +538,8 @@ const MODES = [
   {id:'loc', t:'Où est-ce ?', d:'Situe les appellations sur la carte'},
   {id:'qui', t:'Qui suis-je ?', d:'Trouve le cépage avec le moins d\u2019indices possible'},
   {id:'deg', t:'Dégustation à l\u2019aveugle', d:'Une robe, un nez, une bouche : de quel vin s\u2019agit-il ?'},
+  {id:'qr', t:'Questions-réponses', d:'Devine le cépage en posant des questions : rouge ? tannique ? fruits noirs ?'},
+  {id:'inv', t:'Dégustation inversée', d:'Expert : compose la fiche d\u2019un vin, puis compare-la à la référence'},
   {id:'vin', t:'De la vigne au verre', d:'Remets les étapes de la vinification dans l\u2019ordre'},
   {id:'quiz', t:'Crus et classements', d:'Grands crus, classement de 1855, appellations régionales'},
 ];
@@ -616,7 +634,7 @@ function ficheFor(x){ return x.type==='a' ? ()=>ficheApp(ABY[x.id]) : x.type==='
 
 /* =================== PARTIE =================== */
 let G=null, timer=null;
-const TOTALS={loc:10, qui:5, deg:6, vin:1, quiz:8, exp:8};
+const TOTALS={loc:10, qui:5, deg:6, qr:3, inv:3, vin:1, quiz:8, exp:8};
 function plan(mode, reg){
   const as=appsOf(reg), cs=CEPS.filter(c=>reg==='Tout'||cepRegions(c).includes(reg)), ds=DEG.filter(d=>reg==='Tout'||ABY[d.app].region===reg);
   // « Proche de ce que tu connais » : une zone où tu as déjà situé une appellation, un cépage déjà rencontré
@@ -627,6 +645,8 @@ function plan(mode, reg){
   const triv=n=>{ const all=['rouge','blanc'].flatMap(t=>VINIF[t].etapes.map((e,i)=>({t,i,e}))); return pickW(all, x=>'s:'+x.t+':'+x.i, n).map(x=>({k:'triv', ...x})); };
   const qz=n=>pickW(QUIZ.filter(x=>reg==='Tout'||x.region===reg||x.region==='france'), x=>'q:'+x.id, n).map(x=>({k:'quiz', x}));
   if(mode==='quiz') return qz(TOTALS.quiz);
+  if(mode==='qr'){ const pool=cs.length>=8?cs:CEPS; return pickW(pool, c=>'c:'+c.id, TOTALS.qr, c=>seen('c:'+c.id)).map(c=>({k:'qr', c, pool})); }
+  if(mode==='inv') return pickW(ds.length>=3?ds:DEG, d=>'d:'+d.id, TOTALS.inv, d=>seen('c:'+d.cepage)).map(d=>({k:'inv', d}));
   if(mode==='loc') return loc(TOTALS.loc);
   if(mode==='qui') return qui(TOTALS.qui);
   if(mode==='deg') return deg(TOTALS.deg);
@@ -644,7 +664,7 @@ function next(){
   if(G.i>=G.qs.length) return finish();
   const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
   window.scrollTo(0,0);
-  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, vin:askVin})[q.k](q);
+  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, vin:askVin})[q.k](q);
 }
 function meet(type, id){ const k=type+':'+id; if(!G.seen.find(x=>x.k===k)) G.seen.push({k, type, id}); const a=anecdotes().find(x=>x.k===k); if(a && !S.anec[k]){ S.anec[k]=1; G.newAnec.push(a); } }
 // Affiche le verdict sous la question. auto : passe tout seul à la suite (sauf si une fiche est ouverte)
@@ -748,6 +768,84 @@ function askQuiz(q){
     credit('q:'+x.id, ok); if(x.app) meet('a', x.app); if(ok) G.score+=10;
     const fiche = x.app ? ()=>ficheApp(ABY[x.app]) : x.reg ? ()=>ficheReg(RABY[x.reg]) : null;
     verdict($('q'), ok, ok?'Exact !':`C\u2019était : ${x.ok}.`, esc(x.texte), fiche, false); };
+}
+
+/* --- Questions-réponses : deviner un cépage par des questions fermées --- */
+// Réponses : 0 non, 1 plutôt non, 2 plutôt oui, 3 oui. Un cépage reste possible s'il donnerait une réponse de même sens.
+const REP = ['Non','Plutôt non','Plutôt oui','Oui'];
+const lv = (v, [a,b,c]) => v>=a?3 : v>=b?2 : v>=c?1 : 0;
+const cepRegs = c => new Set([...APPS, ...REGS].filter(a=>a.ceps.includes(c.id)).map(a=>a.region));
+const QRQ = [
+  {g:'Couleur et structure', t:'Cépage noir (vins rouges) ?', f:c=>c.couleur==='noir'?3:0},
+  {g:'Couleur et structure', t:'Acidité élevée ?', f:c=>lv(c.ac,[5,4,3])},
+  {g:'Couleur et structure', t:'Tannique ?', f:c=>c.couleur!=='noir'?0:lv(c.tan,[5,4,3])},
+  {g:'Couleur et structure', t:'Corps ample ?', f:c=>lv(c.corps,[5,4,3])},
+  {g:'Couleur et structure', t:'Léger ?', f:c=>c.corps<=1?3:c.corps===2?2:c.corps===3?1:0},
+  ...FAMS.map(x=>({g:'Arômes', t:x.nom+' ?', ex:x.ex, f:c=>c.fam.includes(x.id)?3:c.fam.includes('~'+x.id)?2:0})),
+  ...REGIONS.map(r=>({g:'Régions', t:r.nom+' ?', f:c=>cepRegs(c).has(r.id)?3:0})),
+];
+function askQR(q){
+  const c=q.c, pool=q.pool; let asked=[], out=new Set(), wrong=0, done=false;
+  const pts=()=>Math.max(10, 50-4*asked.length-10*wrong);
+  const alive=()=>pool.filter(x=>!out.has(x.id));
+  const render=()=>{
+    const groups=[...new Set(QRQ.map(x=>x.g))];
+    $('q').innerHTML=`<div class="eyebrow qk">Questions-réponses · Cépage</div><h2>Devine le cépage</h2>
+    <div class="stem">${asked.length?`<ol class="qlog">${asked.map(i=>{ const a=QRQ[i].f(c); return `<li><span>${esc(QRQ[i].t)}</span><b class="a${a}">${REP[a]}</b></li>`; }).join('')}</ol>`:'<p style="margin:0;font-size:14px;line-height:1.5">J\u2019ai choisi un cépage. Pose-moi des questions : je réponds oui, plutôt oui, plutôt non ou non.</p>'}</div>
+    <div style="margin-top:12px;font-size:14px"><b>${pts()}</b> <span class="muted">points en jeu</span></div>
+    ${done?'':`<div class="ans-t" style="margin-top:18px">Ta question</div><div id="qrAsk">${groups.map(g=>`<div class="qgrp">${g}</div><div class="chips">${QRQ.map((x,i)=>x.g===g?`<button class="chip" data-q="${i}" ${asked.includes(i)?'disabled':''} ${x.ex?`title="${esc(x.ex)}"`:''}>${esc(x.t)}</button>`:'').join('')}</div>`).join('')}</div>`}
+    <div class="section-t" style="margin-top:22px">${alive().length} cépage${alive().length>1?'s':''} encore possible${alive().length>1?'s':''}${done?'':' · touche ta réponse'}</div>
+    <div class="chips" id="qrCand">${pool.filter(x=>!out.has(x.id)||x===c).map(x=>`<button class="chip cand" data-c="${x.id}" ${done?'disabled':''}><span class="dot ${x.couleur}"></span>${esc(x.nom)}</button>`).join('')}</div>`;
+    if(done) return;
+    $('qrAsk').onclick=e=>{ const b=e.target.closest('[data-q]'); if(!b||b.disabled) return; const i=+b.dataset.q, a=QRQ[i].f(c);
+      asked.push(i); for(const x of pool) if((QRQ[i].f(x)>=2)!==(a>=2)) out.add(x.id); render(); };
+    $('qrCand').onclick=e=>{ const b=e.target.closest('[data-c]'); if(!b||b.disabled) return;
+      if(b.dataset.c===c.id) return end(true);
+      wrong++; out.add(b.dataset.c); if(wrong>=3) return end(false);
+      toast(`Ce n\u2019est pas le ${CBY[b.dataset.c].nom.toLowerCase()}`); render(); };
+  };
+  const end=ok=>{ const p=pts(); done=true; render();
+    credit('c:'+c.id, ok); meet('c', c.id); if(ok) G.score+=p;
+    verdict($('q'), ok, ok?`Oui, c\u2019est le ${c.nom.toLowerCase()} ! En ${asked.length} question${asked.length>1?'s':''}.`:`C\u2019était le ${c.nom.toLowerCase()}.`, esc(c.savez), ()=>ficheCep(c), false); };
+  render();
+}
+
+/* --- Dégustation inversée : composer la fiche d'un vin, puis la comparer à la référence --- */
+const ECH = {ac:['Faible','Moyenne','Élevée'], tan:['Aucun','Légers','Moyens','Fermes'], corps:['Léger','Moyen','Ample'], sucre:['Sec','Demi-sec','Doux']};
+const ECH_T = {ac:'Acidité', tan:'Tanins', corps:'Corps', sucre:'Sucre'};
+const ECH_0 = {ac:1, tan:0, corps:1, sucre:0}; // valeur du premier cran de chaque échelle
+function askInv(q){
+  const d=q.d, g=d.grille, me={fam:[]}; let done=false;
+  const render=()=>{
+    $('q').innerHTML=`<div class="eyebrow qk">Dégustation inversée · Expert</div><h2>Compose la fiche du vin</h2>
+    <div class="stem"><div class="eyebrow" style="color:var(--acc);font-weight:600;margin-bottom:4px">Le vin</div><p style="margin:0;font-family:Fraunces,serif;font-size:22px">${esc(d.vin)}</p></div>
+    <div class="ans-t" style="margin-top:18px">Ta fiche</div>
+    <div class="qgrp">Nez : choisis jusqu\u2019à 3 familles d\u2019arômes</div>
+    <div class="chips" id="invFam">${FAMS.map(x=>`<button class="chip${me.fam.includes(x.id)?' on':''}" data-f="${x.id}" title="${esc(x.ex)}">${esc(x.nom)}</button>`).join('')}</div>
+    <div class="qgrp" style="margin-top:16px">Bouche</div>
+    ${Object.keys(ECH).map(k=>`<div class="lvl"><span>${ECH_T[k]}</span><div class="seg" data-k="${k}">${ECH[k].map((t,i)=>`<button class="${me[k]===i+ECH_0[k]?'on':''}" data-v="${i+ECH_0[k]}">${t}</button>`).join('')}</div></div>`).join('')}
+    <button class="btn" id="invGo" style="margin-top:20px" ${ready()?'':'disabled'}>Comparer à la référence</button>`;
+    $('invFam').onclick=e=>{ const b=e.target.closest('[data-f]'); if(!b) return; const f=b.dataset.f;
+      if(me.fam.includes(f)) me.fam=me.fam.filter(x=>x!==f); else if(me.fam.length<3) me.fam.push(f); else return toast('Trois familles au plus'); render(); };
+    for(const el of $('q').querySelectorAll('.seg[data-k]')) el.onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; me[el.dataset.k]=+b.dataset.v; render(); };
+    $('invGo').onclick=compare;
+  };
+  const ready=()=>me.fam.length && Object.keys(ECH).every(k=>me[k]!==undefined);
+  const compare=()=>{ if(done||!ready()) return; done=true;
+    let pts=0, max=0; const rows=[];
+    for(const k of Object.keys(ECH)){ const diff=Math.abs(me[k]-g[k]); pts+=diff===0?2:diff===1?1:0; max+=2;
+      rows.push(`<tr><td>${ECH_T[k]}</td><td class="${diff===0?'ok':diff===1?'mid':'ko'}">${ECH[k][me[k]-ECH_0[k]]}</td><td>${ECH[k][g[k]-ECH_0[k]]}</td></tr>`); }
+    const hit=me.fam.filter(x=>g.fam.includes(x)), miss=me.fam.filter(x=>!g.fam.includes(x));
+    pts+=Math.max(0, 2*hit.length-miss.length); max+=2*Math.min(3, g.fam.length);
+    rows.unshift(`<tr><td>Nez</td><td>${me.fam.map(x=>`<div class="${g.fam.includes(x)?'ok':'ko'}">${esc(FBYI[x].nom)}</div>`).join('')}</td><td>${g.fam.map(x=>`<div>${esc(FBYI[x].nom)}</div>`).join('')}</td></tr>`);
+    const pct=Math.round(100*pts/max), ok=pct>=60;
+    $('q').innerHTML=`<div class="eyebrow qk">Dégustation inversée · Expert</div><h2>${esc(d.vin)}</h2>
+    <table class="cmp"><tr><td></td><td><b>Ta fiche</b></td><td><b>Référence</b></td></tr>${rows.join('')}</table>
+    <div class="stem taste">${[['robe','Robe',d.robe],['nez','Nez',d.nez],['bouche','Bouche',d.bouche]].map(([i,t,v])=>`<div>${ico(i)}<p style="margin:0"><span>${t}</span>${esc(v)}</p></div>`).join('')}</div>`;
+    credit('d:'+d.id, ok); credit('c:'+d.cepage, ok); meet('c', d.cepage); meet('a', d.app); G.score+=Math.round(pct/5);
+    verdict($('q'), ok, `Ta fiche est juste à ${pct} %`, `Cépage : ${esc(CBY[d.cepage].nom)}. ${esc(d.pourquoi)}`, ()=>ficheCep(CBY[d.cepage]), false);
+  };
+  render();
 }
 
 /* --- De la vigne au verre : remettre les étapes dans l'ordre --- */

@@ -70,11 +70,22 @@ fs.mkdirSync(SHOTS, { recursive: true });
       }
       return;
     }
+    if (await p.$('#qrAsk')) { // questions-réponses : une question, puis une réponse parmi les cépages encore possibles
+      await p.click('#qrAsk [data-q]:not([disabled])');
+      const c = await p.$('#qrCand .cand:not([disabled])'); if (c) await c.click(); return;
+    }
+    if (await p.$('#invGo')) { // dégustation inversée : une famille, un cran par échelle, puis comparer
+      await p.click('#invFam [data-f]');
+      for (const k of ['ac', 'tan', 'corps', 'sucre']) await p.click(`.seg[data-k="${k}"] button`);
+      await p.click('#invGo'); return;
+    }
     const o = await p.$('.opt:not([disabled])'); if (o) await o.click();
   };
   await play('loc', ans, '10-loc');
   await play('qui', ans, '20-qui');
   await play('deg', ans, '30-deg');
+  await play('qr', ans, '32-qr');
+  await play('inv', ans, '34-inv');
   await play('vin', ans, '40-vin');
   await play('quiz', ans, '45-quiz');
   await play('exp', ans, '50-exp');
