@@ -25,7 +25,13 @@ tests/smoke.js           Joue chaque mode jusqu'au bout et échoue s'il y a une 
 dist/index.html          Résultat : un seul fichier autonome (~490 Ko), jouable hors ligne
 ```
 
-Commandes : `npm install`, `npm run build`, puis `npm test`. Le test cherche Chrome dans `/usr/bin/google-chrome` ; sinon, `npx playwright install chromium`.
+Commandes : `npm install`, `npm run build`, puis `npm test`. Le test utilise Google Chrome (chemin Linux ou Mac) ; sinon, `npx playwright install chromium`.
+
+Node.js est dans `~/.local/node/current/bin`, hors du PATH : `export PATH=~/.local/node/current/bin:$PATH`. Ne pas l'installer avec Homebrew (il compile tout, beaucoup trop long sur ce Mac).
+
+Application Android (Capacitor 8, dossier `android/`, identifiant `fr.oenoquest.app`) : `npm run apk` reconstruit le jeu, synchronise et produit `android/app/build/outputs/apk/debug/app-debug.apk`. Il faut `JAVA_HOME=$(/usr/libexec/java_home -v 21)` et `ANDROID_HOME=~/Library/Android/sdk`. `node scripts/icon.js && npm run icons` regénère l'icône (verre grenat) et l'écran de démarrage. `@capacitor/core` est intégré dans `dist/index.html` par le build : sans lui, l'app plante au démarrage. Émulateur pour tester : `A55`. Bouton retour : ferme la fiche, quitte la partie, revient à la carte, et ne ferme l'app que depuis la vue d'ensemble.
+
+GitHub : dépôt public https://github.com/pirvallet/oenoquest (code complet). Chaque version = une « release » `vX.Y.Z` avec le fichier `Oenoquest-X.Y.Z.apk` ; les amis l'installent depuis https://github.com/pirvallet/oenoquest/releases/latest. Penser à monter `version` dans `package.json` et `versionCode`/`versionName` dans `android/app/build.gradle`. L'outil `gh` est dans `~/.local/bin`, connecté au compte pirvallet. Pas de version web en ligne pour l'instant (choix de Pivi).
 
 **Règle d'or : on ne modifie jamais `dist/` à la main.** On modifie `src/` ou `data/`, puis on relance build et test.
 
@@ -60,6 +66,6 @@ Commandes : `npm install`, `npm run build`, puis `npm test`. Le test cherche Chr
 ## Étapes suivantes (ne pas faire sans accord)
 
 1. Traiter les retours ci-dessus dans la version web, puis faire tester à Pivi.
-2. Application Android avec Capacitor, comme GéoQuest, hébergée sur GitHub pour le suivi des versions et l'installation.
+2. ~~Application Android avec Capacitor, hébergée sur GitHub~~ : fait, version 0.1.0 publiée le 19/12/2026, avant les retours ci-dessus (choix de Pivi).
 3. Toute la France (13 régions), sols en mode « coupe de terrain », étiquette mystère, itinéraire, vrai ou idée reçue.
 4. Espagne et Italie, puis le reste du monde ; « Le chai » (simulateur) ; réponses libres avec l'API Claude.
