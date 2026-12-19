@@ -143,6 +143,21 @@ button.chip:disabled{opacity:.4}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px} .pair .col{display:flex;flex-direction:column;gap:8px}
 .pair .opt{padding:12px;font-size:14px;min-height:52px} .opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin-bottom:8px} .chain .chip.ok{background:#eaf4ee;color:var(--ok)} .chain .chip.ko{background:#fbeceb;color:var(--ko)}
+/* Test de positionnement, grades et insignes */
+.cta.light{background:var(--tint);color:var(--ink);margin-top:8px}
+.pils{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.pil{display:grid;grid-template-columns:1fr 46px;gap:4px 10px;align-items:center;font-size:14px}
+.pil .bar{grid-column:1/3;height:6px;border-radius:3px;background:var(--chip);overflow:hidden} .pil .bar i{display:block;height:100%;background:var(--acc)}
+.pil span:nth-child(2){text-align:right;color:var(--muted);font-size:13px}
+.grade{background:var(--tint);border-radius:16px;padding:16px 18px;margin-top:14px}
+.grade h3{font-family:Fraunces,serif;font-size:24px;margin:2px 0 4px;font-weight:600}
+.grade .bar{height:6px;border-radius:3px;background:#e9dcd2;overflow:hidden;margin:10px 0 6px} .grade .bar i{display:block;height:100%;background:var(--acc)}
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;background:var(--bg)}
+.badge .med{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:var(--chip);color:#b8afa4}
+.badge.l1 .med{background:#e8cfb8;color:#8a5a2b} .badge.l2 .med{background:#dfe3e8;color:#5d6875} .badge.l3 .med{background:#f1dc9c;color:#8a6a10}
+.badge b{display:block;font-size:12.5px;font-weight:600;line-height:1.25} .badge small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+.badge:not(.l1):not(.l2):not(.l3) b{color:var(--muted)}
 /* Coupe de terrain */
 .coupe{display:block;width:100%;border-radius:12px;overflow:hidden}
 .solopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -225,6 +240,7 @@ button.chip:disabled{opacity:.4}
     <div class="map fr" id="frMap"></div>
     <div class="legend"><span><i style="background:#ddd5cb"></i>À découvrir</span><span><i style="background:var(--s1)"></i>Vu</span><span><i style="background:var(--s2)"></i>En cours</span><span><i style="background:var(--s3)"></i>Maîtrisé</span></div>
     <button class="cta" id="expBtn"><span><b>Expédition du jour</b><small id="expSub">8 questions · 5 minutes</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="cta light hidden" id="placeBtn"><span><b>Test de positionnement</b><small>15 questions pour savoir où tu en es</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
   <div id="ov" class="hidden">
     <button class="back" id="ovBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>France</button>
@@ -259,6 +275,11 @@ button.chip:disabled{opacity:.4}
 <section id="carnet" class="hidden">
   <div class="eyebrow">Ton carnet de route</div>
   <h1>Carnet</h1>
+  <div class="grade" id="grade"></div>
+  <div class="section-t">Insignes <span id="insN"></span></div>
+  <div class="ins" id="insList"></div>
+  <div class="section-t">Le tour de France <span id="tourN"></span></div>
+  <div class="ins" id="tourList"></div>
   <div class="section-t">Cépages</div>
   <div class="list" id="cepList"></div>
   <div class="section-t">Le saviez-vous ? <span id="anecN"></span></div>
@@ -547,6 +568,7 @@ function renderCarte(){
   if(regionOpen) return renderRegion();
   const n=APPS.filter(a=>mastered('a:'+a.id)).length, due=dueCount();
   $('fvBar').style.width=(100*n/APPS.length)+'%'; $('fvCount').textContent=`${n} / ${APPS.length} appellations`;
+  $('placeBtn').classList.toggle('hidden', !!S.opt.place);
   $('expSub').textContent = due ? `8 questions · ${due} révision${due>1?'s':''} à faire` : '8 questions · 5 minutes';
   drawFrance($('frMap'), id=>{ if(PLAYABLE.includes(RBY[id])){ regionOpen=id; renderCarte(); } else ficheRegion(RBY[id]); });
 }
@@ -569,6 +591,7 @@ $('zvList').addEventListener('click', e=>{ const b=e.target.closest('[data-a]');
 $('zvBack').onclick=()=>{ regionOpen=ZBY[zoneOpen].region; zoneOpen=null; renderCarte(); };
 $('ovBack').onclick=()=>{ regionOpen=null; renderCarte(); };
 $('expBtn').onclick=()=>start('exp');
+$('placeBtn').onclick=()=>start('place');
 
 /* --- Jeux --- */
 const ICON = {
@@ -583,6 +606,7 @@ const ICON = {
   lien:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   mythe:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
   sol:'<path d="M3 9h18M3 14h18M3 19h18"/><path d="M8 9V4M8 4c-2 0-3 1-3 2.5M8 4c2 0 3 1 3 2.5M16 9V5"/><circle cx="7" cy="16.5" r=".6"/><circle cx="14" cy="16.5" r=".6"/>',
+  place:'<path d="M4 20h16"/><path d="M6 20v-5M10 20V10M14 20v-7M18 20V5"/>',
   eti:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M9.5 11h5M8.5 15h7M10 18h4"/>',
   quiz:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/>',
 };
@@ -598,6 +622,7 @@ const MODES = [
   {id:'lien', t:'Relier, l\u2019intrus, la chaîne', d:'Les liens entre appellations, cépages et régions'},
   {id:'mythe', t:'Vrai ou idée reçue', d:'Démêle les faits des clichés sur le vin'},
   {id:'quiz', t:'Crus et classements', d:'Grands crus, classement de 1855, appellations régionales'},
+  {id:'place', t:'Test de positionnement', d:'15 questions sur les cinq piliers ; la difficulté s\u2019adapte à tes réponses'},
   {id:'sol', t:'Coupe de terrain', d:'Craie, granite, schiste, galets : quel sol sous quelle appellation ?'},
   {id:'eti', t:'Étiquette mystère', d:'Lis une étiquette : ce que dit chaque mention, ce qui est obligatoire'},
 ];
@@ -622,6 +647,12 @@ function anecdotes(){
   return L;
 }
 function renderCarnet(){
+  const nm=Object.keys(S.k).filter(mastered).length, g=gradeOf(nm), nx=GRADES.find(x=>x[0]>nm);
+  $('grade').innerHTML=`<div class="eyebrow">Ton grade</div><h3>${g[1]}</h3><div class="muted" style="font-size:14px">${nm} notion${nm>1?'s':''} maîtrisée${nm>1?'s':''}${S.opt.place?` · positionnement : ${esc(niveauDe(S.opt.place.pct))}`:''}</div>
+    ${nx?`<div class="bar"><i style="width:${Math.round(100*(nm-g[0])/(nx[0]-g[0]))}%"></i></div><div class="muted" style="font-size:13px">Prochain grade : ${nx[1]}, à ${nx[0]} notions maîtrisées</div>`:'<div class="muted" style="font-size:13px;margin-top:8px">Le plus haut grade. Chapeau.</div>'}`;
+  const card=({x,l})=>`<div class="badge l${l}"><div class="med"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x.ico||MED}</svg></div><b>${esc(x.t)}</b><small>${esc(x.txt())}</small></div>`;
+  for(const [ids, el, n] of [[INSIGNES.filter(x=>!x.id.startsWith('r:')), 'insList', 'insN'], [INSIGNES.filter(x=>x.id.startsWith('r:')), 'tourList', 'tourN']]){
+    const L=ids.map(x=>({x, l:x.lvl()})); $(n).textContent=`· ${L.filter(y=>y.l).length} / ${L.length}`; $(el).innerHTML=L.map(card).join(''); }
   $('cepList').innerHTML=CEPS.map(c=>`<button class="row" data-c="${c.id}"><span style="display:flex;gap:12px;align-items:center"><span class="dot ${c.couleur}"></span><span><b>${esc(c.nom)}</b><small>${cepRegions(c).map(r=>RBY[r].nom).join(', ')}${c.alias.length?' · aussi '+esc(c.alias.join(', ')):''}</small></span></span><span class="mini"><i style="width:${score('c:'+c.id)}%"></i></span></button>`).join('');
   const all=anecdotes(), got=all.filter(x=>S.anec[x.k]);
   $('anecN').textContent=`· ${got.length} / ${all.length}`;
@@ -769,6 +800,7 @@ function plan(mode, reg){
   const myth=n=>pickW(MYTHES, x=>'m:'+x.id, n).map(x=>({k:'mythe', x}));
   const sol=n=>{ const L=APPS.filter(a=>SOL_DE[a.id] && (reg==='Tout'||a.region===reg)), pool=L.length>=3?L:APPS.filter(a=>SOL_DE[a.id]);
     return pickW(pool, a=>'o:'+a.id, n, a=>seen('a:'+a.id)).map((a,i)=>({k:'sol', a, v:i%2?'app':'sol'})); };
+  if(mode==='place') return PLACE_SEQ.map(pil=>({k:'place', pil}));
   if(mode==='sol') return sol(TOTALS.sol);
   if(mode==='eti'){ const L=APPS.filter(a=>reg==='Tout'||a.region===reg); return pickW(L.length?L:APPS, a=>'a:'+a.id, TOTALS.eti, a=>seen('a:'+a.id)).map(a=>({k:'eti', a})); }
   if(mode==='quiz') return qz(TOTALS.quiz);
@@ -785,8 +817,8 @@ function plan(mode, reg){
 }
 function start(mode, reg){
   reg = reg || 'Tout';
-  const qs=plan(mode, mode==='exp'?'Tout':reg);
-  G={mode, reg, qs, i:0, score:0, ok:0, seen:[], newAnec:[]};
+  const qs=plan(mode, mode==='exp'||mode==='place'?'Tout':reg);
+  G={mode, reg, qs, i:0, score:0, ok:0, seen:[], newAnec:[], lvl:{}, res:[]};
   show('game'); next();
 }
 function next(){
@@ -794,7 +826,7 @@ function next(){
   if(G.i>=G.qs.length) return finish();
   const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
   window.scrollTo(0,0);
-  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, iti:askIti, lien:askLien, mythe:askMythe, vin:askVin, sol:askSol, eti:askEti})[q.k](q);
+  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, iti:askIti, lien:askLien, mythe:askMythe, vin:askVin, sol:askSol, eti:askEti, place:askPlace})[q.k](q);
 }
 function meet(type, id){ const k=type+':'+id; if(!G.seen.find(x=>x.k===k)) G.seen.push({k, type, id}); const a=anecdotes().find(x=>x.k===k); if(a && !S.anec[k]){ S.anec[k]=1; G.newAnec.push(a); } }
 // Affiche le verdict sous la question. auto : passe tout seul à la suite (sauf si une fiche est ouverte)
@@ -979,6 +1011,114 @@ function askInv(q){
 }
 
 const ficheLien = x => x.app ? ()=>ficheApp(ABY[x.app]) : x.cep ? ()=>ficheCep(CBY[x.cep]) : x.reg ? ()=>ficheReg(RABY[x.reg]) : null;
+
+/* --- Test de positionnement : 15 questions sur les cinq piliers, qui montent ou descendent d'un cran selon la réponse --- */
+const PILIERS={ter:'Terroir et appellations', cep:'Cépages', deg:'Dégustation', sol:'Sols', ela:'Élaboration et étiquettes'};
+const PLACE_SEQ=['ter','cep','deg','ela','sol','ter','cep','deg','ela','ter','cep','ela','sol','deg','ter'];
+const CELEBRES=new Set(['chablis','gevrey','vosne','nuits','beaune','pommard','meursault','puligny','pouillyfuisse','beaujolais','morgon','fleurie','moulinavent','coterotie','hermitage','condrieu','chateauneuf','gigondas','tavel','cotesprovence','bandol','pauillac','margaux','saintemilion','pomerol','sauternes','pessac','cahors','madiran','jurancon','muscadet','sancerre','pouillyfume','vouvray','chinon','champagnemarne','banyuls','chateauchalon','arbois','picpoul','minervois','corbieres']);
+const tierApp = a => CELEBRES.has(a.id) ? 1 : a.rang==='gc' ? 3 : 2;
+function placeQ(pil, lv){
+  const qOf=(t, ok, ko, key, texte, fiche, stem='')=>({t, ok, opts:shuffle([ok, ...ko.slice(0,3)]), key, texte, fiche, stem});
+  if(pil==='ter'){
+    const a=pick1(APPS.filter(x=>tierApp(x)===lv)), r=RBY[a.region];
+    return qOf(`Dans quelle région se trouve l’appellation ${a.nom} ?`, r.nom, shuffle(PLAYABLE.filter(x=>x!==r)).map(x=>x.nom), 'a:'+a.id, `${esc(a.nom)} : ${esc(r.nom)}, ${esc(ZBY[a.zone].nom)}.`, ()=>ficheApp(a));
+  }
+  if(pil==='cep'){
+    const a=pick1(APPS.filter(x=>tierApp(x)===lv && x.ceps.length)), c=CBY[a.ceps[0]];
+    const ko=shuffle(CEPS.filter(x=>x.couleur===c.couleur && !a.ceps.includes(x.id))).map(x=>x.nom);
+    return qOf(`Quel est le cépage principal de ${a.nom} ?`, c.nom, ko, 'c:'+c.id, `${esc(c.nom)}${a.ceps.length>1?', avec '+a.ceps.slice(1).map(x=>lc(CBY[x].nom)).join(', '):''}.`, ()=>ficheCep(c));
+  }
+  if(pil==='deg'){
+    const d=pick1(DEG), col=CBY[d.cepage].couleur, autres=DEG.filter(x=>x!==d && x.vin!==d.vin);
+    const ko=shuffle(lv===1 ? autres.filter(x=>CBY[x.cepage].couleur!==col) : autres.filter(x=>CBY[x.cepage].couleur===col)).map(x=>x.vin);
+    return qOf('De quel vin s’agit-il ?', d.vin, ko.length>=3?ko:shuffle(autres).map(x=>x.vin), 'd:'+d.id, esc(d.pourquoi||''), ()=>ficheApp(ABY[d.app]),
+      `<div class="stem taste">${[['robe','Robe',d.robe],['nez','Nez',d.nez],['bouche','Bouche',d.bouche]].map(([i,t,v])=>`<div>${ico(i)}<p style="margin:0"><span>${t}</span>${esc(v)}</p></div>`).join('')}</div>`);
+  }
+  if(pil==='sol'){
+    const a=pick1(APPS.filter(x=>SOL_DE[x.id] && (lv===1 ? CELEBRES.has(x.id) : true))), so=SOL_DE[a.id];
+    const ko=(lv===1 ? shuffle(SOLS.filter(x=>x.fam!==so.fam)) : solPieges(so)).map(x=>x.nom);
+    return qOf(`Sur quel sol poussent les vignes de ${a.nom} ?`, so.nom, ko, 'o:'+a.id, esc(so.effet), ()=>ficheApp(a));
+  }
+  // Élaboration et étiquettes : une mention facultative (facile), une étape du vin (moyen), un cru ou un classement (difficile)
+  if(lv===1){
+    const fac=pick1(MENTIONS.filter(m=>!m.obl && !m.bulles)), obl=shuffle(MENTIONS.filter(m=>m.obl && !m.bulles));
+    return qOf('Laquelle de ces mentions est facultative sur une étiquette ?', fac.nom, obl.map(m=>m.nom), 'e:facultatif', esc(fac.texte), null);
+  }
+  if(lv===2){
+    const t=pick1(['rouge','blanc']), i=Math.floor(Math.random()*VINIF[t].etapes.length), e=VINIF[t].etapes[i];
+    return qOf(e.q, e.ok, e.ko, 's:'+t+':'+i, esc(e.texte), ()=>ficheVin(t), `<div class="eyebrow" style="color:var(--acc);font-weight:600;margin:0 0 6px">${q0(t)} · ${esc(e.nom)}</div>`);
+  }
+  const x=pick1(QUIZ); return qOf(x.q, x.ok, x.ko, 'q:'+x.id, esc(x.texte), x.app ? ()=>ficheApp(ABY[x.app]) : null);
+}
+const q0 = t => t==='rouge' ? 'Vin rouge' : 'Vin blanc';
+function askPlace(q){
+  const lv=G.lvl[q.pil]||1, x=placeQ(q.pil, lv);
+  $('q').innerHTML=`<div class="eyebrow qk">Positionnement · ${PILIERS[q.pil]} · niveau ${lv}</div>${x.stem.includes('taste')?`<h2>${esc(x.t)}</h2>${x.stem}`:`<div class="stem">${x.stem}<h2>${esc(x.t)}</h2></div>`}${optsHtml(x.opts, 'data-i')}`;
+  $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+    const ok=x.opts[+b.dataset.i]===x.ok; $('q').querySelectorAll('.opt').forEach(o=>{ o.disabled=true; if(x.opts[+o.dataset.i]===x.ok) o.classList.add('ok'); else if(o===b) o.classList.add('ko'); });
+    credit(x.key, ok); if(ok) G.score+=10*lv;
+    G.res.push({pil:q.pil, lv, ok}); G.lvl[q.pil]=Math.max(1, Math.min(3, lv+(ok?1:-1)));
+    verdict($('q'), ok, ok?'Exact !':`C’était : ${x.ok}`, x.texte, x.fiche, false); };
+}
+// Résultat : chaque bonne réponse vaut son niveau (1 à 3) ; un pilier réussi aux deux tiers marque ses notions célèbres comme vues
+const niveauDe = p => p<25 ? 'débutant' : p<50 ? 'initié' : p<75 ? 'confirmé' : 'avancé';
+function placeResult(){
+  const pil={}; for(const k in PILIERS){ const R=G.res.filter(r=>r.pil===k); pil[k]=R.length ? Math.round(100*R.reduce((s,r)=>s+(r.ok?r.lv:0),0)/(3*R.length)) : 0; }
+  const all=G.res.length ? Math.round(100*G.res.reduce((s,r)=>s+(r.ok?r.lv:0),0)/(3*G.res.length)) : 0;
+  const t=today(), vu=k=>{ if(!S.k[k]) S.k[k]={s:scoreOf(4), iv:4, due:t+4, last:t, n:1, lap:0}; };
+  let marques=0;
+  if(pil.ter>=67) for(const a of APPS) if(CELEBRES.has(a.id) && !S.k['a:'+a.id]){ vu('a:'+a.id); marques++; }
+  if(pil.cep>=67) for(const id of new Set(APPS.filter(a=>CELEBRES.has(a.id)).map(a=>a.ceps[0]))) if(!S.k['c:'+id]){ vu('c:'+id); marques++; }
+  S.opt.place={date:t, pct:all, pil, marques};
+}
+const CONSEIL={ter:'loc', cep:'qui', deg:'deg', sol:'sol', ela:'vin'};
+function finishPlace(gagnes){
+  const p=S.opt.place, faible=Object.keys(PILIERS).sort((a,b)=>p.pil[a]-p.pil[b]).slice(0,2);
+  $('end').innerHTML=`<div class="eyebrow">Test de positionnement</div><div class="end-score" style="font-size:44px">${esc(niveauDe(p.pct)[0].toUpperCase()+niveauDe(p.pct).slice(1))}</div>
+  <p class="muted" style="margin:0">${p.pct} % des points · ${G.ok} bonne${G.ok>1?'s':''} réponse${G.ok>1?'s':''} sur ${G.qs.length}</p>
+  <div class="section-t">Tes cinq piliers</div><div class="pils">${Object.keys(PILIERS).map(k=>`<div class="pil"><span>${PILIERS[k]}</span><span>${p.pil[k]} %</span><div class="bar"><i style="width:${p.pil[k]}%"></i></div></div>`).join('')}</div>
+  ${p.marques?`<p style="font-size:14px;line-height:1.5;margin-top:16px">${p.marques} notions parmi les plus connues sont marquées comme vues : le jeu te les reposera dans quelques jours pour vérifier.</p>`:''}
+  <div class="section-t">Pour commencer</div><div class="list">${faible.map(k=>{ const m=MODES.find(x=>x.id===CONSEIL[k]); return `<button class="mode" data-m="${m.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m.id]}</svg><span><b>${m.t}</b><small>Pour progresser en ${lc(PILIERS[k])}</small></span></button>`; }).join('')}</div>
+  ${insHtml(gagnes)}
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:28px"><button class="btn ghost" id="home">Retour à la carte</button></div>`;
+  show('end');
+  $('end').onclick=e=>{ const m=e.target.closest('[data-m]'); if(m) start(m.dataset.m, 'Tout'); };
+  $('home').onclick=()=>goTab('carte');
+}
+
+/* --- Grades et insignes --- */
+const GRADES=[[0,'Apprenti'],[10,'Curieux'],[30,'Caviste'],[70,'Sommelier'],[150,'Chef sommelier'],[250,'Maître de chai']];
+const gradeOf = n => [...GRADES].reverse().find(g=>n>=g[0]);
+const MED='<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/>';
+const nMaitr = p => Object.keys(S.k).filter(k=>k.startsWith(p) && mastered(k)).length;
+// Un insigne à paliers : 0 (à gagner), 1 bronze, 2 argent, 3 or
+const palier = (v, P) => P.filter(x=>v>=x).length;
+const insP = (id, t, pre, P, total, ico) => ({id, t, ico, lvl:()=>palier(nMaitr(pre), P), txt:()=>{ const v=nMaitr(pre), nx=P.find(x=>v<x); return nx ? `${v} / ${nx} maîtrisés` : `${total} maîtrisés`; }});
+const INSIGNES=[
+  {id:'premier', t:'Premier verre', lvl:()=>S.opt.parties?1:0, txt:()=>S.opt.parties?`${S.opt.parties} partie${S.opt.parties>1?'s':''}`:'Finir une partie', ico:ICON.deg},
+  {id:'regulier', t:'Régulier', lvl:()=>palier((S.opt.jours||[]).length, [3,7,30]), txt:()=>{ const v=(S.opt.jours||[]).length, nx=[3,7,30].find(x=>v<x); return nx?`${v} / ${nx} jours de jeu`:'30 jours de jeu'; }, ico:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'},
+  {id:'parfait', t:'Sans faute', lvl:()=>palier(S.opt.parfait||0, [1,5,20]), txt:()=>`${S.opt.parfait||0} partie${(S.opt.parfait||0)>1?'s':''} sans faute`, ico:'<path d="M5 12l5 5L20 7"/>'},
+  {id:'place', t:'Positionné', lvl:()=>S.opt.place?1:0, txt:()=>S.opt.place?`Niveau ${niveauDe(S.opt.place.pct)}`:'Faire le test', ico:ICON.place},
+  {id:'cours', t:'Lecteur assidu', lvl:()=>COURS.every(p=>(S.opt.coursVu||{})[p.id])?1:0, txt:()=>`${COURS.filter(p=>(S.opt.coursVu||{})[p.id]).length} / ${COURS.length} pages du cours`, ico:BOOK},
+  insP('cep', 'Ampélographe', 'c:', [5,15,CEPS.length], CEPS.length, ICON.qui),
+  insP('deg', 'Nez fin', 'd:', [5,15,DEG.length], DEG.length, ICON.deg),
+  insP('sol', 'Géologue', 'o:', [5,15,SOLS.flatMap(x=>x.apps).length], SOLS.flatMap(x=>x.apps).length, ICON.sol),
+  insP('vin', 'Vinificateur', 's:', [4,8,['rouge','blanc'].reduce((n,t)=>n+VINIF[t].etapes.length,0)], ['rouge','blanc'].reduce((n,t)=>n+VINIF[t].etapes.length,0), ICON.vin),
+  insP('eti', 'Déchiffreur', 'e:', [4,8,MENTIONS.length+1], MENTIONS.length+1, ICON.eti),
+  insP('mythe', 'Démystificateur', 'm:', [5,15,MYTHES.length], MYTHES.length, ICON.mythe),
+  insP('quiz', 'Classements', 'q:', [5,15,QUIZ.length], QUIZ.length, ICON.quiz),
+  // Une région : bronze quand chaque appellation a été vue, argent à la moitié maîtrisée, or quand tout est maîtrisé
+  ...PLAYABLE.map(r=>{ const L=APPS.filter(a=>a.region===r.id), vus=()=>L.filter(a=>seen('a:'+a.id)).length, m=()=>L.filter(a=>mastered('a:'+a.id)).length;
+    return {id:'r:'+r.id, t:r.nom, ico:ICON.loc, lvl:()=>vus()<L.length?0:m()===L.length?3:m()>=L.length/2?2:1,
+      txt:()=>vus()<L.length?`${vus()} / ${L.length} vues`:`${m()} / ${L.length} maîtrisées`}; }),
+];
+// Les insignes gagnés (ou montés d'un palier) depuis la dernière fois
+function newInsignes(){
+  const o=S.opt.ins||(S.opt.ins={}), out=[];
+  for(const x of INSIGNES){ const l=x.lvl(); if(l>(o[x.id]||0)){ out.push({x, l}); o[x.id]=l; } }
+  return out;
+}
+const insHtml = L => L.length ? `<div class="section-t">${L.length>1?'Nouveaux insignes':'Nouvel insigne'}</div><div class="ins">${L.map(({x,l})=>`<div class="badge l${l}"><div class="med"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x.ico||MED}</svg></div><b>${esc(x.t)}</b><small>${['','Bronze','Argent','Or'][l]}</small></div>`).join('')}</div>` : '';
 
 /* --- Coupe de terrain --- */
 // Une coupe dessinée : des ceps, une fine couche de terre, puis la roche avec son motif (tirage déterministe, la même coupe à chaque fois)
@@ -1265,10 +1405,16 @@ function askVin(q){
 
 /* --- Fin de partie --- */
 function finish(){
-  $('gBar').style.width='100%'; save();
+  $('gBar').style.width='100%';
+  const o=S.opt, t=today(); o.parties=(o.parties||0)+1; o.jours=[...new Set([...(o.jours||[]), t])].slice(-60);
+  if(G.qs.length>=5 && G.ok===G.qs.length) o.parfait=(o.parfait||0)+1;
+  if(G.mode==='place') placeResult();
+  const gagnes=newInsignes(); save();
+  if(G.mode==='place') return finishPlace(gagnes);
   const names={a:id=>ABY[id].nom, c:id=>CBY[id].nom, v:id=>VINIF[id].titre};
   const title = G.mode==='exp' ? 'Expédition terminée' : MODES.find(m=>m.id===G.mode).t;
   $('end').innerHTML=`<div class="eyebrow">${esc(title)}</div><div class="end-score">${G.score}</div><p class="muted" style="margin:0">points · ${G.ok} bonne${G.ok>1?'s':''} réponse${G.ok>1?'s':''} sur ${G.qs.length}</p>
+  ${insHtml(gagnes)}
   ${G.newAnec.length?`<div class="section-t">Nouvelles pages du carnet</div><div class="list">${G.newAnec.map((x,i)=>`<button class="row" data-x="${i}"><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`:''}
   ${G.seen.length?`<div class="section-t">Rencontrés pendant la partie</div><div class="chips">${G.seen.map((x,i)=>`<button class="chip" data-s="${i}"><span class="dot" style="background:${stage(x.k)?'var(--s'+stage(x.k)+')':'#ddd5cb'}"></span>${esc(names[x.type](x.id))}</button>`).join('')}</div>`:''}
   <div style="display:flex;flex-direction:column;gap:8px;margin-top:28px"><button class="btn" id="again">Rejouer</button><button class="btn ghost" id="home">Retour à la carte</button></div>`;

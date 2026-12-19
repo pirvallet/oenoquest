@@ -120,6 +120,15 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await play('sol', ans, '49-sol');
   await play('eti', ans, '49b-eti');
   await play('exp', ans, '50-exp');
+  // Test de positionnement : bouton sur la carte avant, plus après ; un écran de résultat à part
+  await page.click('#tabs [data-t="carte"]');
+  if (!(await page.isVisible('#placeBtn'))) throw new Error('le bouton du test de positionnement manque');
+  await page.click('#placeBtn');
+  for (let guard = 0; guard < 20 && !(await page.isVisible('#end')); guard++) { await ans(page); const n = await page.$('.fb [data-n]'); if (n) await n.click(); }
+  if (!(await page.evaluate(() => S.opt.place && S.opt.place.pct >= 0))) throw new Error('positionnement non enregistré');
+  await shot('55-positionnement');
+  await page.click('#home');
+  if (await page.isVisible('#placeBtn')) throw new Error('le bouton du test reste affiché');
   await page.click('#tabs [data-t="carnet"]');
   await shot('60-carnet');
   await page.click('#cepList [data-c]');
