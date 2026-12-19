@@ -118,5 +118,65 @@
   "nez": "Cerise, framboise, une pointe poivrée",
   "bouche": "Légère et fraîche, tanins souples, finale acidulée",
   "pourquoi": "Un pinot noir de climat frais, dans l’Yonne près de Chablis : un rouge léger, vif et fruité, moins profond que ceux de la Côte d’Or."
+ },
+ {
+  "id": "vinjaune",
+  "vin": "Château-Chalon (vin jaune)",
+  "cepage": "savagnin",
+  "app": "chateauchalon",
+  "robe": "Or soutenu",
+  "nez": "Noix, curry, pomme, épices",
+  "bouche": "Sèche, très vive, longue, aux saveurs de noix",
+  "pourquoi": "Les notes de noix et de curry viennent du voile de levures sous lequel le savagnin vieillit plus de six ans : c’est un vin jaune."
+ },
+ {
+  "id": "arboispoulsard",
+  "vin": "Arbois (poulsard)",
+  "cepage": "poulsard",
+  "app": "arbois",
+  "robe": "Rouge très pâle, presque rosé",
+  "nez": "Groseille, fraise, épices douces",
+  "bouche": "Légère, très peu tannique, fraîche",
+  "pourquoi": "Une robe aussi pâle pour un rouge trahit un cépage à la peau très fine : le poulsard du Jura."
+ },
+ {
+  "id": "morgon",
+  "vin": "Morgon",
+  "cepage": "gamay",
+  "app": "morgon",
+  "robe": "Grenat",
+  "nez": "Cerise, fraise écrasée, une note de kirsch",
+  "bouche": "Fruitée, tanins souples mais présents, acidité fraîche",
+  "pourquoi": "Le fruit éclatant du gamay, avec plus de corps que la plupart des beaujolais : les crus du nord comme Morgon donnent des vins plus profonds."
+ },
+ {
+  "id": "coterotie",
+  "vin": "Côte-Rôtie",
+  "cepage": "syrah",
+  "app": "coterotie",
+  "robe": "Grenat profond",
+  "nez": "Violette, mûre, poivre noir, olive",
+  "bouche": "Tanins fins, corps assez puissant, belle fraîcheur",
+  "pourquoi": "La violette et le poivre noir signent la syrah ; la finesse et la touche florale évoquent la Côte-Rôtie, au nord du Rhône."
+ },
+ {
+  "id": "chateauneuf",
+  "vin": "Châteauneuf-du-Pape",
+  "cepage": "grenache",
+  "app": "chateauneuf",
+  "robe": "Grenat",
+  "nez": "Fraise cuite, garrigue, épices, réglisse",
+  "bouche": "Chaleureuse, riche en alcool, tanins enrobés",
+  "pourquoi": "Fruits cuits, garrigue et chaleur de l’alcool : c’est le grenache du Rhône sud, base des assemblages de Châteauneuf-du-Pape."
+ },
+ {
+  "id": "tavel",
+  "vin": "Tavel (rosé)",
+  "cepage": "grenache",
+  "app": "tavel",
+  "robe": "Rose soutenu, aux reflets rubis",
+  "nez": "Fraise, framboise, épices",
+  "bouche": "Ample et vineuse pour un rosé, finale légèrement tannique",
+  "pourquoi": "Un rosé coloré et charpenté, fait pour la table : c’est la signature de Tavel, la seule appellation du Rhône qui ne produit que du rosé."
  }
 ]

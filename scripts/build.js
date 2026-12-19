@@ -46,19 +46,15 @@ for (const a of apps) {
     used.set(k, { type: 'Feature', id: k, properties: { nom: ft.properties.nom }, geometry: ft.geometry }); return k; });
   delete a.communes;
 }
-// Fond des cartes de région : les départements des régions qui ont des appellations
-const withApps = new Set(apps.map(a => a.region));
-const DEPS = [...new Set(regions.filter(r => withApps.has(r.id)).flatMap(r => r.deps))];
-const depFeats = DEPS.map(dep => { const g = JSON.parse(rd(`data/raw/dep-${FILES[dep]}.geojson`)); const ft = g.type === 'Feature' ? g : g.features[0]; return { type: 'Feature', id: dep, properties: {}, geometry: ft.geometry }; });
-// Fond de la carte de France : départements métropolitains (version simplifiée)
+// Fond des cartes (France et régions) : départements métropolitains, version simplifiée
 const france = JSON.parse(rd('data/raw/france-departements.geojson')).features.map(ft => ({ type: 'Feature', id: ft.properties.code, properties: {}, geometry: ft.geometry }));
-let topo = topojson.topology({ communes: { type: 'FeatureCollection', features: [...used.values()] }, deps: { type: 'FeatureCollection', features: depFeats }, france: { type: 'FeatureCollection', features: france } }, 1e5);
-topo = topoS.presimplify(topo);
-topo = topoS.simplify(topo, topoS.quantile(topo, 0.35));
-topo.arcs = topo.arcs.map(a => a.map(p => [p[0], p[1]]));
+// Deux topologies simplifiées séparément : les communes gardent leur finesse, le fond de France est allégé
+const simplify = (t, q) => { t = topoS.presimplify(t); t = topoS.simplify(t, topoS.quantile(t, q)); t.arcs = t.arcs.map(a => a.map(p => [p[0], p[1]])); return t; };
+const topo = simplify(topojson.topology({ communes: { type: 'FeatureCollection', features: [...used.values()] } }, 1e5), 0.35);
+const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', features: france } }, 1e4), 0.5);
 
 for (const r of regions) delete r.deps;
-const DB = { regions, zones, cepages, apps, vinif, degust, topo };
+const DB = { regions, zones, cepages, apps, vinif, degust, topo, ftopo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 

@@ -58,3 +58,35 @@ marignan|Marignan|leman|b|chasselas|74:Sciez|
 ayze|Ayze|hautesavoie|b|gringet|74:Ayse|Le cru du gringet, en vin tranquille ou effervescent.
 frangy|Frangy|hautesavoie|b|altesse|74:Frangy|Cru de Roussette de Savoie.
 seyssel|Seyssel|hautesavoie|b|altesse|74:Seyssel|Appellation à part entière, en blanc tranquille ou effervescent.
+arbois|Arbois|jnord|rb|poulsard,trousseau,pinotnoir,chardonnay,savagnin|39:Arbois;39:Pupillin;39:Montigny-lès-Arsures|L'une des toutes premières AOC françaises, en 1936. Louis Pasteur y a grandi et y a mené une partie de ses études sur le vin.
+chateauchalon|Château-Chalon|jsud|b|savagnin|39:Château-Chalon;39:Ménétru-le-Vignoble;39:Nevy-sur-Seille|Uniquement du vin jaune : le savagnin vieillit plus de six ans sous un voile de levures, sans qu'on complète les pertes, puis il est mis en clavelin de 62 cl.
+etoile|L'Étoile|jsud|b|chardonnay,savagnin|39:Étoile;39:Plainoiseau;39:Quintigny|Son nom viendrait des petits fossiles en forme d'étoile que l'on trouve dans ses sols, ou des collines qui entourent le village.
+cotesjura|Côtes du Jura|jsud|rb|poulsard,trousseau,pinotnoir,chardonnay,savagnin|39:Voiteur;39:Rotalier;39:Gevingey|L'appellation la plus vaste du Jura, qui court du nord au sud du vignoble.
+saintamour|Saint-Amour|bnord|r|gamay|71:Saint-Amour-Bellevue|Le seul cru du Beaujolais situé entièrement en Saône-et-Loire. Son nom lui vaut d'être servi à la Saint-Valentin.
+julienas|Juliénas|bnord|r|gamay|69:Juliénas;69:Jullié|Selon la légende, son nom viendrait de Jules César.
+chenas|Chénas|bnord|r|gamay|69:Chénas|Le plus petit des dix crus ; son nom viendrait des chênes qui couvraient autrefois ses collines.
+moulinavent|Moulin-à-Vent|bnord|r|gamay|71:Romanèche-Thorins|Son nom vient d'un vieux moulin à vent qui domine toujours les vignes. C'est le cru réputé le plus apte à vieillir.
+fleurie|Fleurie|bnord|r|gamay|69:Fleurie|Sur un granite rose, il est réputé pour sa finesse et ses arômes de fleurs.
+chiroubles|Chiroubles|bnord|r|gamay|69:Chiroubles|Le cru le plus haut perché du Beaujolais, ce qui lui donne des vins frais et légers.
+morgon|Morgon|bnord|r|gamay|69:Villié-Morgon|D'un morgon qui a vieilli et pris des arômes de kirsch, on dit qu'il « morgonne ».
+regnie|Régnié|bnord|r|gamay|69:Régnié-Durette|Le dernier promu des dix crus, en 1988.
+brouilly|Brouilly|bnord|r|gamay|69:Odenas;69:Charentay;69:Cercié|Le plus vaste et le plus méridional des dix crus, autour du mont Brouilly.
+cotebrouilly|Côte de Brouilly|bnord|r|gamay|69:Saint-Lager;69:Quincié-en-Beaujolais|Sur les pentes du mont Brouilly, coiffé d'une chapelle, aux roches bleues très dures.
+beaujolaisvillages|Beaujolais-Villages|bnord|rbo|gamay,chardonnay|69:Beaujeu;69:Lantignié|Beaujeu, l'ancienne capitale qui a donné son nom au Beaujolais, fait partie de cette appellation.
+beaujolais|Beaujolais|bsud|rbo|gamay,chardonnay|69:Theizé;69:Bagnols;69:Charnay|Le beaujolais nouveau est mis en vente le troisième jeudi de novembre, quelques semaines après les vendanges.
+coterotie|Côte-Rôtie|rnord|r|syrah,viognier|69:Ampuis;69:Tupin-et-Semons;69:Saint-Cyr-sur-le-Rhône|On peut y ajouter un peu de viognier, un cépage blanc, fermenté avec la syrah. Ses coteaux les plus célèbres se nomment Côte Brune et Côte Blonde.
+condrieu|Condrieu|rnord|b|viognier|69:Condrieu;42:Chavanay|Uniquement du viognier, aux arômes d'abricot et de fleurs blanches.
+chateaugrillet|Château-Grillet|rnord|b|viognier|42:Vérin;42:Saint-Michel-sur-Rhône|L'une des plus petites appellations de France : quelques hectares en amphithéâtre, qui appartiennent à un seul domaine.
+saintjoseph|Saint-Joseph|rnord|rb|syrah,marsanne,roussanne|07:Tournon-sur-Rhône;07:Mauves;07:Saint-Jean-de-Muzols|
+hermitage|Hermitage|rnord|rb|syrah,marsanne,roussanne|26:Tain-l'Hermitage|La colline tient son nom d'un chevalier qui, selon la légende, s'y retira en ermite au XIIIe siècle.
+crozes|Crozes-Hermitage|rnord|rb|syrah,marsanne,roussanne|26:Crozes-Hermitage;26:Gervans;26:Larnage|La plus vaste appellation du Rhône nord, tout autour de la colline de l'Hermitage.
+cornas|Cornas|rnord|r|syrah|07:Cornas|Uniquement de la syrah ; son nom viendrait d'un mot celte signifiant « terre brûlée ».
+saintperay|Saint-Péray|rnord|b|marsanne,roussanne|07:Saint-Péray|Réputée pour ses blancs effervescents de méthode traditionnelle, à côté de ses blancs tranquilles.
+chateauneuf|Châteauneuf-du-Pape|rsud|rb|grenache,syrah,mourvedre,cinsault,clairette,roussanne|84:Châteauneuf-du-Pape;84:Courthézon;84:Bédarrides;84:Sorgues|Treize cépages y sont autorisés. Ses galets roulés gardent la chaleur du jour et la rendent aux raisins la nuit.
+gigondas|Gigondas|rsud|ro|grenache,syrah,mourvedre|84:Gigondas|Au pied des Dentelles de Montmirail, des crêtes calcaires découpées comme de la dentelle.
+vacqueyras|Vacqueyras|rsud|rbo|grenache,syrah,mourvedre,clairette,roussanne|84:Vacqueyras;84:Sarrians|
+rasteau|Rasteau|rsud|r|grenache,syrah,mourvedre|84:Rasteau|Aussi connu pour ses vins doux naturels de grenache.
+cairanne|Cairanne|rsud|rb|grenache,syrah,mourvedre,clairette,roussanne|84:Cairanne|Promu cru des Côtes du Rhône en 2016.
+vinsobres|Vinsobres|rsud|r|grenache,syrah|26:Vinsobres|
+tavel|Tavel|rsud|o|grenache,cinsault,clairette|30:Tavel|La seule appellation de la vallée du Rhône à ne produire que du rosé : un rosé de table, coloré et puissant.
+lirac|Lirac|rsud|rbo|grenache,syrah,mourvedre,cinsault,clairette|30:Lirac;30:Roquemaure|

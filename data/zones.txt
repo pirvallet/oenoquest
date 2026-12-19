@@ -9,3 +9,9 @@ combe|savoie|Combe de Savoie|Coteaux calcaires exposés au sud, au pied du massi
 bourget|savoie|Lac du Bourget et Chautagne|Coteaux raides au-dessus du Rhône et du lac du Bourget.
 leman|savoie|Bords du Léman|Moraines et graviers déposés par les glaciers, climat adouci par le lac.
 hautesavoie|savoie|Vallées de Haute-Savoie|
+jnord|jura|Arbois et Pupillin|Marnes grises, bleues ou irisées du Trias et du Lias, au pied des falaises calcaires du premier plateau.
+jsud|jura|Château-Chalon et sud du Revermont|Marnes du Lias sous des éperons calcaires ; le village de Château-Chalon est perché sur un éperon rocheux.
+bnord|beaujolais|Les crus du Beaujolais|Granites roses et schistes, souvent décomposés en sable (l'arène granitique), sur les coteaux du nord.
+bsud|beaujolais|Pays des Pierres dorées|Argiles et calcaires du sud ; les pierres dorées doivent leur teinte à l'oxyde de fer.
+rnord|rhone|Rhône septentrional|Coteaux escarpés de granite et de schistes, souvent en terrasses, au-dessus du fleuve.
+rsud|rhone|Rhône méridional|Terrasses de galets roulés, sables et calcaires, sous le soleil et le mistral.
