@@ -1,0 +1,11 @@
+# Zones (sous-régions) : id|région|nom|sols (laisser vide si incertain)
+chablis|Bourgogne|Chablis et Auxerrois|Marnes du Kimméridgien pleines de petites huîtres fossiles ; sur les plateaux, le calcaire plus dur du Portlandien porte le Petit Chablis.
+nuits|Bourgogne|Côte de Nuits|Calcaires du Jurassique moyen sur un coteau étroit tourné vers l'est, le long de la faille qui borde la plaine de la Saône.
+beaune|Bourgogne|Côte de Beaune|Coteau plus large, alternance de marnes et de calcaires du Jurassique ; les marnes portent souvent les grands blancs.
+chalon|Bourgogne|Côte chalonnaise|Collines calcaires et marneuses plus morcelées, où la vigne se mêle aux prés et aux bois.
+macon|Bourgogne|Mâconnais|Calcaires du Jurassique, dominés par les roches de Solutré et de Vergisson.
+granier|Savoie|Pied du Granier|Éboulis calcaires laissés par l'effondrement du mont Granier en 1248.
+combe|Savoie|Combe de Savoie|Coteaux calcaires exposés au sud, au pied du massif des Bauges.
+bourget|Savoie|Lac du Bourget et Chautagne|Coteaux raides au-dessus du Rhône et du lac du Bourget.
+leman|Savoie|Bords du Léman|Moraines et graviers déposés par les glaciers, climat adouci par le lac.
+hautesavoie|Savoie|Vallées de Haute-Savoie|

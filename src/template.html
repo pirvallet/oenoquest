@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Oenoquest — le vin en jouant</title>
+<meta name="claude:search" content="Prototype de jeu pour apprendre le vin : une carte de la Bourgogne et de la Savoie qui se colore à mesure qu'on maîtrise les appellations. On situe des appellations, on devine des cépages à partir d'indices, on déduit un vin d'une description de dégustation et on remet les étapes de la vinification dans l'ordre. Design minimaliste sur fond blanc, accent grenat, fiches et carnet d'anecdotes. Jeu éducatif type quiz, à la manière d'un Duolingo du vin.">
+<style>/*FONTS*/</style>
+<style>
+:root{
+  --bg:#fff; --surf:#faf8f6; --ink:#1c1a19; --muted:#6b6560; --line:#ece7e1; --acc:#7a1f2b;
+  --s0:#f1eee9; --s0b:#d6cfc6; --s1:#ebc3c3; --s2:#b5485a; --s3:#6e1a2a;
+  --ok:#2e7d50; --ko:#b3261e; --chip:#f3efea;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px}
+.app{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:38px;line-height:1.1} h2{font-size:26px;line-height:1.2} h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+input{font:inherit}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px;margin-bottom:18px}
+.seg button{padding:8px 16px;border-radius:999px;font-size:14px;color:var(--muted);min-height:36px}
+.seg button.on{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:14px;min-height:44px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.small{width:auto;padding:10px 16px;font-size:14px}
+.cta{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:16px 20px;border-radius:14px;background:var(--ink);color:#fff;width:100%;margin-top:16px}
+.cta b{display:block;font-size:15px;font-weight:600} .cta small{font-size:13px;opacity:.85}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--chip);font-size:13px}
+.chip.line{background:transparent;border:1px solid var(--line);color:var(--muted)}
+button.chip{min-height:34px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.section-t{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:26px 0 10px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sol{font-size:14px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+
+/* Cartes */
+.map{position:relative;margin:8px -8px 0;touch-action:none}
+.map svg{display:block;width:100%;height:auto}
+.map .dep{fill:#faf8f6;stroke:#e9e3dc;stroke-width:.8}
+.map .c{stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke;fill:var(--s0)}
+.map .c.l0{fill:#ddd5cb;stroke:#fff} .map .c.l1{fill:var(--s1)} .map .c.l2{fill:var(--s2)} .map .c.l3{fill:var(--s3)}
+.map.tap .c{cursor:pointer}
+.map.ov .c{stroke-width:2.5;stroke-linejoin:round}.map.ov .c.l0{stroke:#ddd5cb}.map.ov .c.l1{stroke:var(--s1)}.map.ov .c.l2{stroke:var(--s2)}.map.ov .c.l3{stroke:var(--s3)}
+.map g[data-z] text{pointer-events:auto;cursor:pointer}
+.map .c.q{fill:#e9e4dd;stroke:#fff}
+.map .c.q:hover{fill:#ddd5cb}
+.map .c.ok,.map .c.ok:hover,.map .c.tgt,.map .c.tgt:hover{fill:var(--ok)} .map .c.ko,.map .c.ko:hover{fill:var(--ko)}
+.map .c.hl{fill:var(--s2)}
+.map text{font-family:Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map .zl{font-size:13px;font-weight:600} .map .zn{font-size:11.5px;fill:var(--muted);font-weight:400}
+.map .al{font-size:calc(9.5px / var(--z,1));font-weight:500}
+.map .ans{font-size:calc(12px / var(--z,1));font-weight:600}
+.map .al.hid{display:none} .map.zoomed .al.hid{display:block}
+.zbtns{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.zbtns button{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:18px;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+
+/* Listes */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-align:left;width:100%;background:var(--bg)}
+.row b{font-weight:600;font-size:15px} .row small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.mini{width:48px;height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:none}
+.mini i{display:block;height:100%;background:var(--acc)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.dot.noir{background:var(--s3)} .dot.blanc{background:#e6cf86}
+.mode{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:left;width:100%}
+.mode svg{flex:none;margin-top:2px;color:var(--acc)}
+.mode b{display:block;font-size:16px;font-weight:600} .mode small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+
+/* Navigation */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(14px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs .in{display:flex;justify-content:space-around;width:100%;max-width:520px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);min-width:72px;padding:4px 0}
+nav.tabs button.on{color:var(--acc)}
+
+/* Jeu */
+.ghead{display:flex;align-items:center;gap:12px;margin:-6px 0 18px}
+.ghead .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-12px}
+.ghead .n{font-size:13px;color:var(--muted);min-width:40px;text-align:right}
+.qk{margin-bottom:8px}
+.clues{list-style:none;margin:18px 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.clues li{display:flex;gap:14px;align-items:baseline;padding:14px 16px;background:var(--surf);border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.4;animation:in .3s ease}
+.clues li span{font-size:12px;color:var(--muted);font-weight:600}
+.clues li.lock{background:transparent;border-style:dashed;border-color:var(--s0b);justify-content:space-between;align-items:center;padding:10px 10px 10px 16px;color:var(--muted);font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.field input{width:100%;font-size:17px;padding:14px 16px;border-radius:12px;border:1px solid var(--s0b);background:var(--surf);color:var(--ink);outline:none}
+.field input:focus{border-color:var(--ink)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:34px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.opt{padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:15px;background:var(--bg)}
+.opt.ok{border-color:var(--ok);background:#eaf4ee;color:var(--ok);font-weight:600}
+.opt.ko{border-color:var(--ko);background:#fbeceb;color:var(--ko)}
+.opt:disabled{cursor:default}
+.taste{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.taste div{display:flex;gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.taste div:first-child{border-top:0}
+.taste span{flex:none;width:58px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line);animation:in .25s ease}
+.fb .v{font-weight:600;margin-bottom:4px} .fb .v.ok{color:var(--ok)} .fb .v.ko{color:var(--ko)}
+.fb p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.fb .acts{display:flex;gap:8px;margin-top:12px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* De la vigne au verre */
+.tl{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:6px;border-radius:14px;transition:background .2s}
+.tl.over{background:var(--surf)}
+.tl li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;border:1px dashed var(--s0b);color:var(--muted);font-size:14px;min-height:44px}
+.tl li.done{border:1px solid var(--line);background:var(--surf);color:var(--ink);font-weight:500;animation:in .3s ease}
+.tl li.next{border-color:var(--acc);color:var(--acc)}
+.tl li em{font-style:normal;font-size:12px;width:18px;color:var(--muted)}
+.pile{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pcard{padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;touch-action:none;user-select:none;min-height:44px}
+.pcard.drag{position:fixed;z-index:20;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.pcard.ghost{opacity:.3}
+
+/* Fiche (panneau) */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,26,25,.35);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet .pane{background:var(--bg);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:12px 22px calc(28px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px)}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.ftop{display:flex;justify-content:space-between;align-items:center}
+.prof{display:flex;flex-direction:column;gap:10px}
+.prof div{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.savez{border-top:2px solid var(--acc);padding-top:12px;margin-top:22px}
+.savez .eyebrow{color:var(--acc);font-weight:600}
+.savez p{margin:6px 0 0;line-height:1.5}
+.leaf{display:block;margin:4px auto 0}
+.end-score{font-family:Fraunces,serif;font-size:56px;line-height:1;margin:16px 0 4px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:40;animation:in .2s}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ========== CARTE ========== -->
+<section id="carte">
+  <div class="seg" id="regSeg"><button data-r="Bourgogne" class="on">Bourgogne</button><button data-r="Savoie">Savoie</button></div>
+  <div id="ov">
+    <div class="eyebrow">France · <span id="ovSub"></span></div>
+    <h1 id="ovTitle">Bourgogne</h1>
+    <div class="prog"><div class="bar"><i id="ovBar"></i></div><span id="ovCount"></span></div>
+    <div class="map" id="ovMap"></div>
+    <div class="legend"><span><i style="background:#ddd5cb"></i>À découvrir</span><span><i style="background:var(--s1)"></i>Vu</span><span><i style="background:var(--s2)"></i>En cours</span><span><i style="background:var(--s3)"></i>Maîtrisé</span></div>
+    <button class="cta" id="expBtn"><span><b>Expédition du jour</b><small id="expSub">8 questions · 5 minutes</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div id="zv" class="hidden">
+    <button class="back" id="zvBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="zvReg"></span></button>
+    <h1 id="zvTitle"></h1>
+    <p class="sol" id="zvSol"></p>
+    <div class="map" id="zvMap"></div>
+    <div class="section-t">Appellations</div>
+    <div class="chips" id="zvList"></div>
+  </div>
+</section>
+
+<!-- ========== JEUX ========== -->
+<section id="jeux" class="hidden">
+  <div class="eyebrow">Choisis ton terrain</div>
+  <h1>Jeux</h1>
+  <div class="seg" id="jeuReg" style="margin-top:16px"><button data-r="Tout" class="on">Tout</button><button data-r="Bourgogne">Bourgogne</button><button data-r="Savoie">Savoie</button></div>
+  <div class="list" id="modes"></div>
+</section>
+
+<!-- ========== CARNET ========== -->
+<section id="carnet" class="hidden">
+  <div class="eyebrow">Ton carnet de route</div>
+  <h1>Carnet</h1>
+  <div class="section-t">Cépages</div>
+  <div class="list" id="cepList"></div>
+  <div class="section-t">Le saviez-vous ? <span id="anecN"></span></div>
+  <div class="list" id="anecList"></div>
+  <div class="section-t">De la vigne au verre</div>
+  <div class="list" id="vinList"></div>
+</section>
+
+<!-- ========== PARTIE ========== -->
+<section id="game" class="hidden">
+  <div class="ghead"><button class="x" id="quit" aria-label="Quitter la partie"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="gBar"></i></div><span class="n" id="gN"></span></div>
+  <div id="q"></div>
+</section>
+
+<!-- ========== FIN ========== -->
+<section id="end" class="hidden"></section>
+
+</div>
+
+<nav class="tabs" id="tabs"><div class="in">
+  <button data-t="carte" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</button>
+  <button data-t="jeux"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/></svg>Jeux</button>
+  <button data-t="carnet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Carnet</button>
+</div></nav>
+
+<div id="sheet" class="sheet hidden"><div class="pane" id="pane"></div></div>
+
+<script>/*LIBS*/</script>
+<script>/*DATA*/</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
+
+/* --- Reconnaissance tolérante des réponses écrites (reprise de GéoQuest) --- */
+function norm(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'`´\-–_.,()\/]/g,' ')
+    .replace(/^\s*(le|la|les|l)\s+/,'').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
+}
+function lev(a,b){
+  if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; }
+  return p[n];
+}
+const tol = n => n<=4?0 : n<=7?1 : n<=11?2 : 3;
+function judge(input, pool, targetKey){
+  const n = norm(input); if(!n) return {ok:false, empty:true};
+  let best={d:1e9}, bestOther={d:1e9};
+  for(const e of pool) for(const a of e.al){
+    const d = a===n ? 0 : (Math.abs(a.length-n.length)>3 ? 99 : lev(a,n));
+    if(e.key===targetKey){ if(d<best.d) best={d,e}; } else if(d<bestOther.d) bestOther={d,e};
+  }
+  if(best.d===0) return {ok:true};
+  if(bestOther.d===0) return {ok:false, other:bestOther.e.label};
+  if(best.d<=tol(n.length) && best.d<bestOther.d) return {ok:true};
+  if(bestOther.d<=tol(n.length)) return {ok:false, other:bestOther.e.label};
+  return {ok:false};
+}
+function suggest(input, pool, k=5){
+  const n=norm(input); if(!n) return [];
+  return pool.filter(e=>e.al.some(a=>a.startsWith(n)) || (n.length>=3 && e.al.some(a=>a.includes(n)))).slice(0,k);
+}
+
+/* =================== DONNÉES =================== */
+const ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps, DEG = DB.degust, VINIF = DB.vinif;
+const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
+const CBY = Object.fromEntries(CEPS.map(c=>[c.id,c]));
+const ABY = Object.fromEntries(APPS.map(a=>[a.id,a]));
+const CEP_POOL = CEPS.map(c=>({key:c.id, label:c.nom, al:[...new Set([c.nom, ...c.alias, c.nom.split(' ')[0]].map(norm))]}));
+const COMM = topojson.feature(DB.topo, DB.topo.objects.communes).features;
+const DEPF = topojson.feature(DB.topo, DB.topo.objects.deps).features;
+const CF = Object.fromEntries(COMM.map(f=>[f.id,f]));
+const COMM_APPS = {}; for(const a of APPS) for(const c of a.cids) (COMM_APPS[c]=COMM_APPS[c]||[]).push(a);
+const REGIONS = ['Bourgogne','Savoie'];
+const appsOf = r => APPS.filter(a=>r==='Tout'||a.region===r);
+const cepRegions = c => [...new Set(APPS.filter(a=>a.ceps.includes(c.id)).map(a=>a.region))];
+const COULEUR = {r:'Rouge', b:'Blanc', o:'Rosé'};
+
+/* =================== SAUVEGARDE =================== */
+// Version web : localStorage. Application Android : @capacitor/preferences (durable), localStorage gardé en copie.
+const CAP = window.Capacitor, NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const Prefs = NATIVE ? CAP.registerPlugin('Preferences') : null;
+const KEY = 'oenoquest';
+const fresh = s => Object.assign({m:{}, d:{}, seen:{}, anec:{}, xp:0, opt:{}}, s||{});
+let S = fresh();
+try{ S = fresh(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){}
+const save = ()=>{ const j=JSON.stringify(S); try{ localStorage.setItem(KEY,j); }catch(e){} if(Prefs) Prefs.set({key:KEY, value:j}).catch(()=>{}); };
+if(Prefs) Prefs.get({key:KEY}).then(r=>{ if(r && r.value){ try{ S=fresh(JSON.parse(r.value)); renderAll(); }catch(e){} } }).catch(()=>{});
+
+/* =================== MAÎTRISE =================== */
+// Chaque notion a une maîtrise de 0 à 5. Elle monte d'au plus 1 par jour (répétition espacée), baisse de 1 en cas d'erreur.
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
+const lvl = k => S.m[k]||0;
+function credit(k, ok){
+  S.seen[k]=1;
+  if(ok){ if(S.d[k]!==today()){ S.m[k]=Math.min(5,lvl(k)+1); S.d[k]=today(); } }
+  else { S.m[k]=Math.max(0,lvl(k)-1); }
+}
+// 0 : à découvrir, 1 : vu, 2 : en cours, 3 : maîtrisé (3 jours de bonnes réponses)
+const stage = k => !S.seen[k] ? 0 : lvl(k)>=3 ? 3 : lvl(k)>=1 ? 2 : 1;
+const mastered = k => lvl(k)>=3;
+// Tirage : favorise ce qui est mal connu, et évite ce qui a déjà été réussi aujourd'hui
+function weight(k){ const m=lvl(k); let w=(6-m)*(6-m); if(S.d[k]===today()) w*=0.25; if(!S.seen[k]) w*=1.3; return w; }
+function pickW(list, keyOf, n){
+  const pool=[...list], out=[];
+  while(out.length<n && pool.length){ const ws=pool.map(x=>weight(keyOf(x))), t=ws.reduce((a,b)=>a+b,0); let r=Math.random()*t, i=0; while(i<pool.length-1 && (r-=ws[i])>0) i++; out.push(pool.splice(i,1)[0]); }
+  return out;
+}
+
+/* =================== CARTES =================== */
+const GEOM = new Map();
+function appGeom(a){ if(!GEOM.has(a.id)) GEOM.set(a.id, {type:'Feature', geometry: topojson.merge(DB.topo, DB.topo.objects.communes.geometries.filter(g=>a.cids.includes(g.id)))}); return GEOM.get(a.id); }
+function zoneGeom(z){ const ids=new Set(APPS.filter(a=>a.zone===z.id).flatMap(a=>a.cids)); return {type:'Feature', geometry: topojson.merge(DB.topo, DB.topo.objects.communes.geometries.filter(g=>ids.has(g.id)))}; }
+// opts : {apps, cls(commId)->classe, labels:'zones'|'apps'|null, tap(commId), zoom, pad}
+function drawGeo(el, opts){
+  const w=360, cids=[...new Set(opts.apps.flatMap(a=>a.cids))], feats=cids.map(c=>CF[c]);
+  const fc={type:'FeatureCollection', features:feats};
+  const [[x0,y0],[x1,y1]]=d3.geoBounds(fc);
+  const ratio=(y1-y0)/((x1-x0)*Math.cos((y0+y1)/2*Math.PI/180));
+  const h=Math.round(Math.max(240, Math.min(500, w*ratio*(opts.labels==='zones'?0.9:1)+40)));
+  const pad=opts.pad||16, padR=opts.labels==='zones'?150:pad;
+  const proj=d3.geoMercator().fitExtent([[pad,pad],[w-padR,h-pad]], fc), path=d3.geoPath(proj);
+  let s=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte">`;
+  for(const f of DEPF){ const d=path(f); if(d) s+=`<path class="dep" d="${d}"/>`; }
+  for(const f of feats){ s+=`<path class="c ${opts.cls?opts.cls(f.id):''}" data-c="${f.id}" d="${path(f)}"/>`; }
+  if(opts.labels==='zones'){
+    const zs=[...new Set(opts.apps.map(a=>a.zone))].map(id=>ZBY[id]);
+    const L=zs.map(z=>{ const [cx,cy]=path.centroid(zoneGeom(z)); const as=APPS.filter(a=>a.zone===z.id); return {z, x:cx, y:cy, n:as.filter(a=>mastered('a:'+a.id)).length, t:as.length}; }).sort((a,b)=>a.y-b.y);
+    for(let i=1;i<L.length;i++) if(L[i].y-L[i-1].y<34) L[i].y=L[i-1].y+34;
+    for(const l of L){ const lx=Math.max(l.x+14, 0);
+      s+=`<g data-z="${l.z.id}" style="cursor:pointer"><text class="zl" x="${lx}" y="${l.y-1}">${esc(l.z.nom)}</text><text class="zn" x="${lx}" y="${l.y+14}">${l.n} / ${l.t} maîtrisées</text></g>`; }
+  }
+  if(opts.labels==='apps'){
+    // Étiquettes qui se chevauchent : masquées tant qu'on n'a pas zoomé
+    const boxes=[];
+    for(const a of opts.apps){ const [cx,cy0]=path.centroid(appGeom(a)); if(!isFinite(cx)) continue; const dup=opts.apps.filter(b=>b!==a && b.cids.join()===a.cids.join() && b.id<a.id).length;
+      const cy=cy0+3+dup*12, bw=a.nom.length*5.4+4, bx={x0:cx-bw/2, x1:cx+bw/2, y0:cy-10, y1:cy+2};
+      const hit=boxes.some(o=>bx.x0<o.x1 && bx.x1>o.x0 && bx.y0<o.y1 && bx.y1>o.y0); if(!hit) boxes.push(bx);
+      s+=`<text class="al${hit?' hid':''}" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(a.nom)}</text>`; }
+  }
+  s+='<g id="annot"></g></svg>';
+  el.innerHTML=s; el.classList.toggle('tap',!!opts.tap); el.classList.remove('zoomed');
+  const svg=el.querySelector('svg');
+  if(opts.zoom) enableZoom(el, svg, w, h);
+  if(opts.tap) svg.addEventListener('click', e=>{ const z=e.target.closest('[data-z]'); if(z) return opts.tapZone&&opts.tapZone(z.dataset.z); const c=e.target.dataset&&e.target.dataset.c; if(c) opts.tap(c); });
+  return {svg, proj, path, w, h};
+}
+// Zoom : pincer, glisser, molette ou boutons (repris de GéoQuest)
+function enableZoom(el, svg, w, h){
+  let vb={x:0,y:0,w,h}; const MAXZ=8;
+  const apply=()=>{ vb.w=Math.min(w,Math.max(w/MAXZ,vb.w)); vb.h=vb.w*h/w; vb.x=Math.min(w-vb.w,Math.max(0,vb.x)); vb.y=Math.min(h-vb.h,Math.max(0,vb.y));
+    svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`); svg.style.setProperty('--z', w/vb.w); el.classList.toggle('zoomed', vb.w<w-.5); };
+  const toSvg=(cx,cy)=>{ const r=svg.getBoundingClientRect(); return [vb.x+(cx-r.left)/r.width*vb.w, vb.y+(cy-r.top)/r.height*vb.h]; };
+  const zoomAt=(f,px,py)=>{ const nw=Math.min(w,Math.max(w/MAXZ,vb.w/f)), k=nw/vb.w; vb.x=px-(px-vb.x)*k; vb.y=py-(py-vb.y)*k; vb.w=nw; apply(); };
+  apply();
+  el.insertAdjacentHTML('beforeend','<div class="zbtns"><button type="button" class="zi" aria-label="Zoomer">+</button><button type="button" class="zo" aria-label="Dézoomer">−</button></div>');
+  el.querySelector('.zbtns').addEventListener('click', e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b) return; zoomAt(b.classList.contains('zi')?1.8:1/1.8, vb.x+vb.w/2, vb.y+vb.h/2); });
+  const pts=new Map(); let start=null, moved=false;
+  const snap=()=>{ const a=[...pts.values()]; start={vb:{...vb}, a:a.map(p=>[...p]), d:a.length>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0, mid:a.length>1?toSvg((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2):null}; };
+  svg.addEventListener('pointerdown', e=>{ pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===1) moved=false; snap(); });
+  svg.addEventListener('pointermove', e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,[e.clientX,e.clientY]); const a=[...pts.values()], r=svg.getBoundingClientRect();
+    if(pts.size>=2 && start.d){ moved=true; const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]); vb={...start.vb}; const nw=Math.min(w,Math.max(w/MAXZ,vb.w*start.d/d)), k=nw/vb.w, [mx,my]=start.mid; vb.x=mx-(mx-vb.x)*k; vb.y=my-(my-vb.y)*k; vb.w=nw; apply(); }
+    else if(pts.size===1 && el.classList.contains('zoomed')){ const dx=a[0][0]-start.a[0][0], dy=a[0][1]-start.a[0][1]; if(!moved && Math.hypot(dx,dy)<8) return; moved=true; vb={...start.vb}; vb.x-=dx/r.width*vb.w; vb.y-=dy/r.height*vb.h; apply(); } });
+  const up=e=>{ if(!pts.delete(e.pointerId)) return; if(pts.size) snap(); };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('click', e=>{ if(moved){ e.stopImmediatePropagation(); e.preventDefault(); moved=false; } }, true);
+  svg.addEventListener('wheel', e=>{ e.preventDefault(); const [px,py]=toSvg(e.clientX,e.clientY); zoomAt(e.deltaY<0?1.25:0.8, px, py); }, {passive:false});
+}
+const commStage = c => Math.max(...COMM_APPS[c].map(a=>stage('a:'+a.id)));
+
+/* =================== NAVIGATION =================== */
+let tab='carte', region=S.opt.region||'Bourgogne', zoneOpen=null;
+function show(id){ for(const s of ['carte','jeux','carnet','game','end']) $(s).classList.toggle('hidden', s!==id); $('tabs').classList.toggle('hidden', id==='game'); window.scrollTo(0,0); }
+function goTab(t){ tab=t; [...$('tabs').querySelectorAll('button')].forEach(b=>b.classList.toggle('on', b.dataset.t===t)); show(t); renderAll(); }
+$('tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goTab(b.dataset.t); });
+
+function renderAll(){ if(tab==='carte') renderCarte(); if(tab==='jeux') renderJeux(); if(tab==='carnet') renderCarnet(); }
+
+/* --- Carte --- */
+function renderCarte(){
+  [...$('regSeg').children].forEach(b=>b.classList.toggle('on', b.dataset.r===region));
+  if(zoneOpen) return renderZone();
+  $('ov').classList.remove('hidden'); $('zv').classList.add('hidden');
+  const as=appsOf(region), n=as.filter(a=>mastered('a:'+a.id)).length;
+  $('ovSub').textContent = region==='Bourgogne' ? 'Étape 1 sur 2' : 'Étape 2 sur 2';
+  $('ovTitle').textContent=region; $('ovBar').style.width=(100*n/as.length)+'%'; $('ovCount').textContent=`${n} / ${as.length} appellations`;
+  $('ovMap').classList.add('ov'); drawGeo($('ovMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'zones', tap:c=>{ zoneOpen=COMM_APPS[c][0].zone; renderCarte(); }, tapZone:z=>{ zoneOpen=z; renderCarte(); }});
+}
+function renderZone(){
+  const z=ZBY[zoneOpen], as=APPS.filter(a=>a.zone===z.id);
+  $('ov').classList.add('hidden'); $('zv').classList.remove('hidden');
+  $('zvReg').textContent=z.region; $('zvTitle').textContent=z.nom; $('zvSol').textContent=z.sol; $('zvSol').classList.toggle('hidden',!z.sol);
+  drawGeo($('zvMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'apps', zoom:true, tap:c=>{ const l=COMM_APPS[c]; ficheApp(l[0], l.slice(1)); }});
+  $('zvList').innerHTML=as.map(a=>`<button class="chip" data-a="${a.id}"><span class="dot" style="background:${stage('a:'+a.id)?'var(--s'+stage('a:'+a.id)+')':'#ddd5cb'}"></span>${esc(a.nom)}</button>`).join('');
+}
+$('zvList').addEventListener('click', e=>{ const b=e.target.closest('[data-a]'); if(b) ficheApp(ABY[b.dataset.a]); });
+$('zvBack').onclick=()=>{ zoneOpen=null; renderCarte(); };
+$('regSeg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; region=b.dataset.r; zoneOpen=null; S.opt.region=region; save(); renderCarte(); });
+$('expBtn').onclick=()=>start('exp');
+
+/* --- Jeux --- */
+const ICON = {
+  exp:'<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>',
+  loc:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  qui:'<circle cx="9" cy="9" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="19" r="2"/><path d="M12 6V2"/>',
+  deg:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/>',
+  vin:'<path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/>',
+};
+const MODES = [
+  {id:'exp', t:'Expédition', d:'Un peu de tout, choisi selon ce que tu connais le moins'},
+  {id:'loc', t:'Où est-ce ?', d:'Situe les appellations sur la carte'},
+  {id:'qui', t:'Qui suis-je ?', d:'Trouve le cépage avec le moins d\u2019indices possible'},
+  {id:'deg', t:'Dégustation à l\u2019aveugle', d:'Une robe, un nez, une bouche : de quel vin s\u2019agit-il ?'},
+  {id:'vin', t:'De la vigne au verre', d:'Remets les étapes de la vinification dans l\u2019ordre'},
+];
+let jeuReg = S.opt.jeuReg || 'Tout';
+function renderJeux(){
+  [...$('jeuReg').children].forEach(b=>b.classList.toggle('on', b.dataset.r===jeuReg));
+  $('modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m.id]}</svg><span><b>${m.t}</b><small>${m.d}</small></span></button>`).join('');
+}
+$('jeuReg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; jeuReg=b.dataset.r; S.opt.jeuReg=jeuReg; save(); renderJeux(); });
+$('modes').addEventListener('click', e=>{ const b=e.target.closest('[data-m]'); if(b) start(b.dataset.m, jeuReg); });
+
+/* --- Carnet --- */
+function anecdotes(){
+  const L=[];
+  for(const a of APPS) if(a.note) L.push({k:'a:'+a.id, t:a.nom, s:a.note, open:()=>ficheApp(a)});
+  for(const c of CEPS) if(c.savez) L.push({k:'c:'+c.id, t:c.nom, s:c.savez, open:()=>ficheCep(c)});
+  return L;
+}
+function renderCarnet(){
+  $('cepList').innerHTML=CEPS.map(c=>`<button class="row" data-c="${c.id}"><span style="display:flex;gap:12px;align-items:center"><span class="dot ${c.couleur}"></span><span><b>${esc(c.nom)}</b><small>${cepRegions(c).join(', ')}${c.alias.length?' · aussi '+esc(c.alias.join(', ')):''}</small></span></span><span class="mini"><i style="width:${lvl('c:'+c.id)*20}%"></i></span></button>`).join('');
+  const all=anecdotes(), got=all.filter(x=>S.anec[x.k]);
+  $('anecN').textContent=`· ${got.length} / ${all.length}`;
+  $('anecList').innerHTML = got.length ? got.map((x,i)=>`<button class="row" data-x="${i}"><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('') : '<p class="muted" style="margin:0;font-size:14px">Les anecdotes se débloquent quand tu rencontres une appellation ou un cépage en jouant.</p>';
+  $('anecList').onclick=e=>{ const b=e.target.closest('[data-x]'); if(b) got[+b.dataset.x].open(); };
+  $('vinList').innerHTML=['rouge','blanc'].map(t=>`<button class="row" data-v="${t}"><span><b>${esc(VINIF[t].titre)}</b><small>${VINIF[t].etapes.map(e=>e.nom).join(' → ')}</small></span><span class="mini"><i style="width:${lvl('v:'+t)*20}%"></i></span></button>`).join('');
+}
+$('cepList').addEventListener('click', e=>{ const b=e.target.closest('[data-c]'); if(b) ficheCep(CBY[b.dataset.c]); });
+$('vinList').addEventListener('click', e=>{ const b=e.target.closest('[data-v]'); if(b) ficheVin(b.dataset.v); });
+
+/* =================== FICHES =================== */
+let sheetOpen=false;
+function openSheet(html){ $('pane').innerHTML='<div class="grab"></div>'+html; $('sheet').classList.remove('hidden'); $('pane').scrollTop=0; sheetOpen=true; }
+function closeSheet(){ $('sheet').classList.add('hidden'); sheetOpen=false; if(onSheetClose){ const f=onSheetClose; onSheetClose=null; f(); } }
+let onSheetClose=null;
+$('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); });
+const mastChip = k => `<span class="chip">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${S.seen[k]?' · '+lvl(k)+'/5':''}</span>`;
+const closeBtn = '<button class="close back" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button>';
+function ficheApp(a, also=[]){
+  const z=ZBY[a.zone];
+  openSheet(`<div class="ftop">${closeBtn}${mastChip('a:'+a.id)}</div>
+  <div class="eyebrow" style="margin-top:6px">${esc(a.region)} · ${esc(z.nom)}</div>
+  <h2 style="font-size:32px;margin-top:4px">${esc(a.nom)}</h2>
+  <div class="chips" style="margin-top:12px">${a.couleurs.map(c=>`<span class="chip line">${COULEUR[c]}</span>`).join('')}</div>
+  <div class="section-t">Cépages</div>
+  <div class="chips">${a.ceps.map(c=>`<button class="chip" data-fc="${c}"><span class="dot ${CBY[c].couleur}"></span>${esc(CBY[c].nom)}</button>`).join('')}</div>
+  <div class="section-t">Commune${a.cids.length>1?'s':''}</div>
+  <p style="margin:0;font-size:14px">${a.cids.map(c=>esc(CF[c].properties.nom)).join(', ')}</p>
+  ${z.sol?`<div class="section-t">Sols</div><p style="margin:0;font-size:14px;line-height:1.5">${esc(z.sol)}</p>`:''}
+  ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}
+  ${also.length?`<div class="section-t">Sur la même commune</div><div class="chips">${also.map(b=>`<button class="chip" data-fa="${b.id}">${esc(b.nom)}</button>`).join('')}</div>`:''}`);
+}
+const LEAF = `<svg class="leaf" width="230" height="120" viewBox="0 0 300 172" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M90 150 C70 140 40 128 32 100 C44 100 52 96 54 88 C40 80 30 62 36 44 C52 50 64 56 70 62 C70 44 78 28 90 18 C102 28 110 44 110 62 C116 56 128 50 144 44 C150 62 140 80 126 88 C128 96 136 100 148 100 C140 128 110 140 90 150Z"/><path d="M90 166 L90 40 M90 110 L52 72 M90 110 L128 72 M90 132 L46 102 M90 132 L134 102" stroke-width="0.8"/><path d="M232 10 C230 22 232 28 232 34 M232 22 C244 16 252 18 258 24"/><g>${[[214,42],[232,42],[250,42],[205,58],[223,58],[241,58],[259,58],[214,74],[232,74],[250,74],[223,90],[241,90],[232,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g></svg>`;
+const dots = n => `<span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+function ficheCep(c){
+  const as=APPS.filter(a=>a.ceps.includes(c.id));
+  openSheet(`<div class="ftop">${closeBtn}${mastChip('c:'+c.id)}</div>${LEAF}
+  <h2 style="font-size:32px;margin-top:8px">${esc(c.nom)}</h2>
+  <p class="muted" style="margin:6px 0 0;font-size:14px">Cépage ${c.couleur}${c.alias.length?' · aussi appelé '+esc(c.alias.join(', ')):''}</p>
+  <div class="section-t">Profil</div>
+  <div class="prof"><div>Acidité ${dots(c.ac)}</div>${c.tan?`<div>Tanins ${dots(c.tan)}</div>`:''}<div>Corps ${dots(c.corps)}</div></div>
+  <div class="section-t">Arômes</div>
+  <div class="chips">${c.aj.split(',').map(s=>s.trim()).map(s=>`<span class="chip">${esc(s[0].toUpperCase()+s.slice(1))}</span>`).join('')}${c.ae?`<span class="chip line">Avec l\u2019âge : ${esc(c.ae[0].toLowerCase()+c.ae.slice(1))}</span>`:''}</div>
+  <div class="section-t">Où le trouver dans le jeu</div>
+  <div class="chips">${as.map(a=>`<button class="chip" data-fa="${a.id}">${esc(a.nom)}</button>`).join('')}</div>
+  ${c.savez?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(c.savez)}</p></div>`:''}`);
+}
+function ficheVin(t){
+  openSheet(`<div class="ftop">${closeBtn}${mastChip('v:'+t)}</div><h2 style="margin-top:8px">${esc(VINIF[t].titre)}</h2>
+  <ol style="padding-left:20px;margin:16px 0 0;display:flex;flex-direction:column;gap:12px">${VINIF[t].etapes.map(e=>`<li><b>${esc(e.nom)}</b><br><span class="muted" style="font-size:14px;line-height:1.5">${esc(e.texte)}</span></li>`).join('')}</ol>`);
+}
+function ficheFor(x){ return x.type==='a' ? ()=>ficheApp(ABY[x.id]) : x.type==='c' ? ()=>ficheCep(CBY[x.id]) : ()=>ficheVin(x.id); }
+
+/* =================== PARTIE =================== */
+let G=null, timer=null;
+const TOTALS={loc:10, qui:5, deg:6, vin:1, exp:8};
+function plan(mode, reg){
+  const as=appsOf(reg), cs=CEPS.filter(c=>reg==='Tout'||cepRegions(c).includes(reg)), ds=DEG.filter(d=>reg==='Tout'||ABY[d.app].region===reg);
+  const loc=n=>pickW(as, a=>'a:'+a.id, n).map(a=>({k:'loc', a}));
+  const qui=n=>pickW(cs, c=>'c:'+c.id, n).map(c=>({k:'qui', c}));
+  const deg=n=>pickW(ds, d=>'d:'+d.id, n).map(d=>({k:'deg', d}));
+  const triv=n=>{ const all=['rouge','blanc'].flatMap(t=>VINIF[t].etapes.map((e,i)=>({t,i,e}))); return pickW(all, x=>'s:'+x.t+':'+x.i, n).map(x=>({k:'triv', ...x})); };
+  if(mode==='loc') return loc(TOTALS.loc);
+  if(mode==='qui') return qui(TOTALS.qui);
+  if(mode==='deg') return deg(TOTALS.deg);
+  if(mode==='vin') return [{k:'vin', t: lvl('v:rouge')<=lvl('v:blanc') ? 'rouge' : 'blanc'}];
+  return shuffle([...loc(3), ...qui(2), ...deg(2), ...triv(1)]);
+}
+function start(mode, reg){
+  reg = reg || region;
+  const qs=plan(mode, mode==='exp'?'Tout':reg);
+  G={mode, reg, qs, i:0, score:0, ok:0, seen:[], newAnec:[]};
+  show('game'); next();
+}
+function next(){
+  clearTimeout(timer);
+  if(G.i>=G.qs.length) return finish();
+  const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
+  window.scrollTo(0,0);
+  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, vin:askVin})[q.k](q);
+}
+function meet(type, id){ const k=type+':'+id; if(!G.seen.find(x=>x.k===k)) G.seen.push({k, type, id}); const a=anecdotes().find(x=>x.k===k); if(a && !S.anec[k]){ S.anec[k]=1; G.newAnec.push(a); } }
+// Affiche le verdict sous la question. auto : passe tout seul à la suite (sauf si une fiche est ouverte)
+function verdict(root, ok, title, text, fiche, auto){
+  G.i++; if(ok) G.ok++; save();
+  const div=document.createElement('div'); div.className='fb';
+  div.innerHTML=`<div class="v ${ok?'ok':'ko'}">${esc(title)}</div>${text?`<p>${text}</p>`:''}<div class="acts">${fiche?'<button class="btn ghost small" data-f>Voir la fiche</button>':''}<button class="btn small" data-n>${G.i>=G.qs.length?'Terminer':'Suivant'}</button></div>`;
+  root.appendChild(div); div.scrollIntoView({behavior:'smooth', block:'nearest'});
+  div.querySelector('[data-n]').onclick=next;
+  if(fiche) div.querySelector('[data-f]').onclick=()=>{ clearTimeout(timer); onSheetClose=null; fiche(); };
+  if(auto) timer=setTimeout(()=>{ if(!sheetOpen) next(); }, 2200);
+}
+
+/* --- Où est-ce ? --- */
+function askLoc(q){
+  // Sur la carte : la zone de l'appellation, plus les appellations voisines de la même région (pièges)
+  const a=q.a, z=ZBY[a.zone], own=APPS.filter(x=>x.zone===z.id);
+  const [[bx0,by0],[bx1,by1]]=d3.geoBounds({type:'FeatureCollection',features:own.flatMap(x=>x.cids).map(c=>CF[c])});
+  const mx=Math.max(.08,(bx1-bx0)*.25), my=Math.max(.06,(by1-by0)*.25);
+  const as=APPS.filter(x=>x.region===a.region && (x.zone===z.id || (()=>{ const [cx,cy]=d3.geoCentroid(appGeom(x)); return cx>bx0-mx && cx<bx1+mx && cy>by0-my && cy<by1+my; })()));
+  $('q').innerHTML=`<div class="eyebrow qk">Où est-ce ? · ${esc(z.nom)}</div><h2>Où se trouve ${esc(a.nom)} ?</h2><p class="muted" style="font-size:14px;margin:6px 0 0">Touche la commune sur la carte. Tu peux zoomer.</p><div class="map" id="qMap"></div>`;
+  let done=false;
+  const m=drawGeo($('qMap'), {apps:as, cls:()=> 'q', zoom:true, pad:12, tap:c=>{
+    if(done) return; done=true;
+    const ok=COMM_APPS[c].includes(a);
+    const el=$('qMap'); el.querySelector(`[data-c="${c}"]`).classList.add(ok?'ok':'ko');
+    for(const id of a.cids) el.querySelector(`[data-c="${id}"]`).classList.add('tgt');
+    const [cx,cy]=m.path.centroid(appGeom(a)); el.querySelector('#annot').innerHTML=`<text class="ans" x="${cx}" y="${cy-8}" text-anchor="middle">${esc(a.nom)}</text>`;
+    credit('a:'+a.id, ok); meet('a', a.id); if(ok) G.score+=10;
+    const tapped=COMM_APPS[c].map(x=>x.nom).join(' / ');
+    verdict($('q'), ok, ok?'Bien vu !':`C\u2019était ${tapped}.`, ok ? esc(a.note||'') : `${esc(a.nom)} est en vert.`, ()=>ficheApp(a), true);
+  }});
+}
+
+/* --- Qui suis-je ? --- */
+function askQui(q){
+  const c=q.c; let shown=1, done=false;
+  const pts=()=>Math.max(10, 50-shown*10);
+  const render=()=>{
+    $('q').innerHTML=`<div class="eyebrow qk">Qui suis-je ? · Cépage</div><h2>Trouve le cépage avec le moins d\u2019indices possible</h2>
+    <ol class="clues">${c.indices.slice(0,shown).map((t,i)=>`<li><span>${i+1}</span>${esc(t)}</li>`).join('')}${shown<c.indices.length&&!done?`<li class="lock">Indice ${shown+1} · −10 points<button class="btn ghost small" id="reveal">Révéler</button></li>`:''}</ol>
+    <div class="field"><label for="ans">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom du cépage"><div class="sugg" id="sugg"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:14px"><b>${pts()}</b> <span class="muted">points en jeu</span></span><span style="display:flex;gap:8px"><button class="btn ghost small" id="pass">Je ne sais pas</button><button class="btn small" id="go">Valider</button></span></div>`;
+    const inp=$('ans');
+    if($('reveal')) $('reveal').onclick=()=>{ shown++; render(); };
+    inp.oninput=()=>{ $('sugg').innerHTML=suggest(inp.value, CEP_POOL).map(e=>`<button class="chip" data-s="${esc(e.label)}">${esc(e.label)}</button>`).join(''); };
+    $('sugg').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b){ inp.value=b.dataset.s; submit(); } };
+    inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
+    $('go').onclick=submit; $('pass').onclick=()=>end(false);
+  };
+  const end=(ok)=>{ done=true; render(); $('ans').disabled=true; $('go').disabled=true; $('pass').disabled=true;
+    credit('c:'+c.id, ok); meet('c', c.id); if(ok) G.score+=pts();
+    verdict($('q'), ok, ok?`Oui, c\u2019est le ${c.nom.toLowerCase()} !`:`C\u2019était le ${c.nom.toLowerCase()}.`, esc(c.savez), ()=>ficheCep(c), false); };
+  const submit=()=>{ if(done) return; const r=judge($('ans').value, CEP_POOL, c.id); if(r.empty) return;
+    if(r.ok) return end(true);
+    if(shown<c.indices.length){ shown++; render(); toast(r.other?`Ce n\u2019est pas le ${r.other.toLowerCase()} : un indice de plus`:'Raté : un indice de plus'); }
+    else end(false); };
+  render();
+}
+
+/* --- Dégustation à l'aveugle --- */
+function askDeg(q){
+  const d=q.d, col=CBY[d.cepage].couleur;
+  const others=shuffle(DEG.filter(x=>x!==d && CBY[x.cepage].couleur===col)).slice(0,3);
+  const opts=shuffle([d,...others]);
+  $('q').innerHTML=`<div class="eyebrow qk">Dégustation à l\u2019aveugle</div><h2>De quel vin s\u2019agit-il ?</h2>
+  <div class="taste"><div><span>Robe</span>${esc(d.robe)}</div><div><span>Nez</span>${esc(d.nez)}</div><div><span>Bouche</span>${esc(d.bouche)}</div></div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-d="${o.id}">${esc(o.vin)}</button>`).join('')}</div>`;
+  $('q').querySelector('.opts').onclick=e=>{ const b=e.target.closest('[data-d]'); if(!b||b.disabled) return;
+    const ok=b.dataset.d===d.id; [...$('q').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(x.dataset.d===d.id) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
+    credit('d:'+d.id, ok); credit('c:'+d.cepage, ok); meet('c', d.cepage); meet('a', d.app); if(ok) G.score+=20;
+    verdict($('q'), ok, ok?'Belle déduction !':`C\u2019était : ${d.vin}.`, esc(d.pourquoi), ()=>ficheCep(CBY[d.cepage]), false); };
+}
+
+/* --- Question sur une étape (Expédition) --- */
+function askTriv(q){
+  const e=q.e, opts=shuffle([e.ok, ...e.ko]);
+  $('q').innerHTML=`<div class="eyebrow qk">De la vigne au verre · ${q.t==='rouge'?'Rouge':'Blanc'} · ${esc(e.nom)}</div><h2>${esc(e.q)}</h2><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+    const ok=opts[+b.dataset.i]===e.ok; [...$('q').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(opts[+x.dataset.i]===e.ok) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
+    credit('s:'+q.t+':'+q.i, ok); if(ok) G.score+=10;
+    verdict($('q'), ok, ok?'Exact !':'Pas tout à fait.', esc(e.texte), ()=>ficheVin(q.t), false); };
+}
+
+/* --- De la vigne au verre : remettre les étapes dans l'ordre --- */
+function askVin(q){
+  const V=VINIF[q.t], steps=V.etapes; let placed=0, errors=0, asking=false;
+  const pile=shuffle(steps.map((s,i)=>i));
+  const render=()=>{
+    $('q').innerHTML=`<div class="eyebrow qk">De la vigne au verre · ${q.t==='rouge'?'Vin rouge':'Vin blanc'}</div><h2>Remets les étapes dans l\u2019ordre</h2>
+    <p class="muted" style="font-size:14px;margin:6px 0 0">Glisse chaque carte vers la frise, ou touche-la.</p>
+    <ol class="tl" id="tl">${steps.map((s,i)=>`<li class="${i<placed?'done':i===placed?'next':''}"><em>${i+1}</em>${i<placed?esc(s.nom):i===placed?'Étape suivante ?':''}</li>`).join('')}</ol>
+    <div id="vq"></div><div class="pile" id="pile">${asking?'':pile.filter(i=>i>=placed||true).filter(i=>i>=0).map(i=>i<placed?'':`<button class="pcard" data-i="${i}">${esc(steps[i].nom)}</button>`).join('')}</div>`;
+    bindPile();
+  };
+  const tryPlace=(i, card)=>{
+    if(asking) return;
+    if(i!==placed){ errors++; card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); toast('Pas encore : quelle étape vient avant ?'); return; }
+    placed++; asking=true; render(); askStep(i);
+  };
+  const askStep=i=>{
+    const e=steps[i], opts=shuffle([e.ok,...e.ko]);
+    $('vq').innerHTML=`<div class="fb" style="margin-top:0"><div class="v">${esc(e.nom)}</div><p>${esc(e.texte)}</p><p style="color:var(--ink);font-weight:500;margin-top:12px">${esc(e.q)}</p><div class="opts" style="margin-top:10px">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`;
+    $('vq').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+      const ok=opts[+b.dataset.j]===e.ok; if(!ok) errors++; else G.score+=5;
+      [...$('vq').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(opts[+x.dataset.j]===e.ok) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
+      credit('s:'+q.t+':'+i, ok);
+      const go=document.createElement('button'); go.className='btn small'; go.style.marginTop='12px'; go.textContent= placed<steps.length ? 'Étape suivante' : 'Voir le bilan';
+      go.onclick=()=>{ asking=false; if(placed<steps.length) render(); else finishVin(); };
+      $('vq').firstChild.appendChild(go); go.scrollIntoView({behavior:'smooth', block:'nearest'}); };
+    $('vq').scrollIntoView({behavior:'smooth', block:'nearest'});
+  };
+  const finishVin=()=>{ const ok=errors<=2; credit('v:'+q.t, ok); G.score+=Math.max(0, 40-errors*5);
+    $('vq').innerHTML=''; verdict($('q'), ok, errors===0?'Sans faute !':`${errors} erreur${errors>1?'s':''} en route`, 'Tout le parcours est dans ton carnet, rubrique « De la vigne au verre ».', ()=>ficheVin(q.t), false); };
+  // Glisser-déposer au doigt ou à la souris ; un simple toucher marche aussi
+  const bindPile=()=>{ for(const card of $('q').querySelectorAll('.pcard')){
+    let sx, sy, drag=null;
+    card.addEventListener('pointerdown', e=>{ sx=e.clientX; sy=e.clientY; card.setPointerCapture(e.pointerId); });
+    card.addEventListener('pointermove', e=>{ if(sx==null) return; if(!drag && Math.hypot(e.clientX-sx,e.clientY-sy)>8){ drag=card.cloneNode(true); drag.classList.add('drag'); document.body.appendChild(drag); card.classList.add('ghost'); }
+      if(drag){ drag.style.left=(e.clientX-drag.offsetWidth/2)+'px'; drag.style.top=(e.clientY-drag.offsetHeight/2)+'px'; const r=$('tl').getBoundingClientRect(); $('tl').classList.toggle('over', e.clientY>=r.top && e.clientY<=r.bottom); } });
+    card.addEventListener('pointerup', e=>{ const i=+card.dataset.i;
+      if(drag){ drag.remove(); drag=null; card.classList.remove('ghost'); const r=$('tl').getBoundingClientRect(); $('tl').classList.remove('over'); if(e.clientY>=r.top && e.clientY<=r.bottom) tryPlace(i, card); }
+      else if(sx!=null) tryPlace(i, card);
+      sx=null; });
+    card.addEventListener('pointercancel', ()=>{ if(drag){ drag.remove(); drag=null; card.classList.remove('ghost'); } sx=null; });
+  } };
+  render();
+}
+
+/* --- Fin de partie --- */
+function finish(){
+  $('gBar').style.width='100%'; save();
+  const names={a:id=>ABY[id].nom, c:id=>CBY[id].nom, v:id=>VINIF[id].titre};
+  const title = G.mode==='exp' ? 'Expédition terminée' : MODES.find(m=>m.id===G.mode).t;
+  $('end').innerHTML=`<div class="eyebrow">${esc(title)}</div><div class="end-score">${G.score}</div><p class="muted" style="margin:0">points · ${G.ok} bonne${G.ok>1?'s':''} réponse${G.ok>1?'s':''} sur ${G.qs.length}</p>
+  ${G.newAnec.length?`<div class="section-t">Nouvelles pages du carnet</div><div class="list">${G.newAnec.map((x,i)=>`<button class="row" data-x="${i}"><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('')}</div>`:''}
+  ${G.seen.length?`<div class="section-t">Rencontrés pendant la partie</div><div class="chips">${G.seen.map((x,i)=>`<button class="chip" data-s="${i}"><span class="dot" style="background:${stage(x.k)?'var(--s'+stage(x.k)+')':'#ddd5cb'}"></span>${esc(names[x.type](x.id))}</button>`).join('')}</div>`:''}
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:28px"><button class="btn" id="again">Rejouer</button><button class="btn ghost" id="home">Retour à la carte</button></div>`;
+  show('end');
+  $('end').onclick=e=>{ const x=e.target.closest('[data-x]'); if(x) return G.newAnec[+x.dataset.x].open(); const s=e.target.closest('[data-s]'); if(s) return ficheFor(G.seen[+s.dataset.s])(); };
+  $('again').onclick=()=>start(G.mode, G.reg); $('home').onclick=()=>goTab('carte');
+}
+$('quit').onclick=()=>{ clearTimeout(timer); save(); goTab(tab==='jeux'?'jeux':'carte'); };
+
+renderCarte();
+
+/* =================== APPLICATION ANDROID =================== */
+if(NATIVE){
+  // Bouton retour : ferme la fiche, quitte la partie, revient à la carte ; ne quitte l'app que depuis la vue d'ensemble de la carte
+  const App = CAP.registerPlugin('App');
+  App.addListener('backButton', ()=>{
+    if(sheetOpen) closeSheet();
+    else if(!$('game').classList.contains('hidden')) $('quit').click();
+    else if(!$('end').classList.contains('hidden') || tab!=='carte') goTab('carte');
+    else if(zoneOpen) $('zvBack').click();
+    else App.exitApp();
+  });
+  // Barre d'état blanche, icônes sombres
+  const Bar = CAP.registerPlugin('StatusBar');
+  Bar.setStyle({style:'LIGHT'}).catch(()=>{});
+  Bar.setBackgroundColor({color:'#ffffff'}).catch(()=>{});
+}
+</script>
+</body>
+</html>

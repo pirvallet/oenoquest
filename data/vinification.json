@@ -1,0 +1,40 @@
+{
+  "rouge": {
+    "titre": "Un vin rouge, de la vigne au verre",
+    "etapes": [
+      {"nom": "Vendanges", "texte": "On cueille le raisin à maturité, puis on trie les grappes.",
+       "q": "Pourquoi trie-t-on le raisin à la vendange ?", "ok": "Pour écarter les grappes abîmées ou pas assez mûres", "ko": ["Pour séparer les cépages entre eux", "Pour retirer les pépins"]},
+      {"nom": "Éraflage", "texte": "On sépare les baies de la rafle. Garder une partie des rafles (vendange entière) apporte fraîcheur et structure.",
+       "q": "Qu'est-ce que la rafle ?", "ok": "La charpente végétale qui porte les baies", "ko": ["La peau du raisin", "Le dépôt au fond de la cuve"]},
+      {"nom": "Foulage", "texte": "On fait éclater les baies pour libérer le jus.",
+       "q": "De quelle couleur est le jus d'un raisin de pinot noir ?", "ok": "Presque incolore", "ko": ["Rouge vif", "Violet foncé"]},
+      {"nom": "Cuvaison", "texte": "Le jus fermente au contact des peaux. Les levures changent le sucre en alcool ; la couleur et les tanins passent dans le vin.",
+       "q": "D'où vient la couleur d'un vin rouge ?", "ok": "Des peaux du raisin", "ko": ["Du jus du raisin", "Du bois des fûts"]},
+      {"nom": "Écoulage et pressurage", "texte": "On tire le vin de goutte, puis on presse le marc restant pour obtenir le vin de presse.",
+       "q": "Comment appelle-t-on le vin obtenu en pressant le marc ?", "ok": "Le vin de presse", "ko": ["Le vin de goutte", "Le vin de garde"]},
+      {"nom": "Fermentation malolactique", "texte": "Des bactéries changent l'acide malique, mordant, en acide lactique, plus doux.",
+       "q": "À quoi sert la fermentation malolactique ?", "ok": "À assouplir le vin en adoucissant son acidité", "ko": ["À ajouter de l'alcool", "À donner des bulles"]},
+      {"nom": "Élevage", "texte": "Le vin mûrit en cuve ou en fût de chêne, souvent de longs mois en Bourgogne.",
+       "q": "Que peut apporter un fût de chêne neuf ?", "ok": "Des notes de vanille et de pain grillé, et des tanins", "ko": ["Du sucre", "De la couleur rouge"]},
+      {"nom": "Mise en bouteille", "texte": "Le vin est éventuellement collé ou filtré, puis mis en bouteille.",
+       "q": "Pourquoi certains vins sont-ils collés avant la mise en bouteille ?", "ok": "Pour les clarifier en entraînant les particules en suspension", "ko": ["Pour les sucrer", "Pour fixer les bulles"]}
+    ]
+  },
+  "blanc": {
+    "titre": "Un vin blanc, de la vigne au verre",
+    "etapes": [
+      {"nom": "Vendanges", "texte": "On cueille le raisin, souvent tôt le matin pour qu'il reste frais.",
+       "q": "Pourquoi vendange-t-on volontiers les blancs à la fraîche ?", "ok": "Pour préserver les arômes et éviter que le jus s'oxyde", "ko": ["Parce que le raisin est plus sucré le matin", "Pour éviter la pluie"]},
+      {"nom": "Pressurage", "texte": "On presse le raisin tout de suite : seul le jus va fermenter, sans les peaux.",
+       "q": "Pourquoi presse-t-on les raisins blancs avant la fermentation ?", "ok": "Pour ne garder que le jus, sans les peaux ni leurs tanins", "ko": ["Pour donner de la couleur au vin", "Pour accélérer la fermentation malolactique"]},
+      {"nom": "Débourbage", "texte": "On laisse reposer le jus : les bourbes, de petits débris, tombent au fond.",
+       "q": "Que sont les bourbes ?", "ok": "Des débris de raisin en suspension dans le jus", "ko": ["Les levures mortes après la fermentation", "Les tanins du bois"]},
+      {"nom": "Fermentation alcoolique", "texte": "Les levures changent le sucre du jus en alcool, en cuve ou en fût.",
+       "q": "Que rejettent les levures en plus de l'alcool ?", "ok": "Du gaz carbonique", "ko": ["De l'oxygène", "Du soufre"]},
+      {"nom": "Élevage sur lies", "texte": "Le vin repose sur ses lies ; on les remue parfois avec un bâton, c'est le bâtonnage.",
+       "q": "Qu'apporte le bâtonnage ?", "ok": "Du gras et de la rondeur", "ko": ["De la couleur", "Des bulles fines"]},
+      {"nom": "Mise en bouteille", "texte": "Le vin est éventuellement filtré, puis mis en bouteille.",
+       "q": "Pourquoi un vin blanc peut-il former de petits cristaux dans la bouteille ?", "ok": "L'acide tartrique cristallise au froid, sans danger", "ko": ["Le sucre a durci", "C'est un défaut de fabrication du verre"]}
+    ]
+  }
+}

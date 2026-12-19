@@ -1,0 +1,68 @@
+// Test automatique : ouvre le jeu, joue chaque mode jusqu'au bout et échoue s'il y a une erreur JavaScript.
+// Captures d'écran (400 px de large) dans tests/shots/.
+const { chromium } = require('playwright');
+const path = require('path');
+const fs = require('fs');
+const SHOTS = path.join(__dirname, 'shots');
+fs.mkdirSync(SHOTS, { recursive: true });
+
+(async () => {
+  const exe = ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => fs.existsSync(p));
+  const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+  const page = await browser.newPage({ viewport: { width: 400, height: 860 }, deviceScaleFactor: 2 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('file://' + path.join(__dirname, '..', 'dist', 'index.html'));
+  const shot = n => page.screenshot({ path: path.join(SHOTS, n + '.png') });
+  await shot('01-carte');
+  await page.click('#ovMap [data-z]');
+  await shot('02-zone');
+  await page.click('#zvList [data-a]');
+  await shot('03-fiche-app');
+  await page.click('#sheet .close');
+  await page.click('#zvBack');
+  await page.click('#regSeg [data-r="Savoie"]');
+  await shot('04-savoie');
+
+  // Joue une partie complète d'un mode. step(page) répond à une question.
+  async function play(mode, step, name) {
+    await page.click('#tabs [data-t="jeux"]');
+    await page.click(`#modes [data-m="${mode}"]`);
+    for (let guard = 0; guard < 40; guard++) {
+      if (await page.isVisible('#end')) break;
+      await step(page, guard);
+      if (guard === 0) await shot(name + '-question');
+      const next = await page.$('.fb [data-n]');
+      if (next) { if (guard === 0) await shot(name + '-verdict'); await next.click(); }
+    }
+    if (!(await page.isVisible('#end'))) throw new Error('partie non terminée : ' + mode);
+    await shot(name + '-fin');
+    await page.click('#home');
+  }
+  const ans = async p => {
+    if (await p.$('#qMap')) { await p.evaluate(() => { const cs = document.querySelectorAll('#qMap path.c'); cs[Math.floor(Math.random() * cs.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); }); return; }
+    if (await p.$('#ans')) { await p.fill('#ans', 'pinot noir'); await p.press('#ans', 'Enter'); await p.waitForTimeout(50); if (await p.$('#pass:not([disabled])')) await p.click('#pass'); return; }
+    if (await p.$('.pcard')) { // vigne au verre : on place les cartes dans l'ordre en lisant la donnée
+      for (let k = 0; k < 12; k++) {
+        const opt = await p.$('#vq .opt:not([disabled])'); if (opt) { await opt.click(); const go = await p.$('#vq .btn'); if (go) await go.click(); continue; }
+        const nextIdx = await p.evaluate(() => document.querySelectorAll('#tl li.done').length);
+        const card = await p.$(`.pcard[data-i="${nextIdx}"]`); if (!card) break; await card.click();
+      }
+      return;
+    }
+    const o = await p.$('.opt:not([disabled])'); if (o) await o.click();
+  };
+  await play('loc', ans, '10-loc');
+  await play('qui', ans, '20-qui');
+  await play('deg', ans, '30-deg');
+  await play('vin', ans, '40-vin');
+  await play('exp', ans, '50-exp');
+  await page.click('#tabs [data-t="carnet"]');
+  await shot('60-carnet');
+  await page.click('#cepList [data-c]');
+  await shot('61-fiche-cepage');
+  await browser.close();
+  if (errors.length) { console.error('ERREURS :\n' + errors.join('\n')); process.exit(1); }
+  console.log('OK : tous les modes se jouent sans erreur. Captures dans tests/shots/');
+})().catch(e => { console.error(e); process.exit(1); });

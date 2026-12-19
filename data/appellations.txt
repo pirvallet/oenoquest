@@ -1,0 +1,60 @@
+# Appellations : id|nom|zone|couleurs (r rouge, b blanc, o rosé)|cépages|communes (dép:nom, séparés par ;)|note
+# Une note incertaine reste vide : mieux vaut rien qu'une erreur.
+chablis|Chablis|chablis|b|chardonnay|89:Chablis|Seul le chardonnay y est autorisé. Sept climats du coteau, face à la ville, sont classés grands crus.
+irancy|Irancy|chablis|r|pinotnoir|89:Irancy|Des rouges de pinot noir, auxquels peut s'ajouter un peu de césar, un vieux cépage local.
+saintbris|Saint-Bris|chablis|b|sauvignon|89:Saint-Bris-le-Vineux|La seule appellation de Bourgogne consacrée au sauvignon.
+vezelay|Vézelay|chablis|b|chardonnay|89:Vézelay|Des blancs de chardonnay au pied de la basilique.
+marsannay|Marsannay|nuits|rbo|pinotnoir,chardonnay|21:Marsannay-la-Côte|La seule appellation village de la Côte d'Or qui produit les trois couleurs, rosé compris.
+fixin|Fixin|nuits|rb|pinotnoir,chardonnay|21:Fixin|
+gevrey|Gevrey-Chambertin|nuits|r|pinotnoir|21:Gevrey-Chambertin|Neuf grands crus, dont le Chambertin, que l'on dit avoir été le vin préféré de Napoléon.
+morey|Morey-Saint-Denis|nuits|rb|pinotnoir,chardonnay|21:Morey-Saint-Denis|Abrite le Clos de Tart, un grand cru tenu par un seul domaine : on parle de monopole.
+chambolle|Chambolle-Musigny|nuits|r|pinotnoir|21:Chambolle-Musigny|Réputé pour la finesse de ses rouges. Le grand cru Musigny produit aussi un peu de blanc, rareté en Côte de Nuits.
+vougeot|Vougeot|nuits|rb|pinotnoir,chardonnay|21:Vougeot|Le Clos de Vougeot, entouré de murs par les moines de Cîteaux, est aujourd'hui partagé entre des dizaines de propriétaires.
+vosne|Vosne-Romanée|nuits|r|pinotnoir|21:Vosne-Romanée|Berceau de la Romanée-Conti, l'un des vins les plus chers du monde.
+nuits|Nuits-Saint-Georges|nuits|rb|pinotnoir,chardonnay|21:Nuits-Saint-Georges|Aucun grand cru, mais de nombreux premiers crus. La ville a donné son nom à la Côte de Nuits.
+ladoix|Ladoix|beaune|rb|pinotnoir,chardonnay|21:Ladoix-Serrigny|
+aloxe|Aloxe-Corton|beaune|rb|pinotnoir,chardonnay|21:Aloxe-Corton|Sur la colline de Corton, qui porte à la fois un grand cru rouge (Corton) et un grand cru blanc (Corton-Charlemagne).
+pernand|Pernand-Vergelesses|beaune|rb|pinotnoir,chardonnay|21:Pernand-Vergelesses|Partage avec Aloxe-Corton la colline de Corton.
+savigny|Savigny-lès-Beaune|beaune|rb|pinotnoir,chardonnay|21:Savigny-lès-Beaune|
+chorey|Chorey-lès-Beaune|beaune|rb|pinotnoir,chardonnay|21:Chorey-lès-Beaune|
+beaune|Beaune|beaune|rb|pinotnoir,chardonnay|21:Beaune|Capitale des vins de Bourgogne. Les Hospices de Beaune y vendent leurs vins aux enchères chaque novembre depuis 1859.
+pommard|Pommard|beaune|r|pinotnoir|21:Pommard|Uniquement des rouges, réputés plus charpentés que ceux de Volnay, sa voisine.
+volnay|Volnay|beaune|r|pinotnoir|21:Volnay|Uniquement des rouges, réputés pour leur finesse.
+monthelie|Monthélie|beaune|rb|pinotnoir,chardonnay|21:Monthelie|
+auxey|Auxey-Duresses|beaune|rb|pinotnoir,chardonnay|21:Auxey-Duresses|
+saintromain|Saint-Romain|beaune|rb|pinotnoir,chardonnay|21:Saint-Romain|
+meursault|Meursault|beaune|br|chardonnay,pinotnoir|21:Meursault|Des blancs amples, souvent élevés en fût. Pas de grand cru, mais des premiers crus célèbres comme les Perrières et les Charmes.
+puligny|Puligny-Montrachet|beaune|br|chardonnay,pinotnoir|21:Puligny-Montrachet|Partage avec Chassagne le Montrachet, l'un des grands crus blancs les plus réputés au monde.
+chassagne|Chassagne-Montrachet|beaune|br|chardonnay,pinotnoir|21:Chassagne-Montrachet|Partage avec Puligny le grand cru Montrachet.
+saintaubin|Saint-Aubin|beaune|br|chardonnay,pinotnoir|21:Saint-Aubin|
+santenay|Santenay|beaune|rb|pinotnoir,chardonnay|21:Santenay|
+maranges|Maranges|beaune|rb|pinotnoir,chardonnay|71:Cheilly-lès-Maranges;71:Dezize-lès-Maranges;71:Sampigny-lès-Maranges|Tout au sud de la Côte de Beaune, à cheval sur la Côte-d'Or et la Saône-et-Loire.
+bouzeron|Bouzeron|chalon|b|aligote|71:Bouzeron|La seule appellation village consacrée à l'aligoté.
+rully|Rully|chalon|br|chardonnay,pinotnoir|71:Rully|
+mercurey|Mercurey|chalon|rb|pinotnoir,chardonnay|71:Mercurey|La plus grande appellation village de la Côte chalonnaise, surtout en rouge.
+givry|Givry|chalon|rb|pinotnoir,chardonnay|71:Givry|
+montagny|Montagny|chalon|b|chardonnay|71:Montagny-lès-Buxy;71:Buxy|Uniquement des blancs de chardonnay.
+vireclesse|Viré-Clessé|macon|b|chardonnay|71:Viré;71:Clessé|
+pouillyfuisse|Pouilly-Fuissé|macon|b|chardonnay|71:Fuissé;71:Solutré-Pouilly;71:Vergisson;71:Chaintré|Au pied des roches de Solutré et de Vergisson. Ses premiers crus sont reconnus depuis le millésime 2020.
+vinzelles|Pouilly-Vinzelles|macon|b|chardonnay|71:Vinzelles|
+saintveran|Saint-Véran|macon|b|chardonnay|71:Davayé;71:Prissé;71:Chasselas;71:Leynes;71:Saint-Vérand|Son aire entoure en partie celle de Pouilly-Fuissé.
+apremont|Apremont|granier|b|jacquere|73:Apremont|Cru de jacquère, planté sur les éboulis du mont Granier.
+abymes|Abymes|granier|b|jacquere|73:Myans;73:Marches|Son nom rappelle les « abîmes » laissés par l'effondrement du mont Granier en 1248.
+chignin|Chignin|combe|br|jacquere,roussanne,mondeuse|73:Chignin|Le Chignin-Bergeron y est fait de roussanne, que l'on appelle bergeron en Savoie.
+arbin|Arbin|combe|r|mondeuse|73:Arbin|Le cru le plus réputé pour la mondeuse.
+cruet|Cruet|combe|b|jacquere|73:Cruet|
+montmelian|Montmélian|combe|b|jacquere|73:Montmélian|
+stjeanporte|Saint-Jean-de-la-Porte|combe|r|mondeuse|73:Saint-Jean-de-la-Porte|
+stjeoire|Saint-Jeoire-Prieuré|combe|b|jacquere|73:Saint-Jeoire-Prieuré|
+jongieux|Jongieux|bourget|br|jacquere,gamay,mondeuse|73:Jongieux|
+marestel|Marestel|bourget|b|altesse|73:Jongieux|Cru de Roussette de Savoie, sur un coteau très raide de Jongieux.
+monthoux|Monthoux|bourget|b|altesse|73:Saint-Jean-de-Chevelu|Cru de Roussette de Savoie.
+monterminod|Monterminod|bourget|b|altesse|73:Saint-Alban-Leysse|Cru de Roussette de Savoie, aux portes de Chambéry.
+chautagne|Chautagne|bourget|rb|gamay,pinotnoir,mondeuse,jacquere|73:Ruffieux;73:Serrières-en-Chautagne;73:Chindrieux;73:Motz|Connue pour ses rouges, au nord du lac du Bourget.
+crepy|Crépy|leman|b|chasselas|74:Douvaine;74:Loisin;74:Ballaison|Chasselas des bords du Léman.
+marin|Marin|leman|b|chasselas|74:Marin|
+ripaille|Ripaille|leman|b|chasselas|74:Thonon-les-Bains|Vignoble du château de Ripaille, au bord du Léman.
+marignan|Marignan|leman|b|chasselas|74:Sciez|
+ayze|Ayze|hautesavoie|b|gringet|74:Ayse|Le cru du gringet, en vin tranquille ou effervescent.
+frangy|Frangy|hautesavoie|b|altesse|74:Frangy|Cru de Roussette de Savoie.
+seyssel|Seyssel|hautesavoie|b|altesse|74:Seyssel|Appellation à part entière, en blanc tranquille ou effervescent.
