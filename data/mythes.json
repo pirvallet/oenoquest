@@ -1,0 +1,203 @@
+[
+ {
+  "id": "larmes",
+  "t": "Les « larmes » qui coulent sur la paroi du verre sont un signe de qualité.",
+  "vrai": false,
+  "texte": "Elles dépendent surtout de l’alcool (et du sucre) : l’alcool s’évapore plus vite que l’eau, ce qui fait remonter puis retomber le vin en gouttes. Elles ne disent rien de la qualité."
+ },
+ {
+  "id": "ambiante",
+  "t": "Un vin rouge se sert à température ambiante.",
+  "vrai": false,
+  "texte": "Le conseil de « chambrer » date d’avant le chauffage central. Un rouge se sert plutôt entre 14 et 18 °C : léger et fruité au bas de la fourchette, puissant et tannique en haut."
+ },
+ {
+  "id": "biosulfites",
+  "t": "Les vins bio ne contiennent pas de sulfites.",
+  "vrai": false,
+  "texte": "Le bio autorise les sulfites, à des doses plus faibles. Et la fermentation en produit naturellement un peu : un vin sans aucun sulfite n’existe presque pas."
+ },
+ {
+  "id": "migraine",
+  "t": "On a prouvé que les sulfites sont la principale cause des maux de tête après le vin.",
+  "vrai": false,
+  "texte": "Aucune étude ne l’a établi : l’alcool reste le premier suspect. Les abricots secs, par exemple, contiennent bien plus de sulfites qu’un verre de vin."
+ },
+ {
+  "id": "vieux",
+  "t": "Plus un vin est vieux, meilleur il est.",
+  "vrai": false,
+  "texte": "La plupart des vins sont faits pour être bus dans les deux ou trois ans. Seuls certains vins, riches en acidité, en tanins ou en sucre, gagnent à vieillir longtemps."
+ },
+ {
+  "id": "vis",
+  "t": "Le bouchon à vis est réservé aux vins bas de gamme.",
+  "vrai": false,
+  "texte": "De grands vins, en Australie et en Nouvelle-Zélande notamment, sont fermés par une capsule à vis : elle évite le goût de bouchon et garde la fraîcheur."
+ },
+ {
+  "id": "tca",
+  "t": "Le « goût de bouchon » vient d’une molécule, le TCA.",
+  "vrai": true,
+  "texte": "Le 2,4,6-trichloroanisole, ou TCA, donne au vin une odeur de carton mouillé ou de cave humide. Il vient le plus souvent du liège contaminé."
+ },
+ {
+  "id": "blancnoir",
+  "t": "On peut faire un vin blanc avec des raisins noirs.",
+  "vrai": true,
+  "texte": "La pulpe de la plupart des raisins noirs est incolore : pressé tout de suite, sans macération, le jus reste blanc. C’est le « blanc de noirs » en Champagne.",
+  "cep": "pinotnoir"
+ },
+ {
+  "id": "rosemelange",
+  "t": "En France, un rosé tranquille peut s’obtenir en mélangeant du vin rouge et du vin blanc.",
+  "vrai": false,
+  "texte": "C’est interdit pour les rosés tranquilles : leur couleur vient d’une courte macération des peaux ou d’un pressurage direct de raisins noirs.",
+  "reg": "cdr"
+ },
+ {
+  "id": "champrose",
+  "t": "Un champagne rosé peut s’obtenir en assemblant du vin blanc et un peu de vin rouge.",
+  "vrai": true,
+  "texte": "C’est l’exception française : en Champagne, l’assemblage de blanc et de rouge est autorisé pour les rosés. On ajoute souvent un peu de coteaux champenois rouge.",
+  "reg": "champagneaoc"
+ },
+ {
+  "id": "couleurjus",
+  "t": "La couleur d’un vin rouge vient du jus du raisin.",
+  "vrai": false,
+  "texte": "Elle vient de la peau : pendant la macération, les pigments passent de la peau au jus. Seuls de rares cépages, dits teinturiers, ont une pulpe colorée."
+ },
+ {
+  "id": "taninsbois",
+  "t": "Les tanins d’un vin viennent uniquement du fût de chêne.",
+  "vrai": false,
+  "texte": "Ils viennent d’abord des peaux, des pépins et parfois des rafles du raisin. Le bois en ajoute, mais un rouge élevé en cuve est tannique lui aussi."
+ },
+ {
+  "id": "secsucre",
+  "t": "Un vin sec ne contient pas du tout de sucre.",
+  "vrai": false,
+  "texte": "Un vin sec peut garder quelques grammes de sucre par litre, que l’on ne perçoit pas. Une bonne acidité masque aussi la sensation de sucre."
+ },
+ {
+  "id": "ouvrir",
+  "t": "Ouvrir la bouteille quelques heures à l’avance suffit à aérer le vin.",
+  "vrai": false,
+  "texte": "Le goulot laisse passer très peu d’air. Pour aérer vraiment un vin, il faut le verser en carafe, ou dans le verre."
+ },
+ {
+  "id": "millesime",
+  "t": "Le millésime indique l’année de la vendange.",
+  "vrai": true,
+  "texte": "Il donne l’année où les raisins ont été récoltés, pas celle de la mise en bouteille."
+ },
+ {
+  "id": "chaptal",
+  "t": "La chaptalisation sert à rendre un vin plus sucré.",
+  "vrai": false,
+  "texte": "On ajoute du sucre au moût avant ou pendant la fermentation : les levures le transforment en alcool. Elle augmente le degré, pas la douceur. Elle est encadrée et interdite dans certaines régions."
+ },
+ {
+  "id": "carbo",
+  "t": "Dans le Beaujolais, on vinifie souvent les raisins entiers, sans les écraser.",
+  "vrai": true,
+  "texte": "C’est la macération semi-carbonique : les grappes entières fermentent en partie à l’intérieur des baies, ce qui donne des arômes de fruits frais (fraise, banane).",
+  "cep": "gamay"
+ },
+ {
+  "id": "vieillesvignes",
+  "t": "La mention « vieilles vignes » est définie par la loi en France.",
+  "vrai": false,
+  "texte": "Aucun texte ne fixe l’âge minimum. Les vieilles vignes donnent souvent moins de raisins, plus concentrés, mais la mention n’est pas une garantie."
+ },
+ {
+  "id": "depot",
+  "t": "Un vin qui a du dépôt est un vin défectueux.",
+  "vrai": false,
+  "texte": "Le dépôt d’un vieux rouge vient de tanins et de pigments qui se sont liés avec le temps. C’est naturel ; on carafe le vin pour le séparer."
+ },
+ {
+  "id": "cristaux",
+  "t": "Les petits cristaux au fond d’une bouteille de blanc sont du sucre.",
+  "vrai": false,
+  "texte": "Ce sont des cristaux de tartre (bitartrate de potassium), qui se forment au froid. Ils sont sans danger et ne changent pas le goût."
+ },
+ {
+  "id": "vinjaune",
+  "t": "Le vin jaune vieillit au moins six ans et trois mois avant d’être vendu.",
+  "vrai": true,
+  "texte": "Il reste en fût, sans ouillage, sous un voile de levures, jusqu’au mois de décembre de la sixième année après la vendange.",
+  "app": "chateauchalon"
+ },
+ {
+  "id": "vdnsucre",
+  "t": "Un vin doux naturel est doux parce qu’on y ajoute du sucre.",
+  "vrai": false,
+  "texte": "On y ajoute de l’alcool pendant la fermentation : c’est le mutage. Les levures s’arrêtent et le sucre naturel du raisin reste dans le vin.",
+  "app": "banyuls"
+ },
+ {
+  "id": "terroirsol",
+  "t": "Le terroir, c’est le sol.",
+  "vrai": false,
+  "texte": "Le terroir réunit le sol, le sous-sol, le climat, l’exposition et la pente, et le savoir-faire des vignerons."
+ },
+ {
+  "id": "poisson",
+  "t": "Un vin rouge ne va jamais avec le poisson.",
+  "vrai": false,
+  "texte": "Les rouges très tanniques donnent parfois un goût métallique avec le poisson. Mais un rouge léger et peu tannique, comme un pinot noir ou un gamay, peut très bien l’accompagner."
+ },
+ {
+  "id": "phylloxera",
+  "t": "Au XIXe siècle, un puceron venu d’Amérique a détruit la plus grande partie du vignoble européen.",
+  "vrai": true,
+  "texte": "Le phylloxéra attaque les racines. On l’a vaincu en greffant les vignes européennes sur des porte-greffes américains, qui lui résistent."
+ },
+ {
+  "id": "greffe",
+  "t": "Presque toutes les vignes françaises sont greffées sur des racines de vignes américaines.",
+  "vrai": true,
+  "texte": "C’est la parade au phylloxéra. Seuls quelques sols, comme les sables où l’insecte ne survit pas, permettent des vignes « franches de pied »."
+ },
+ {
+  "id": "pinotgris",
+  "t": "Le pinot gris est une mutation du pinot noir.",
+  "vrai": true,
+  "texte": "Le pinot mute facilement : le pinot gris et le pinot blanc en sont issus.",
+  "cep": "pinotgris"
+ },
+ {
+  "id": "sauvcab",
+  "t": "Le sauvignon blanc est l’un des parents du cabernet sauvignon.",
+  "vrai": true,
+  "texte": "Le cabernet sauvignon est né d’un croisement naturel entre le cabernet franc et le sauvignon blanc.",
+  "cep": "cabsauv"
+ },
+ {
+  "id": "mousse",
+  "t": "Les bulles du champagne viennent de gaz carbonique ajouté.",
+  "vrai": false,
+  "texte": "Elles viennent d’une seconde fermentation en bouteille, après l’ajout de sucre et de levures : c’est la méthode traditionnelle.",
+  "reg": "champagneaoc"
+ },
+ {
+  "id": "lourde",
+  "t": "Une bouteille lourde est le signe d’un meilleur vin.",
+  "vrai": false,
+  "texte": "Le poids du verre est un choix de présentation. Beaucoup de domaines l’allègent aujourd’hui pour réduire leur empreinte carbone."
+ },
+ {
+  "id": "biotraitement",
+  "t": "La vigne en bio ne reçoit aucun traitement.",
+  "vrai": false,
+  "texte": "Le bio interdit les produits de synthèse, mais autorise le cuivre et le soufre contre les maladies."
+ },
+ {
+  "id": "couleurage",
+  "t": "Avec l’âge, un vin rouge s’éclaircit et prend des reflets tuilés, tandis qu’un blanc fonce.",
+  "vrai": true,
+  "texte": "Les pigments du rouge se lient aux tanins et se déposent ; le blanc s’oxyde lentement et passe du jaune pâle à l’or, puis à l’ambre."
+ }
+]

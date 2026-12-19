@@ -60,6 +60,12 @@ fs.mkdirSync(SHOTS, { recursive: true });
     await page.click('#home');
   }
   const ans = async p => {
+    if (await p.$('#itiIn #ans')) { await p.fill('#ans', 'pinot noir'); await p.press('#ans', 'Enter'); return; } // itinéraire : une mauvaise réponse par étape
+    if (await p.$('#lnL')) { // relier : on lit les bonnes paires dans les données
+      const pairs = await p.evaluate(() => [...document.querySelectorAll('#lnL [data-a]')].map(b => [b.dataset.a, ABY[b.dataset.a].ceps[0]]));
+      for (const [x, c] of pairs) { await p.click(`#lnL [data-a="${x}"]`); await p.click(`#lnR [data-c="${c}"]`); }
+      return;
+    }
     if (await p.$('#qMap')) { await p.evaluate(() => { const cs = document.querySelectorAll('#qMap path.c'); cs[Math.floor(Math.random() * cs.length)].dispatchEvent(new MouseEvent('click', { bubbles: true })); }); return; }
     if (await p.$('#ans')) { await p.fill('#ans', 'pinot noir'); await p.press('#ans', 'Enter'); await p.waitForTimeout(50); if (await p.$('#pass:not([disabled])')) await p.click('#pass'); return; }
     if (await p.$('.pcard')) { // vigne au verre : on place les cartes dans l'ordre en lisant la donnée
@@ -88,6 +94,9 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await play('inv', ans, '34-inv');
   await play('vin', ans, '40-vin');
   await play('quiz', ans, '45-quiz');
+  await play('iti', ans, '46-iti');
+  await play('lien', ans, '47-lien');
+  await play('mythe', ans, '48-mythe');
   await play('exp', ans, '50-exp');
   await page.click('#tabs [data-t="carnet"]');
   await shot('60-carnet');

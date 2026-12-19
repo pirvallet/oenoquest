@@ -139,6 +139,10 @@ button.chip:disabled{opacity:.4}
 .cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 .cmp td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp td:first-child{color:var(--muted)} .cmp .ok{color:var(--ok);font-weight:600} .cmp .ko{color:var(--ko)} .cmp .mid{color:#a86b00}
+.map .c.cur,.map .c.cur:hover{fill:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px} .pair .col{display:flex;flex-direction:column;gap:8px}
+.pair .opt{padding:12px;font-size:14px;min-height:52px} .opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin-bottom:8px} .chain .chip.ok{background:#eaf4ee;color:var(--ok)} .chain .chip.ko{background:#fbeceb;color:var(--ko)}
 .fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line);animation:in .25s ease}
 .fb .v{font-weight:600;margin-bottom:4px} .fb .v.ok{color:var(--ok)} .fb .v.ko{color:var(--ko)}
 .fb p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -294,6 +298,8 @@ function suggest(input, pool, k=5){
 const REGIONS = DB.regions, ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps, DEG = DB.degust, VINIF = DB.vinif;
 const REGS = DB.regionales, QUIZ = DB.quiz; // appellations régionales (sans commune) et questions sur les crus et classements
 const RABY = Object.fromEntries(REGS.map(a=>[a.id,a]));
+const lc = t => t[0].toLowerCase()+t.slice(1); // « Melon de Bourgogne » → « melon de Bourgogne »
+const MYTHES = DB.mythes;
 const FAMS = DB.fams, FBYI = Object.fromEntries(FAMS.map(x=>[x.id,x])); // familles d'arômes
 const RBY = Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
@@ -531,6 +537,9 @@ const ICON = {
   vin:'<path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/>',
   qr:'<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 1.9c-.4.2-.5.5-.5.9M12 13.5v.1"/>',
   inv:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4M9 8h3"/>',
+  iti:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+  lien:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  mythe:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
   quiz:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/>',
 };
 const MODES = [
@@ -541,6 +550,9 @@ const MODES = [
   {id:'qr', t:'Questions-réponses', d:'Devine le cépage en posant des questions : rouge ? tannique ? fruits noirs ?'},
   {id:'inv', t:'Dégustation inversée', d:'Expert : compose la fiche d\u2019un vin, puis compare-la à la référence'},
   {id:'vin', t:'De la vigne au verre', d:'Remets les étapes de la vinification dans l\u2019ordre'},
+  {id:'iti', t:'Itinéraire', d:'Du nord au sud, nomme les appellations traversées'},
+  {id:'lien', t:'Relier, l\u2019intrus, la chaîne', d:'Les liens entre appellations, cépages et régions'},
+  {id:'mythe', t:'Vrai ou idée reçue', d:'Démêle les faits des clichés sur le vin'},
   {id:'quiz', t:'Crus et classements', d:'Grands crus, classement de 1855, appellations régionales'},
 ];
 let jeuReg = S.opt.jeuReg || 'Tout';
@@ -634,7 +646,7 @@ function ficheFor(x){ return x.type==='a' ? ()=>ficheApp(ABY[x.id]) : x.type==='
 
 /* =================== PARTIE =================== */
 let G=null, timer=null;
-const TOTALS={loc:10, qui:5, deg:6, qr:3, inv:3, vin:1, quiz:8, exp:8};
+const TOTALS={loc:10, qui:5, deg:6, qr:3, inv:3, iti:2, lien:6, mythe:8, vin:1, quiz:8, exp:8};
 function plan(mode, reg){
   const as=appsOf(reg), cs=CEPS.filter(c=>reg==='Tout'||cepRegions(c).includes(reg)), ds=DEG.filter(d=>reg==='Tout'||ABY[d.app].region===reg);
   // « Proche de ce que tu connais » : une zone où tu as déjà situé une appellation, un cépage déjà rencontré
@@ -644,14 +656,18 @@ function plan(mode, reg){
   const deg=n=>pickW(ds, d=>'d:'+d.id, n, d=>seen('c:'+d.cepage)).map(d=>({k:'deg', d}));
   const triv=n=>{ const all=['rouge','blanc'].flatMap(t=>VINIF[t].etapes.map((e,i)=>({t,i,e}))); return pickW(all, x=>'s:'+x.t+':'+x.i, n).map(x=>({k:'triv', ...x})); };
   const qz=n=>pickW(QUIZ.filter(x=>reg==='Tout'||x.region===reg||x.region==='france'), x=>'q:'+x.id, n).map(x=>({k:'quiz', x}));
+  const myth=n=>pickW(MYTHES, x=>'m:'+x.id, n).map(x=>({k:'mythe', x}));
   if(mode==='quiz') return qz(TOTALS.quiz);
+  if(mode==='mythe') return myth(TOTALS.mythe);
+  if(mode==='iti') return itineraires(reg, TOTALS.iti);
+  if(mode==='lien') return liens(reg);
   if(mode==='qr'){ const pool=cs.length>=8?cs:CEPS; return pickW(pool, c=>'c:'+c.id, TOTALS.qr, c=>seen('c:'+c.id)).map(c=>({k:'qr', c, pool})); }
   if(mode==='inv') return pickW(ds.length>=3?ds:DEG, d=>'d:'+d.id, TOTALS.inv, d=>seen('c:'+d.cepage)).map(d=>({k:'inv', d}));
   if(mode==='loc') return loc(TOTALS.loc);
   if(mode==='qui') return qui(TOTALS.qui);
   if(mode==='deg') return deg(TOTALS.deg);
   if(mode==='vin') return [{k:'vin', t: score('v:rouge')<=score('v:blanc') ? 'rouge' : 'blanc'}];
-  return shuffle([...loc(3), ...qui(2), ...deg(1), ...triv(1), ...qz(1)]);
+  return shuffle([...loc(2), ...qui(2), ...deg(1), ...triv(1), ...qz(1), ...myth(1)]);
 }
 function start(mode, reg){
   reg = reg || 'Tout';
@@ -664,7 +680,7 @@ function next(){
   if(G.i>=G.qs.length) return finish();
   const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
   window.scrollTo(0,0);
-  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, vin:askVin})[q.k](q);
+  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, iti:askIti, lien:askLien, mythe:askMythe, vin:askVin})[q.k](q);
 }
 function meet(type, id){ const k=type+':'+id; if(!G.seen.find(x=>x.k===k)) G.seen.push({k, type, id}); const a=anecdotes().find(x=>x.k===k); if(a && !S.anec[k]){ S.anec[k]=1; G.newAnec.push(a); } }
 // Affiche le verdict sous la question. auto : passe tout seul à la suite (sauf si une fiche est ouverte)
@@ -726,7 +742,7 @@ function askQui(q){
   };
   const end=(ok)=>{ done=true; render(); $('ans').disabled=true; $('go').disabled=true; $('pass').disabled=true;
     credit('c:'+c.id, ok); meet('c', c.id); if(ok) G.score+=pts();
-    verdict($('q'), ok, ok?`Oui, c\u2019est le ${c.nom.toLowerCase()} !`:`C\u2019était le ${c.nom.toLowerCase()}.`, esc(c.savez), ()=>ficheCep(c), false); };
+    verdict($('q'), ok, ok?`Oui, c\u2019est le ${lc(c.nom)} !`:`C\u2019était le ${lc(c.nom)}.`, esc(c.savez), ()=>ficheCep(c), false); };
   const submit=()=>{ if(done) return; const r=judge($('ans').value, CEP_POOL, c.id); if(r.empty) return;
     if(r.ok) return end(true);
     if(shown<c.indices.length){ shown++; render(); toast(r.other?`Ce n\u2019est pas le ${r.other.toLowerCase()} : un indice de plus`:'Raté : un indice de plus'); }
@@ -802,11 +818,11 @@ function askQR(q){
     $('qrCand').onclick=e=>{ const b=e.target.closest('[data-c]'); if(!b||b.disabled) return;
       if(b.dataset.c===c.id) return end(true);
       wrong++; out.add(b.dataset.c); if(wrong>=3) return end(false);
-      toast(`Ce n\u2019est pas le ${CBY[b.dataset.c].nom.toLowerCase()}`); render(); };
+      toast(`Ce n\u2019est pas le ${lc(CBY[b.dataset.c].nom)}`); render(); };
   };
   const end=ok=>{ const p=pts(); done=true; render();
     credit('c:'+c.id, ok); meet('c', c.id); if(ok) G.score+=p;
-    verdict($('q'), ok, ok?`Oui, c\u2019est le ${c.nom.toLowerCase()} ! En ${asked.length} question${asked.length>1?'s':''}.`:`C\u2019était le ${c.nom.toLowerCase()}.`, esc(c.savez), ()=>ficheCep(c), false); };
+    verdict($('q'), ok, ok?`Oui, c\u2019est le ${lc(c.nom)} ! En ${asked.length} question${asked.length>1?'s':''}.`:`C\u2019était le ${lc(c.nom)}.`, esc(c.savez), ()=>ficheCep(c), false); };
   render();
 }
 
@@ -846,6 +862,141 @@ function askInv(q){
     verdict($('q'), ok, `Ta fiche est juste à ${pct} %`, `Cépage : ${esc(CBY[d.cepage].nom)}. ${esc(d.pourquoi)}`, ()=>ficheCep(CBY[d.cepage]), false);
   };
   render();
+}
+
+const ficheLien = x => x.app ? ()=>ficheApp(ABY[x.app]) : x.cep ? ()=>ficheCep(CBY[x.cep]) : x.reg ? ()=>ficheReg(RABY[x.reg]) : null;
+
+/* --- Vrai ou idée reçue --- */
+function askMythe(q){
+  const x=q.x, labels=['Vrai','Idée reçue'];
+  $('q').innerHTML=`<div class="eyebrow qk">Vrai ou idée reçue ?</div><div class="stem"><h2>${esc(x.t)}</h2></div>${optsHtml(labels, 'data-i')}`;
+  $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+    const good=x.vrai?0:1, ok=+b.dataset.i===good; [...$('q').querySelectorAll('.opt')].forEach(o=>{ o.disabled=true; if(+o.dataset.i===good) o.classList.add('ok'); else if(o===b) o.classList.add('ko'); });
+    credit('m:'+x.id, ok); if(x.app) meet('a', x.app); if(x.cep) meet('c', x.cep); if(ok) G.score+=10;
+    verdict($('q'), ok, ok?'Exact !':(x.vrai?'Eh non, c\u2019est vrai !':'C\u2019est une idée reçue.'), esc(x.texte), ficheLien(x), false); };
+}
+
+/* --- Itinéraire : nommer, du nord au sud, les appellations d'une zone --- */
+function appPool(list){
+  const first = a => norm(a.nom.split('-')[0]);
+  return list.map(a=>{ const f=first(a), al=[a.nom, a.nom.replace(/\s*\(.*\)/,'')].map(norm);
+    if(a.nom.includes('-') && f.length>=5 && !['saint','sainte','cotes','coteaux'].includes(f) && list.filter(b=>first(b)===f).length===1) al.push(f);
+    return {key:a.id, label:a.nom, al:[...new Set(al)]}; });
+}
+function routes(reg){
+  const out=[];
+  for(const z of ZONES){ if(reg!=='Tout' && z.region!==reg) continue;
+    // Les grands crus restent à part, sauf dans les zones qui n'ont presque qu'eux (Alsace, Champagne)
+    const za=APPS.filter(a=>a.zone===z.id), base=za.filter(a=>a.rang!=='gc').length>=4 ? za.filter(a=>a.rang!=='gc') : za;
+    const vus=new Set(), list=base.filter(a=>{ const k=a.cids.join(); if(vus.has(k)) return false; vus.add(k); return true; });
+    if(list.length<4) continue;
+    const lat=a=>d3.geoCentroid(appGeom(a))[1]; list.sort((a,b)=>lat(b)-lat(a)); out.push({z, list, base}); }
+  return out;
+}
+function itineraires(reg, n){
+  let rs=routes(reg); if(!rs.length) rs=routes('Tout');
+  return shuffle(rs).slice(0,n).map(r=>{ const L=Math.min(5, r.list.length), s0=Math.floor(Math.random()*(r.list.length-L+1)); return {k:'iti', z:r.z, stops:r.list.slice(s0, s0+L), base:r.base}; });
+}
+function askIti(q){
+  const z=q.z, stops=q.stops, pool=appPool(q.base); let i=0, res=[], done=false; // les suggestions s'en tiennent aux appellations du parcours
+  $('q').innerHTML=`<div class="eyebrow qk">Itinéraire · ${esc(z.nom)}</div><h2>Du nord au sud, nomme les appellations traversées</h2>
+  <p class="muted" style="font-size:14px;margin:6px 0 0">L\u2019étape en noir est celle à nommer.</p><div class="map" id="qMap"></div><div class="stem"><ol class="qlog" id="itiLog"></ol></div><div id="itiIn"></div>`;
+  drawGeo($('qMap'), {apps:APPS.filter(a=>a.zone===z.id), cls:()=>'q', zoom:true, pad:12});
+  const paint=()=>{ const el=$('qMap'); el.querySelectorAll('.c').forEach(p=>p.classList.remove('cur','ok','ko'));
+    stops.forEach((a,k)=>{ const cl=k<i?(res[k]?'ok':'ko'):(k===i&&!done?'cur':''); if(cl) for(const c of a.cids){ const p=el.querySelector(`[data-c="${c}"]`); if(p) p.classList.add(cl); } });
+    $('itiLog').innerHTML=stops.map((a,k)=>`<li><span>Étape ${k+1}</span><b class="${k<i?(res[k]?'a3':'a0'):''}">${k<i?esc(a.nom):(k===i&&!done?'?':'\u2026')}</b></li>`).join(''); };
+  const input=()=>{
+    if(done){ $('itiIn').innerHTML=''; return; }
+    $('itiIn').innerHTML=`<div class="field" style="margin-top:14px"><label for="ans" class="ans-t" style="margin-bottom:10px">Étape ${i+1} : quelle appellation ?</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom de l\u2019appellation"><div class="sugg" id="sugg"></div></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn ghost small" id="pass">Je ne sais pas</button><button class="btn small" id="go">Valider</button></div>`;
+    const inp=$('ans');
+    inp.oninput=()=>{ $('sugg').innerHTML=suggest(inp.value, pool).map(e=>`<button class="chip" data-s="${esc(e.label)}">${esc(e.label)}</button>`).join(''); };
+    $('sugg').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b){ inp.value=b.dataset.s; submit(); } };
+    inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
+    $('go').onclick=submit; $('pass').onclick=()=>answer(false); };
+  const submit=()=>{ const r=judge($('ans').value, pool, stops[i].id); if(r.empty) return; answer(r.ok); };
+  const answer=ok=>{ const a=stops[i]; res.push(ok); credit('a:'+a.id, ok); meet('a', a.id); if(ok) G.score+=10; else toast(`C\u2019était ${a.nom}`);
+    i++; if(i>=stops.length) done=true; paint(); input();
+    if(done){ const n=res.filter(Boolean).length; verdict($('q'), n>=Math.ceil(stops.length/2), `${n} étape${n>1?'s':''} sur ${stops.length}`, esc(stops.map(a=>a.nom).join(' → ')), ()=>ficheApp(stops[0]), false); } };
+  paint(); input();
+}
+
+/* --- Relier, l'intrus, la chaîne : questions tirées des liens entre appellations, cépages, zones et régions --- */
+const pick1 = L => L[Math.floor(Math.random()*L.length)];
+function genRelier(as){
+  for(let t=0;t<30;t++){ const P=[];
+    for(const a of shuffle(as)){ const k=a.ceps[0]; if(P.some(p=>p.ceps.includes(k) || a.ceps.includes(p.ceps[0]))) continue; P.push(a); if(P.length===4) return {k:'lien', t:'relier', apps:P}; } }
+  return null;
+}
+function genIntrus(as){
+  if(Math.random()<.5){ // par zone
+    const zs=ZONES.filter(z=>as.filter(a=>a.zone===z.id).length>=3); if(zs.length){
+      const z=pick1(zs), three=shuffle(as.filter(a=>a.zone===z.id)).slice(0,3);
+      const near=as.filter(a=>a.zone!==z.id && a.region===z.region), far=as.filter(a=>a.zone!==z.id);
+      if(far.length){ const x=pick1(near.length?near:far);
+        return {k:'lien', t:'intrus', opts:shuffle([...three, x]), x, why:`${three.map(a=>a.nom).join(', ')} : ${ZBY[z.id].nom}. ${x.nom} : ${ZBY[x.zone].nom} (${RBY[x.region].nom}).`}; } } }
+  // par cépage
+  const cs=CEPS.filter(c=>as.filter(a=>a.ceps.includes(c.id)).length>=3);
+  for(const c of shuffle(cs)){ const three=shuffle(as.filter(a=>a.ceps.includes(c.id))).slice(0,3);
+    const xs=as.filter(a=>!a.ceps.includes(c.id) && a.couleurs.some(k=>three[0].couleurs.includes(k))); if(!xs.length) continue; const x=pick1(xs);
+    return {k:'lien', t:'intrus', opts:shuffle([...three, x]), x, why:`${three.map(a=>a.nom).join(', ')} utilisent le ${lc(c.nom)} ; ${x.nom}, non.`}; }
+  return null;
+}
+function genChaine(as){
+  for(const a of shuffle(as)){ const c=CBY[a.ceps[0]], bs=APPS.filter(b=>b.region!==a.region && b.rang!=='gc' && b.ceps.includes(c.id)); if(!bs.length) continue;
+    const b=pick1(bs);
+    const cepKo=shuffle(CEPS.filter(x=>!a.ceps.includes(x.id) && x.couleur===c.couleur)).slice(0,3).map(x=>x.nom);
+    const appKo=shuffle(APPS.filter(x=>x.region!==a.region && x.rang!=='gc' && !x.ceps.includes(c.id))).slice(0,3).map(x=>x.nom);
+    const regKo=shuffle(REGIONS.filter(r=>r.id!==b.region)).slice(0,3).map(r=>r.nom);
+    return {k:'lien', t:'chaine', a, c, b, steps:[
+      {q:`Quel est le cépage principal de ${a.nom} ?`, ok:c.nom, ko:cepKo},
+      {q:`Dans une autre région, quelle appellation utilise aussi le ${lc(c.nom)} ?`, ok:b.nom, ko:appKo},
+      {q:`Dans quelle région se trouve ${b.nom} ?`, ok:RBY[b.region].nom, ko:regKo}]}; }
+  return null;
+}
+function liens(reg){
+  const as0=appsOf(reg).filter(a=>a.rang!=='gc'), as=as0.length>=8?as0:APPS.filter(a=>a.rang!=='gc');
+  const all=APPS.filter(a=>a.rang!=='gc'); // si la région ne suffit pas (un seul cépage dans le Beaujolais…), on cherche dans toute la France
+  return shuffle([genRelier, genRelier, genIntrus, genIntrus, genChaine, genChaine].map(g=>g(as)||g(all)).filter(Boolean));
+}
+function askLien(q){
+  if(q.t==='relier'){
+    const L=q.apps, R=shuffle(L.map(a=>a.ceps[0])); let sel=null, nerr=0; const errs=new Set(), done=new Set();
+    $('q').innerHTML=`<div class="eyebrow qk">Relier</div><div class="stem"><h2>Relie chaque appellation à son cépage principal</h2></div><div class="ans-t">Touche une appellation, puis son cépage</div>
+    <div class="pair"><div class="col" id="lnL">${L.map(a=>`<button class="opt" data-a="${a.id}">${esc(a.nom)}</button>`).join('')}</div><div class="col" id="lnR">${R.map(c=>`<button class="opt" data-c="${c}">${esc(CBY[c].nom)}</button>`).join('')}</div></div>`;
+    $('lnL').onclick=e=>{ const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; sel=b.dataset.a; $('lnL').querySelectorAll('.opt').forEach(o=>o.classList.toggle('on', o===b)); };
+    $('lnR').onclick=e=>{ const b=e.target.closest('[data-c]'); if(!b||b.disabled) return; if(!sel) return toast('Choisis d\u2019abord une appellation');
+      const la=$('lnL').querySelector(`[data-a="${sel}"]`);
+      if(ABY[sel].ceps[0]===b.dataset.c){ for(const o of [la,b]){ o.classList.remove('on'); o.classList.add('ok'); o.disabled=true; } done.add(sel); }
+      else { nerr++; errs.add(sel); b.classList.add('ko'); setTimeout(()=>b.classList.remove('ko'), 600); }
+      sel=null; $('lnL').querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));
+      if(done.size===L.length){ for(const a of L){ credit('a:'+a.id, !errs.has(a.id)); meet('a', a.id); } G.score+=Math.max(0, 20-5*nerr);
+        verdict($('q'), nerr<=1, nerr?`${nerr} erreur${nerr>1?'s':''}`:'Sans faute !', esc(L.map(a=>a.nom+' : '+lc(CBY[a.ceps[0]].nom)).join(' · ')), ()=>ficheApp(L[0]), false); } };
+    return;
+  }
+  if(q.t==='intrus'){
+    const names=q.opts.map(a=>a.nom);
+    $('q').innerHTML=`<div class="eyebrow qk">L\u2019intrus</div><div class="stem"><h2>Trouve l\u2019intrus</h2><p style="margin:8px 0 0;font-size:14px">Trois de ces appellations ont un point commun que la quatrième n\u2019a pas.</p></div>${optsHtml(names, 'data-i')}`;
+    $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+      const ok=q.opts[+b.dataset.i]===q.x; [...$('q').querySelectorAll('.opt')].forEach(o=>{ o.disabled=true; if(q.opts[+o.dataset.i]===q.x) o.classList.add('ok'); else if(o===b) o.classList.add('ko'); });
+      credit('a:'+q.x.id, ok); meet('a', q.x.id); if(ok) G.score+=10;
+      verdict($('q'), ok, ok?'Bien vu !':`L\u2019intrus était ${q.x.nom}.`, esc(q.why), ()=>ficheApp(q.x), false); };
+    return;
+  }
+  // La chaîne : appellation → cépage → appellation d'une autre région → région
+  let k=0; const res=[];
+  const chain=()=>{ const items=[q.a.nom, q.c.nom, q.b.nom, RBY[q.b.region].nom];
+    return `<div class="chain">${items.map((t,j)=>j===0?`<span class="chip">${esc(t)}</span>`:j<=res.length?`<span class="chip ${res[j-1]?'ok':'ko'}">${esc(t)}</span>`:'<span class="chip line">?</span>').join('<span class="muted">→</span>')}</div>`; };
+  const step=()=>{ const s=q.steps[k], opts=shuffle([s.ok, ...s.ko]);
+    $('q').innerHTML=`<div class="eyebrow qk">La chaîne · maillon ${k+1} sur 3</div><div class="stem">${chain()}<h2>${esc(s.q)}</h2></div>${optsHtml(opts, 'data-i')}`;
+    $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+      const ok=opts[+b.dataset.i]===s.ok; res.push(ok); if(ok) G.score+=5; else toast(`C\u2019était : ${s.ok}`);
+      k++; if(k<3) return step();
+      credit('c:'+q.c.id, res[0]); credit('a:'+q.b.id, res[1]); meet('c', q.c.id); meet('a', q.a.id); meet('a', q.b.id);
+      $('q').innerHTML=`<div class="eyebrow qk">La chaîne</div><div class="stem">${chain()}<h2>${esc(q.a.nom)} et ${esc(q.b.nom)} sont reliés par le ${esc(lc(q.c.nom))}</h2></div>`;
+      const n=res.filter(Boolean).length; verdict($('q'), n>=2, `${n} maillon${n>1?'s':''} sur 3`, esc(q.c.savez||''), ()=>ficheCep(q.c), false); };
+  };
+  step();
 }
 
 /* --- De la vigne au verre : remettre les étapes dans l'ordre --- */

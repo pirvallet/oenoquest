@@ -47,6 +47,14 @@ const regionales = lines('data/regionales.txt').map(l => {
   if (apps.find(a => a.id === id)) throw new Error('identifiant déjà pris : ' + id);
   return { id, nom, region, couleurs: couleurs.split(''), ceps: ceps.split(','), note: (note || '').trim() };
 });
+// Vrai ou idée reçue
+const mythes = JSON.parse(rd('data/mythes.json'));
+for (const m of mythes) {
+  if (typeof m.vrai !== 'boolean' || !m.t || !m.texte) throw new Error('mythe incomplet : ' + m.id);
+  if (m.app && !apps.find(a => a.id === m.app)) throw new Error('mythe : appellation ' + m.app);
+  if (m.cep && !CBY[m.cep]) throw new Error('mythe : cépage ' + m.cep);
+  if (m.reg && !regionales.find(a => a.id === m.reg)) throw new Error('mythe : appellation régionale ' + m.reg);
+}
 // Questions sur les crus et les classements
 const quiz = JSON.parse(rd('data/quiz.json'));
 for (const q of quiz) {
@@ -83,7 +91,7 @@ const topo = simplify(topojson.topology({ communes: { type: 'FeatureCollection',
 const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', features: france } }, 1e4), 0.5);
 
 for (const r of regions) delete r.deps;
-const DB = { regions, zones, cepages, fams, apps, regionales, quiz, vinif, degust, topo, ftopo };
+const DB = { regions, zones, cepages, fams, apps, regionales, quiz, mythes, vinif, degust, topo, ftopo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 
