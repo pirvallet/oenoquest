@@ -100,6 +100,11 @@ fs.mkdirSync(SHOTS, { recursive: true });
       for (const k of ['ac', 'tan', 'corps', 'sucre']) await p.click(`.seg[data-k="${k}"] button`);
       await p.click('#invGo'); return;
     }
+    if (await p.$('.solopt')) { await p.click('.solopt:not([disabled])'); return; }
+    if (await p.$('#etq')) { // étiquette mystère : on touche une mention à chaque question
+      for (let k = 0; k < 6 && (await p.$('#etP')); k++) { const ms = await p.$$('#etq .m'); await ms[k % ms.length].click(); const nx = await p.$('#etN'); if (nx) await nx.click(); }
+      return;
+    }
     const o = await p.$('.opt:not([disabled])'); if (o) await o.click();
   };
   await play('loc', ans, '10-loc');
@@ -112,6 +117,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await play('iti', ans, '46-iti');
   await play('lien', ans, '47-lien');
   await play('mythe', ans, '48-mythe');
+  await play('sol', ans, '49-sol');
+  await play('eti', ans, '49b-eti');
   await play('exp', ans, '50-exp');
   await page.click('#tabs [data-t="carnet"]');
   await shot('60-carnet');

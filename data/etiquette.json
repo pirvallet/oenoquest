@@ -1,0 +1,109 @@
+[
+ {
+  "id": "denom",
+  "nom": "L’appellation",
+  "obl": true,
+  "q": "Touche la mention qui garantit l’origine du vin et le respect d’un cahier des charges.",
+  "texte": "L’appellation est obligatoire. « Appellation … Contrôlée » peut aussi s’écrire « Appellation d’Origine Protégée » : elle garantit l’aire, les cépages, les rendements et la façon de faire."
+ },
+ {
+  "id": "alcool",
+  "nom": "Le degré d’alcool",
+  "obl": true,
+  "q": "Touche le titre alcoométrique.",
+  "texte": "Le degré d’alcool est obligatoire, en % du volume (« % vol. »)."
+ },
+ {
+  "id": "volume",
+  "nom": "Le volume",
+  "obl": true,
+  "q": "Touche le volume de la bouteille.",
+  "texte": "Le volume est obligatoire : 75 cl pour une bouteille, 62 cl pour le clavelin du vin jaune, 50 cl pour certains liquoreux."
+ },
+ {
+  "id": "embout",
+  "nom": "Le nom et l’adresse de l’embouteilleur",
+  "obl": true,
+  "q": "Touche la mention qui dit qui a mis le vin en bouteille, et où.",
+  "texte": "Le nom et la commune de l’embouteilleur sont obligatoires : c’est lui qui répond du vin."
+ },
+ {
+  "id": "provenance",
+  "nom": "La provenance",
+  "obl": true,
+  "q": "Touche le pays d’origine.",
+  "texte": "La provenance est obligatoire : « Produit de France », « Vin de France »…"
+ },
+ {
+  "id": "sulfites",
+  "nom": "Les allergènes",
+  "obl": true,
+  "q": "Touche la mention d’un allergène.",
+  "texte": "Les sulfites doivent être signalés dès 10 mg par litre : c’est le cas de presque tous les vins. Les autres allergènes (œuf, lait) aussi, s’ils ont servi au collage et restent dans le vin."
+ },
+ {
+  "id": "enceinte",
+  "nom": "Le pictogramme « femme enceinte »",
+  "obl": true,
+  "q": "Touche le message de santé publique.",
+  "texte": "En France, le pictogramme (ou la phrase équivalente) qui déconseille l’alcool aux femmes enceintes est obligatoire."
+ },
+ {
+  "id": "lot",
+  "nom": "Le numéro de lot",
+  "obl": true,
+  "q": "Touche la mention qui permet de retrouver le vin en cas de problème.",
+  "texte": "Le numéro de lot, précédé d’un « L », est obligatoire : il permet de retrouver une mise en bouteille précise."
+ },
+ {
+  "id": "dosage",
+  "nom": "La teneur en sucre",
+  "obl": true,
+  "q": "Touche la mention qui indique la teneur en sucre.",
+  "bulles": true,
+  "texte": "Pour un vin effervescent, la teneur en sucre est obligatoire : brut nature, extra brut, brut, extra dry, sec, demi-sec ou doux."
+ },
+ {
+  "id": "millesime",
+  "nom": "Le millésime",
+  "obl": false,
+  "q": "Touche l’année de la vendange.",
+  "texte": "Le millésime est facultatif. S’il figure, au moins 85 % des raisins doivent avoir été vendangés cette année-là."
+ },
+ {
+  "id": "cepage",
+  "nom": "Le cépage",
+  "obl": false,
+  "q": "Touche le nom du cépage.",
+  "texte": "Le cépage est facultatif. Si un seul est nommé, il doit représenter au moins 85 % du vin. Beaucoup d’appellations françaises ne l’indiquent pas."
+ },
+ {
+  "id": "domaine",
+  "nom": "« Mis en bouteille au domaine »",
+  "obl": false,
+  "q": "Touche la mention qui dit que le vin a été mis en bouteille là où le raisin a poussé.",
+  "texte": "Cette mention est facultative, mais encadrée : elle n’est permise que si le raisin a été récolté et vinifié sur l’exploitation, et le vin mis en bouteille sur place."
+ },
+ {
+  "id": "grandcru",
+  "nom": "« Grand cru »",
+  "obl": false,
+  "q": "Touche la mention qui indique un village classé.",
+  "bulles": true,
+  "texte": "En Champagne, « grand cru » désigne les 17 villages classés au sommet de l’échelle des crus. La mention est facultative."
+ },
+ {
+  "id": "vv",
+  "nom": "« Vieilles vignes »",
+  "obl": false,
+  "q": "Touche la mention qui parle de l’âge des vignes.",
+  "texte": "« Vieilles vignes » est facultatif et n’a pas de définition légale : chaque domaine fixe son propre seuil."
+ },
+ {
+  "id": "fut",
+  "nom": "« Élevé en fût de chêne »",
+  "obl": false,
+  "q": "Touche la mention qui parle de l’élevage.",
+  "texte": "L’élevage en fût est une mention facultative : elle renseigne sur le style du vin."
+ }
+]

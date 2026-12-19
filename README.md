@@ -2,7 +2,7 @@
 
 Apprendre le vin en jouant : un tour de France des vignobles, région par région. La carte se colore à mesure qu'on maîtrise les appellations, et un carnet de route se remplit de cépages et d'anecdotes.
 
-Version 0.10 : la carte de France et ses 13 régions viticoles, toutes jouables, avec les grands crus, les appellations régionales et les classements, quatre modes de jeu (Où est-ce ?, Qui suis-je ?, Dégustation à l'aveugle, De la vigne au verre) et l'Expédition du jour. Le jeu fonctionne sans Internet., et onze modes de jeu, dont Questions-réponses, Dégustation inversée, Itinéraire, Relier / l’intrus / la chaîne et Vrai ou idée reçue, et le cours « Comment naît un vin » (12 pages)
+Version 0.11 : la carte de France et ses 13 régions viticoles, toutes jouables, avec les grands crus, les appellations régionales et les classements, quatre modes de jeu (Où est-ce ?, Qui suis-je ?, Dégustation à l'aveugle, De la vigne au verre) et l'Expédition du jour. Le jeu fonctionne sans Internet., treize modes de jeu, dont Questions-réponses, Dégustation inversée, Itinéraire, Relier / l’intrus / la chaîne et Vrai ou idée reçue, Coupe de terrain et Étiquette mystère, et le cours « Comment naît un vin » (12 pages)
 
 ## Installer l'application (Android)
 

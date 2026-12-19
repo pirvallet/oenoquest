@@ -143,6 +143,27 @@ button.chip:disabled{opacity:.4}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px} .pair .col{display:flex;flex-direction:column;gap:8px}
 .pair .opt{padding:12px;font-size:14px;min-height:52px} .opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin-bottom:8px} .chain .chip.ok{background:#eaf4ee;color:var(--ok)} .chain .chip.ko{background:#fbeceb;color:var(--ko)}
+/* Coupe de terrain */
+.coupe{display:block;width:100%;border-radius:12px;overflow:hidden}
+.solopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.solopt{border:1px solid var(--line);border-radius:12px;padding:6px;text-align:left;background:var(--bg)}
+.solopt b{display:block;font-size:13.5px;font-weight:600;padding:6px 4px 2px;line-height:1.3}
+.solopt.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset} .solopt.ko{border-color:var(--ko);box-shadow:0 0 0 2px var(--ko) inset}
+.solopt.ok b{color:var(--ok)} .solopt.ko b{color:var(--ko)}
+/* Étiquette mystère */
+.etq{margin:14px auto 0;max-width:330px;background:#fbf7ee;border:1px solid #e3d8c3;border-radius:6px;padding:20px 18px 14px;text-align:center;font-family:Fraunces,serif;color:#2b2520;box-shadow:0 6px 18px rgba(60,40,20,.08)}
+.etq .m{display:block;border-radius:6px;padding:3px 6px;margin:2px 0;cursor:pointer;border:1.5px dashed transparent;transition:background .15s}
+.etq .m:hover{background:#f1e8d6}
+.etq .m.ok{border-color:var(--ok);background:#e6f2ea} .etq .m.ko{border-color:var(--ko);background:#fbe6e4} .etq .m.ans{border-color:var(--ok)}
+.etq .nom{font-size:23px;font-weight:600;line-height:1.15;margin:4px 0 8px;letter-spacing:.01em}
+.etq .den{font-size:19px;font-style:italic;line-height:1.2} .etq .den small{display:block;font-style:normal;font-family:Inter,sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.etq .yr{font-size:15px;letter-spacing:.2em} .etq .sm{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.04em}
+.etq .bot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 4px;margin-top:10px;padding-top:8px;border-top:1px solid #e3d8c3}
+.etq .bot .m{display:inline-block;font-family:Inter,sans-serif;font-size:10.5px}
+.etq .fict{font-family:Inter,sans-serif;font-size:9px;color:#a39a8c;margin-top:8px;letter-spacing:.06em}
+.etq-p{margin-top:14px}
+.legende{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.legende div{font-size:14px;line-height:1.45} .legende b{font-weight:600}
 /* Le cours */
 .schema{background:var(--tint);border-radius:16px;padding:18px 12px;margin-top:16px}
 .flow{display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -318,7 +339,9 @@ const REGIONS = DB.regions, ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps,
 const REGS = DB.regionales, QUIZ = DB.quiz; // appellations régionales (sans commune) et questions sur les crus et classements
 const RABY = Object.fromEntries(REGS.map(a=>[a.id,a]));
 const lc = t => t[0].toLowerCase()+t.slice(1); // « Melon de Bourgogne » → « melon de Bourgogne »
-const MYTHES = DB.mythes, COURS = DB.cours;
+const MYTHES = DB.mythes, COURS = DB.cours, SOLS = DB.sols, MENTIONS = DB.etiquette;
+const SOL_DE = {}; for(const so of SOLS) for(const a of so.apps) SOL_DE[a]=so;
+const MBY = Object.fromEntries(MENTIONS.map(m=>[m.id, m]));
 const FAMS = DB.fams, FBYI = Object.fromEntries(FAMS.map(x=>[x.id,x])); // familles d'arômes
 const RBY = Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
@@ -559,6 +582,8 @@ const ICON = {
   iti:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
   lien:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   mythe:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+  sol:'<path d="M3 9h18M3 14h18M3 19h18"/><path d="M8 9V4M8 4c-2 0-3 1-3 2.5M8 4c2 0 3 1 3 2.5M16 9V5"/><circle cx="7" cy="16.5" r=".6"/><circle cx="14" cy="16.5" r=".6"/>',
+  eti:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M9.5 11h5M8.5 15h7M10 18h4"/>',
   quiz:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/>',
 };
 const MODES = [
@@ -573,6 +598,8 @@ const MODES = [
   {id:'lien', t:'Relier, l\u2019intrus, la chaîne', d:'Les liens entre appellations, cépages et régions'},
   {id:'mythe', t:'Vrai ou idée reçue', d:'Démêle les faits des clichés sur le vin'},
   {id:'quiz', t:'Crus et classements', d:'Grands crus, classement de 1855, appellations régionales'},
+  {id:'sol', t:'Coupe de terrain', d:'Craie, granite, schiste, galets : quel sol sous quelle appellation ?'},
+  {id:'eti', t:'Étiquette mystère', d:'Lis une étiquette : ce que dit chaque mention, ce qui est obligatoire'},
 ];
 let jeuReg = S.opt.jeuReg || 'Tout';
 if(jeuReg!=='Tout' && !RBY[jeuReg]) jeuReg=(REGIONS.find(r=>r.nom===jeuReg)||{id:'Tout'}).id; // ancien format : le nom
@@ -625,6 +652,7 @@ function ficheApp(a, also=[]){
   <div class="section-t">Commune${a.cids.length>1?'s':''}</div>
   <p style="margin:0;font-size:14px">${a.cids.map(c=>esc(CF[c].properties.nom)).join(', ')}</p>
   ${z.sol?`<div class="section-t">Sols</div><p style="margin:0;font-size:14px;line-height:1.5">${esc(z.sol)}</p>`:''}
+  ${SOL_DE[a.id]?`<div style="margin-top:10px">${coupe(SOL_DE[a.id], 320, 110)}</div><p style="margin:6px 0 0;font-size:13px" class="muted"><b style="color:var(--ink)">${esc(SOL_DE[a.id].nom)}</b> · ${esc(SOL_DE[a.id].effet)}</p>`:''}
   ${a.note?`<div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(a.note)}</p></div>`:''}
   ${coursChips(COURS.filter(p=>(p.apps||[]).includes(a.id)))}
   ${also.length?`<div class="section-t">Sur la même commune</div><div class="chips">${also.map(b=>`<button class="chip" data-fa="${b.id}">${esc(b.nom)}</button>`).join('')}</div>`:''}`);
@@ -728,7 +756,7 @@ $('cours').addEventListener('touchend', e=>{ if(tx===null) return; const dx=e.ch
 
 /* =================== PARTIE =================== */
 let G=null, timer=null;
-const TOTALS={loc:10, qui:5, deg:6, qr:3, inv:3, iti:2, lien:6, mythe:8, vin:1, quiz:8, exp:8};
+const TOTALS={loc:10, qui:5, deg:6, qr:3, inv:3, iti:2, lien:6, mythe:8, vin:1, quiz:8, sol:6, eti:3, exp:8};
 function plan(mode, reg){
   const as=appsOf(reg), cs=CEPS.filter(c=>reg==='Tout'||cepRegions(c).includes(reg)), ds=DEG.filter(d=>reg==='Tout'||ABY[d.app].region===reg);
   // « Proche de ce que tu connais » : une zone où tu as déjà situé une appellation, un cépage déjà rencontré
@@ -739,6 +767,10 @@ function plan(mode, reg){
   const triv=n=>{ const all=['rouge','blanc'].flatMap(t=>VINIF[t].etapes.map((e,i)=>({t,i,e}))); return pickW(all, x=>'s:'+x.t+':'+x.i, n).map(x=>({k:'triv', ...x})); };
   const qz=n=>pickW(QUIZ.filter(x=>reg==='Tout'||x.region===reg||x.region==='france'), x=>'q:'+x.id, n).map(x=>({k:'quiz', x}));
   const myth=n=>pickW(MYTHES, x=>'m:'+x.id, n).map(x=>({k:'mythe', x}));
+  const sol=n=>{ const L=APPS.filter(a=>SOL_DE[a.id] && (reg==='Tout'||a.region===reg)), pool=L.length>=3?L:APPS.filter(a=>SOL_DE[a.id]);
+    return pickW(pool, a=>'o:'+a.id, n, a=>seen('a:'+a.id)).map((a,i)=>({k:'sol', a, v:i%2?'app':'sol'})); };
+  if(mode==='sol') return sol(TOTALS.sol);
+  if(mode==='eti'){ const L=APPS.filter(a=>reg==='Tout'||a.region===reg); return pickW(L.length?L:APPS, a=>'a:'+a.id, TOTALS.eti, a=>seen('a:'+a.id)).map(a=>({k:'eti', a})); }
   if(mode==='quiz') return qz(TOTALS.quiz);
   if(mode==='mythe') return myth(TOTALS.mythe);
   if(mode==='iti') return itineraires(reg, TOTALS.iti);
@@ -749,7 +781,7 @@ function plan(mode, reg){
   if(mode==='qui') return qui(TOTALS.qui);
   if(mode==='deg') return deg(TOTALS.deg);
   if(mode==='vin') return [{k:'vin', t: score('v:rouge')<=score('v:blanc') ? 'rouge' : 'blanc'}];
-  return shuffle([...loc(2), ...qui(2), ...deg(1), ...triv(1), ...qz(1), ...myth(1)]);
+  return shuffle([...loc(1), ...sol(1), ...qui(2), ...deg(1), ...triv(1), ...qz(1), ...myth(1)]);
 }
 function start(mode, reg){
   reg = reg || 'Tout';
@@ -762,7 +794,7 @@ function next(){
   if(G.i>=G.qs.length) return finish();
   const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
   window.scrollTo(0,0);
-  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, iti:askIti, lien:askLien, mythe:askMythe, vin:askVin})[q.k](q);
+  ({loc:askLoc, qui:askQui, deg:askDeg, triv:askTriv, quiz:askQuiz, qr:askQR, inv:askInv, iti:askIti, lien:askLien, mythe:askMythe, vin:askVin, sol:askSol, eti:askEti})[q.k](q);
 }
 function meet(type, id){ const k=type+':'+id; if(!G.seen.find(x=>x.k===k)) G.seen.push({k, type, id}); const a=anecdotes().find(x=>x.k===k); if(a && !S.anec[k]){ S.anec[k]=1; G.newAnec.push(a); } }
 // Affiche le verdict sous la question. auto : passe tout seul à la suite (sauf si une fiche est ouverte)
@@ -947,6 +979,111 @@ function askInv(q){
 }
 
 const ficheLien = x => x.app ? ()=>ficheApp(ABY[x.app]) : x.cep ? ()=>ficheCep(CBY[x.cep]) : x.reg ? ()=>ficheReg(RABY[x.reg]) : null;
+
+/* --- Coupe de terrain --- */
+// Une coupe dessinée : des ceps, une fine couche de terre, puis la roche avec son motif (tirage déterministe, la même coupe à chaque fois)
+function coupe(so, w=320, h=120){
+  let seed=[...so.id].reduce((x,c)=>x*31+c.charCodeAt(0),7)>>>0; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+  const top=26, soil=top+9, P={
+    craie:{bg:'#f4f1ea'}, kimm:{bg:'#d3cec2'}, calcaire:{bg:'#e7dbbd'}, lias:{bg:'#aab2bb'}, eboulis:{bg:'#ece5d3'},
+    tuffeau:{bg:'#efe0ad'}, granite:{bg:'#e9cbbf'}, schiste:{bg:'#55545b'}, graves:{bg:'#e9d9b2'}, moraines:{bg:'#b9a68a'} }[so.motif];
+  let g='';
+  const n=(a,b)=>a+rnd()*(b-a);
+  if(so.motif==='craie') for(let i=0;i<70;i++) g+=`<circle cx="${n(0,w).toFixed(1)}" cy="${n(soil+4,h).toFixed(1)}" r="${n(.6,1.4).toFixed(1)}" fill="#cfc8ba"/>`;
+  if(so.motif==='kimm'){ for(let y=soil+12;y<h;y+=14) g+=`<path d="M0 ${y} H${w}" stroke="#bdb6a8" stroke-width="5" opacity=".6"/>`; for(let i=0;i<28;i++){ const x=n(4,w-4), y=n(soil+6,h-4); g+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} q3 -5 6 0 q-3 2 -6 0z" fill="#8f897d"/>`; } }
+  if(so.motif==='calcaire'||so.motif==='tuffeau') for(let y=soil+2,r=0;y<h;y+=16,r++) for(let x=-(r%2)*22;x<w;x+=44) g+=`<rect x="${x+1}" y="${y}" width="42" height="14" rx="2" fill="none" stroke="${so.motif==='tuffeau'?'#d8c48a':'#c9b993'}" stroke-width="1.2"/>`;
+  if(so.motif==='lias') for(let y=soil+8;y<h+6;y+=11) g+=`<path d="M0 ${y} q${w/8} -5 ${w/4} 0 t${w/4} 0 t${w/4} 0 t${w/4} 0" fill="none" stroke="${rnd()>.5?'#8d97a3':'#c5ccd3'}" stroke-width="3"/>`;
+  if(so.motif==='eboulis') for(let i=0;i<34;i++){ const x=n(0,w), y=n(soil+4,h), r=n(4,10); g+=`<path d="M${x} ${y} l${r} ${-r*.4} l${r*.5} ${r} l${-r*.9} ${r*.5}z" fill="#cfc6b0" stroke="#b5ab94"/>`; }
+  if(so.motif==='granite') for(let i=0;i<110;i++) g+=`<rect x="${n(0,w).toFixed(1)}" y="${n(soil+3,h).toFixed(1)}" width="2.4" height="2.4" transform="rotate(${n(0,90).toFixed(0)})" transform-origin="center" fill="${['#6d5a55','#fff','#c08d80'][i%3]}"/>`;
+  if(so.motif==='schiste') for(let x=-h;x<w;x+=9) g+=`<path d="M${x} ${h} L${x+h*.7} ${soil}" stroke="#77767e" stroke-width="2"/>`;
+  if(so.motif==='graves'||so.motif==='moraines') for(let i=0;i<(so.motif==='graves'?48:40);i++){ const x=n(0,w), y=n(soil+5,h), rx=n(3,9);
+    g+= so.motif==='graves' ? `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*.65).toFixed(1)}" fill="${['#a9a29a','#c7bfb3','#8d8378'][i%3]}" stroke="#7d746b" stroke-width=".6"/>`
+      : `<path d="M${x} ${y} l${rx} ${-rx*.3} l${rx*.3} ${rx*.8} l${-rx} ${rx*.4}z" fill="${['#8a7d6b','#d7cfc0','#6f6457'][i%3]}"/>`; }
+  // Les ceps et leurs racines
+  let v=''; for(let x=w/8;x<w;x+=w/4){ v+=`<path d="M${x} ${top} v-14 M${x} ${top-10} l-8 -4 M${x} ${top-12} l7 -5" stroke="#6b4a32" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="${x-9}" cy="${top-15}" r="4.5" fill="#6f8f4e"/><circle cx="${x+8}" cy="${top-18}" r="4.5" fill="#7c9b58"/><path d="M${x} ${top} q-3 ${(h-top)*.35} -9 ${(h-top)*.7} M${x} ${top} q4 ${(h-top)*.4} 6 ${(h-top)*.8}" stroke="#7a5a40" stroke-width="1.1" fill="none" opacity=".75"/>`; }
+  return `<svg class="coupe" viewBox="0 0 ${w} ${h}" role="img" aria-label="Coupe du sol"><rect width="${w}" height="${h}" fill="#f7f4ee"/><rect y="${soil}" width="${w}" height="${h-soil}" fill="${P.bg}"/>${g}<path d="M0 ${top} H${w} V${soil} q-${w/4} 4 -${w/2} 0 t-${w/2} 0z" fill="#8a6a4c"/>${v}</svg>`;
+}
+// Trois pièges : au plus un de la même famille de roches, pour que la question reste juste et lisible
+function solPieges(so){
+  const same=shuffle(SOLS.filter(x=>x!==so && x.fam===so.fam)), other=shuffle(SOLS.filter(x=>x.fam!==so.fam));
+  return shuffle([...same.slice(0,1), ...other].slice(0,3));
+}
+function askSol(q){
+  const a=q.a, so=SOL_DE[a.id];
+  const fin=(ok, b)=>{ credit('o:'+a.id, ok); meet('a', a.id); if(ok) G.score+=10;
+    verdict($('q'), ok, ok?'Bien vu !':`C’était : ${so.nom}`, `<b>${esc(so.nom)}</b> sous ${esc(a.nom)}. ${esc(so.effet)}`, ()=>ficheApp(a), false); };
+  if(q.v==='app'){ // une appellation : quel sol ?
+    const choix=shuffle([so, ...solPieges(so)]);
+    $('q').innerHTML=`<div class="eyebrow qk">Coupe de terrain · ${esc(RBY[a.region].nom)}</div><div class="stem"><h2>Sur quel sol poussent les vignes de ${esc(a.nom)} ?</h2></div>
+      <div class="ans-t">Ta réponse</div><div class="solopts">${choix.map((x,i)=>`<button class="solopt" data-i="${i}">${coupe(x, 200, 84)}<b>${'ABCD'[i]}. ${esc(x.nom)}</b></button>`).join('')}</div>`;
+    $('q').querySelector('.solopts').onclick=ev=>{ const b=ev.target.closest('.solopt'); if(!b||b.disabled) return;
+      const ok=choix[+b.dataset.i]===so; $('q').querySelectorAll('.solopt').forEach(o=>{ o.disabled=true; if(choix[+o.dataset.i]===so) o.classList.add('ok'); else if(o===b) o.classList.add('ko'); }); fin(ok); };
+  } else { // un sol : quelle appellation ?
+    const autres=APPS.filter(x=>SOL_DE[x.id] && SOL_DE[x.id].fam!==so.fam), pieges=[];
+    for(const x of shuffle(autres)) if(pieges.length<3 && !pieges.some(p=>SOL_DE[p.id]===SOL_DE[x.id])) pieges.push(x);
+    const choix=shuffle([a, ...pieges]);
+    $('q').innerHTML=`<div class="eyebrow qk">Coupe de terrain</div><div class="stem">${coupe(so, 320, 120)}<h2 style="margin-top:12px">Quelle appellation pousse sur ce sol ?</h2><p style="margin:6px 0 0;font-size:14px;line-height:1.5">${esc(so.texte)}</p></div>${optsHtml(choix.map(x=>x.nom), 'data-i')}`;
+    $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
+      const ok=choix[+b.dataset.i]===a; $('q').querySelectorAll('.opt').forEach(o=>{ o.disabled=true; if(choix[+o.dataset.i]===a) o.classList.add('ok'); else if(o===b) o.classList.add('ko'); }); fin(ok); };
+  }
+}
+
+/* --- Étiquette mystère : des étiquettes fictives, construites à partir de l'appellation --- */
+const DOMAINES=['de la Combe aux Grives','des Sept Tilleuls','du Puits aux Fées','de l\u2019Orme Penché','des Hauts Vergers','Marchal-Ardouin','Vernay-Lacombe','du Clos des Lunes','de la Pierre Grise','Berthier Père et Fils','des Quatre Bornes','du Vieux Pressoir'];
+const CHATEAUX=['Haut-Vignal','la Croix Daurade','Peyrelongue','les Trois Ormeaux','Bel-Estey','Lamothe-Gravelle'];
+const LIQUOREUX=['sauternes','barsac','monbazillac','layon','quartschaume','jurancon'], VDN=['banyuls','maury','rivesaltes','muscatfrontignan','muscatcapcorse'];
+function etiquette(a){
+  const chateau=a.region==='bordeaux', bulles=(a.region==='champagne' && !['coteauxchampenois','rosericeys'].includes(a.id)) || a.id==='cremantlimoux';
+  const nomBase=a.nom.replace(/\s*\(.*\)/,''), nom=chateau?'Château '+pick1(CHATEAUX):'Domaine '+pick1(DOMAINES);
+  const dep=a.cids[0].split(':')[0], commune=CF[a.cids[0]].properties.nom, coul=a.couleurs[0];
+  let den, sous='';
+  if(a.region==='champagne' && bulles){ den='Champagne'; sous='Appellation d\u2019origine protégée'; }
+  else if(a.region==='alsace'){ den='Alsace grand cru '+nomBase; sous='Appellation Alsace Grand Cru Contrôlée'; }
+  else { den=nomBase; sous=`Appellation ${nomBase}${a.rang==='gc'?' Grand Cru':''} Contrôlée`; }
+  const deg=a.id==='chateauchalon'?'14':VDN.includes(a.id)?'16':LIQUOREUX.includes(a.id)?'13,5':bulles?'12':coul==='r'?pick1(['13','13,5','14']):pick1(['12,5','13']);
+  const vol=a.id==='chateauchalon'?'62 cl':LIQUOREUX.includes(a.id)&&Math.random()<.4?'50 cl':'75 cl';
+  const L=[]; // [id mention, html]
+  if(!bulles || Math.random()<.3) L.push(['millesime', `<span class="yr">${a.id==='chateauchalon' ? 2010+Math.floor(Math.random()*10) : 2014+Math.floor(Math.random()*9)}</span>`]);
+  L.push(['_nom', `<div class="nom">${esc(nom)}</div>`]);
+  if(bulles && a.rang==='gc') L.push(['grandcru', `<span class="sm" style="letter-spacing:.18em">GRAND CRU · ${esc(nomBase.toUpperCase())}</span>`]);
+  L.push(['denom', `<div class="den">${esc(den)}<small>${esc(sous)}</small></div>`]);
+  if(a.ceps.length===1 || ['alsace','savoie'].includes(a.region)) L.push(['cepage', `<span class="sm" style="font-size:13px">${esc(CBY[a.ceps[0]].nom)}</span>`]);
+  if(bulles) L.push(['dosage', '<span class="sm" style="letter-spacing:.2em">BRUT</span>']);
+  else { const x=Math.random(); if(x<.35) L.push(['vv','<span class="sm" style="font-style:italic;font-family:Fraunces,serif;font-size:13px">Vieilles vignes</span>']); else if(x<.7 && coul!=='o') L.push(['fut','<span class="sm">Élevé en fût de chêne</span>']); }
+  if(!L.some(([k])=>k!=='_nom' && MBY[k] && !MBY[k].obl) || Math.random()<.7) L.push(['domaine', `<span class="sm">Mis en bouteille ${chateau?'au château':'au domaine'}</span>`]);
+  const bot=[['embout', `${esc(nom)}, viticulteur à ${esc(commune)} (${dep})`], ['provenance','Produit de France'], ['alcool', deg+' % vol.'], ['volume', vol], ['sulfites','Contient des sulfites'],
+    ['enceinte','<svg width="22" height="22" viewBox="0 0 24 24" aria-label="Pictogramme femme enceinte" style="vertical-align:middle"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="6.6" r="1.6" fill="currentColor"/><path d="M10 9h2.4c1.8.6 2.6 2.4 1.6 3.8l-1 .6V18h-3v-5z" fill="currentColor"/><path d="M5 19L19 5" stroke="currentColor" stroke-width="1.6"/></svg>'],
+    ['lot', `L${String(Math.floor(Math.random()*90+10))}-${String(Math.floor(Math.random()*900+100))}`]];
+  const html=`<div class="etq" id="etq">${L.map(([k,h])=>k==='_nom'?h:`<span class="m" data-m="${k}">${h}</span>`).join('')}<div class="bot">${bot.map(([k,h])=>`<span class="m" data-m="${k}">${h}</span>`).join('')}</div><div class="fict">Étiquette fictive</div></div>`;
+  return {html, ids:[...L.map(([k])=>k).filter(k=>k!=='_nom'), ...bot.map(([k])=>k)]};
+}
+function askEti(q){
+  const a=q.a, e=etiquette(a), present=e.ids.map(k=>MBY[k]);
+  // Trois mentions à trouver (les moins bien connues d'abord), puis une mention facultative au choix
+  const steps=[...pickW(present, m=>'e:'+m.id, 3).map(m=>({m, t:m.q})), {fac:true, t:'Touche une mention facultative : une seule suffit.'}];
+  let j=0, bons=0, attente=false;
+  $('q').innerHTML=`<div class="eyebrow qk">Étiquette mystère</div><h2>Lis cette étiquette</h2>${e.html}<div class="stem etq-p" id="etP"></div><div id="etFb"></div>`;
+  const prompt=()=>{ $('etP').innerHTML=`<div class="ans-t" style="margin:0 0 6px">Question ${j+1} sur ${steps.length}</div><h2 style="font-size:19px">${esc(steps[j].t)}</h2>`; };
+  prompt(); meet('a', a.id);
+  $('etq').onclick=ev=>{ const z=ev.target.closest('.m'); if(!z||attente) return;
+    const st=steps[j], m=MBY[z.dataset.m], ok=st.fac ? !m.obl : m===st.m;
+    $('etq').querySelectorAll('.m').forEach(x=>x.classList.remove('ok','ko','ans'));
+    z.classList.add(ok?'ok':'ko'); if(!ok && !st.fac) $('etq').querySelector(`[data-m="${st.m.id}"]`).classList.add('ans');
+    credit(st.fac?'e:facultatif':'e:'+st.m.id, ok); if(ok){ bons++; G.score+=10; }
+    const cible=st.fac?m:st.m, txt=ok?esc(cible.texte):st.fac?`Celle-ci n’est pas facultative. ${esc(m.texte)}`:`Tu as touché : ${esc(m.nom.toLowerCase())}. La bonne mention, en vert : ${esc(st.m.texte)}`;
+    attente=true; j++;
+    if(j<steps.length){
+      $('etFb').innerHTML=`<div class="fb"><div class="v ${ok?'ok':'ko'}">${ok?'Exact !':'Pas tout à fait'}</div><p>${txt}</p><div class="acts"><button class="btn small" id="etN">Question suivante</button></div></div>`;
+      $('etFb').scrollIntoView({behavior:'smooth', block:'nearest'});
+      $('etN').onclick=()=>{ attente=false; $('etFb').innerHTML=''; $('etq').querySelectorAll('.m').forEach(x=>x.classList.remove('ok','ko','ans')); prompt(); window.scrollTo({top:0, behavior:'smooth'}); };
+    } else {
+      $('etP').remove(); $('etFb').innerHTML='';
+      const uniq=present.filter((m,i,L)=>L.indexOf(m)===i), lst=o=>uniq.filter(m=>m.obl===o).map(m=>lc(m.nom)).join(', ');
+      const leg=`<div><b>Obligatoires sur cette étiquette :</b> ${esc(lst(true))}.</div><div><b>Facultatives :</b> ${esc(lst(false))}.</div>`;
+      verdict($('q'), bons>=3, `${bons} bonne${bons>1?'s':''} réponse${bons>1?'s':''} sur ${steps.length}`, `<span style="display:block;margin-bottom:6px">${txt}</span><span class="legende" style="display:flex">${leg}</span>`, ()=>ficheApp(a), false);
+    }
+  };
+}
 
 /* --- Vrai ou idée reçue --- */
 function askMythe(q){

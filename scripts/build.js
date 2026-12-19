@@ -78,6 +78,15 @@ for (const p of cours) {
   if (p.vin && !vinif[p.vin]) throw new Error('cours : exercice ' + p.vin);
 }
 
+// Coupe de terrain : chaque sol, ses appellations (une appellation n'a qu'un sol, pour éviter les questions à double réponse)
+const sols = JSON.parse(rd('data/sols.json')), solDe = {};
+for (const so of sols) {
+  if (!so.nom || !so.texte || !so.effet || !so.motif || !so.fam) throw new Error('sol incomplet : ' + so.id);
+  for (const a of so.apps) { if (!apps.find(x => x.id === a)) throw new Error('sol ' + so.id + ' : appellation ' + a); if (solDe[a]) throw new Error(a + ' a deux sols'); solDe[a] = so.id; }
+}
+// Étiquette mystère : les mentions d'une étiquette
+const etiquette = JSON.parse(rd('data/etiquette.json'));
+for (const m of etiquette) if (!m.nom || !m.q || !m.texte || typeof m.obl !== 'boolean') throw new Error('mention incomplète : ' + m.id);
 // --- Contours : communes viticoles (france-geojson, d'après l'IGN) et départements ---
 // data/raw/communes-<code>-<nom>.geojson et dep-<code>-<nom>.geojson ; on ne lit que les départements utiles
 const FILES = {}; for (const f of fs.readdirSync(path.join(ROOT, 'data/raw'))) { const m = f.match(/^dep-(\w+?)-(.+)\.geojson$/); if (m) FILES[m[1]] = m[1] + '-' + m[2]; }
@@ -101,7 +110,7 @@ const topo = simplify(topojson.topology({ communes: { type: 'FeatureCollection',
 const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', features: france } }, 1e4), 0.5);
 
 for (const r of regions) delete r.deps;
-const DB = { regions, zones, cepages, fams, apps, regionales, quiz, mythes, cours, vinif, degust, topo, ftopo };
+const DB = { regions, zones, cepages, fams, apps, regionales, quiz, mythes, cours, sols, etiquette, vinif, degust, topo, ftopo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 

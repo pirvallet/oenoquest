@@ -1,0 +1,148 @@
+[
+ {
+  "id": "craie",
+  "nom": "Craie",
+  "fam": "calcaire",
+  "motif": "craie",
+  "texte": "Une roche calcaire blanche et tendre, faite de minuscules squelettes d’algues marines, à peine couverte de terre.",
+  "effet": "Elle retient l’eau comme une éponge et la rend à la vigne en été ; on lui associe la finesse et la vivacité des champagnes. Les caves y sont creusées : les crayères.",
+  "apps": [
+   "mesnil",
+   "avize",
+   "cramant",
+   "oger",
+   "verzenay"
+  ]
+ },
+ {
+  "id": "kimm",
+  "nom": "Marnes du Kimméridgien",
+  "fam": "calcaire",
+  "motif": "kimm",
+  "texte": "Des marnes grises et des calcaires pleins de petites huîtres fossiles (Exogyra virgula), déposés au fond d’une mer il y a environ 150 millions d’années.",
+  "effet": "On leur associe la tension et les notes salines des chablis. On les retrouve dans l’Aube (Côte des Bar) et à Sancerre, où on les appelle « terres blanches ».",
+  "apps": [
+   "chablis",
+   "chablisgc",
+   "champagnebar",
+   "rosericeys"
+  ]
+ },
+ {
+  "id": "cotedor",
+  "nom": "Calcaires et marnes de la Côte-d’Or",
+  "fam": "calcaire",
+  "motif": "calcaire",
+  "texte": "Un coteau étroit, le long d’une faille : des bancs de calcaire du Jurassique moyen, plus ou moins mêlés de marnes.",
+  "effet": "Les calcaires portent les grands pinots noirs de la Côte de Nuits ; les marnes, plus présentes en Côte de Beaune, conviennent bien aux grands chardonnays.",
+  "apps": [
+   "gevrey",
+   "morey",
+   "chambolle",
+   "vosne",
+   "pommard",
+   "volnay",
+   "meursault"
+  ]
+ },
+ {
+  "id": "lias",
+  "nom": "Marnes du Lias",
+  "fam": "calcaire",
+  "motif": "lias",
+  "texte": "Des marnes grises, bleues ou irisées, lourdes et froides, au pied des falaises calcaires du premier plateau du Jura.",
+  "effet": "Le savagnin s’y plaît : c’est sur elles que naissent les vins jaunes. Sur ces pentes, les glissements de terrain sont fréquents.",
+  "apps": [
+   "chateauchalon",
+   "arbois",
+   "etoile"
+  ]
+ },
+ {
+  "id": "eboulis",
+  "nom": "Éboulis calcaires",
+  "fam": "calcaire",
+  "motif": "eboulis",
+  "texte": "Des blocs et des cailloux calcaires tombés en 1248, quand un pan du mont Granier s’est effondré.",
+  "effet": "Ce sol caillouteux et drainant donne des vins de jacquère légers et vifs.",
+  "apps": [
+   "apremont",
+   "abymes"
+  ]
+ },
+ {
+  "id": "tuffeau",
+  "nom": "Tuffeau",
+  "fam": "calcaire",
+  "motif": "tuffeau",
+  "texte": "Une craie jaune et tendre, la pierre des châteaux de la Loire. On y a creusé des caves et des habitations troglodytes.",
+  "effet": "Poreux, il garde une réserve d’eau ; il porte le chenin de Vouvray et de Montlouis et le cabernet franc de Saumur.",
+  "apps": [
+   "vouvray",
+   "montlouis",
+   "saumur",
+   "saumurchampigny"
+  ]
+ },
+ {
+  "id": "granite",
+  "nom": "Granite",
+  "fam": "cristallin",
+  "motif": "granite",
+  "texte": "Une roche dure et acide, souvent décomposée en sable grossier : l’arène granitique.",
+  "effet": "Pauvre et drainant, il limite la vigueur de la vigne ; on lui associe le fruit et les notes florales des crus du Beaujolais, et la syrah de l’Hermitage.",
+  "apps": [
+   "fleurie",
+   "moulinavent",
+   "chiroubles",
+   "hermitage",
+   "condrieu",
+   "ajaccio"
+  ]
+ },
+ {
+  "id": "schiste",
+  "nom": "Schiste",
+  "fam": "cristallin",
+  "motif": "schiste",
+  "texte": "Une roche feuilletée, souvent sombre, qui se débite en plaques. On la cultive souvent en terrasses.",
+  "effet": "Il garde la chaleur et force les racines à descendre dans ses fissures ; les rendements y sont faibles.",
+  "apps": [
+   "banyuls",
+   "collioure",
+   "maury",
+   "faugeres",
+   "savennieres",
+   "coterotie"
+  ]
+ },
+ {
+  "id": "graves",
+  "nom": "Graves et galets roulés",
+  "fam": "alluvions",
+  "motif": "graves",
+  "texte": "Des galets et des graviers arrachés aux montagnes et roulés par les fleuves (la Garonne, le Rhône), mêlés de sable.",
+  "effet": "Ils drainent l’eau et rendent la nuit la chaleur du jour : le cabernet sauvignon, tardif, y mûrit dans le Médoc, et le grenache à Châteauneuf-du-Pape.",
+  "apps": [
+   "pauillac",
+   "margaux",
+   "saintjulien",
+   "saintestephe",
+   "pessac",
+   "chateauneuf"
+  ]
+ },
+ {
+  "id": "moraines",
+  "nom": "Moraines glaciaires",
+  "fam": "alluvions",
+  "motif": "moraines",
+  "texte": "Un mélange de cailloux, de graviers et d’argile abandonné par les glaciers quand ils ont reculé.",
+  "effet": "Au bord du Léman, adouci par le lac, il porte le chasselas de vins légers et frais.",
+  "apps": [
+   "crepy",
+   "marin",
+   "ripaille"
+  ]
+ }
+]
