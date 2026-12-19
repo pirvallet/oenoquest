@@ -178,5 +178,65 @@
   "nez": "Fraise, framboise, épices",
   "bouche": "Ample et vineuse pour un rosé, finale légèrement tannique",
   "pourquoi": "Un rosé coloré et charpenté, fait pour la table : c’est la signature de Tavel, la seule appellation du Rhône qui ne produit que du rosé."
+ },
+ {
+  "id": "bandol",
+  "vin": "Bandol",
+  "cepage": "mourvedre",
+  "app": "bandol",
+  "robe": "Grenat très sombre",
+  "nez": "Mûre, réglisse, garrigue, une note de cuir",
+  "bouche": "Tanins serrés et puissants, corps ample, longue finale",
+  "pourquoi": "Des tanins aussi fermes et ces notes de garrigue et de cuir signent le mourvèdre, majoritaire dans les rouges de Bandol."
+ },
+ {
+  "id": "provencerose",
+  "vin": "Côtes de Provence (rosé)",
+  "cepage": "cinsault",
+  "app": "cotesprovence",
+  "robe": "Rose très pâle, presque pelure d’oignon",
+  "nez": "Pêche blanche, agrumes, petits fruits rouges",
+  "bouche": "Sèche, légère et fraîche",
+  "pourquoi": "Une robe très pâle, un vin sec et léger : le style des rosés de Provence, où le cinsault apporte la fraîcheur."
+ },
+ {
+  "id": "patrimonio",
+  "vin": "Patrimonio",
+  "cepage": "nielluccio",
+  "app": "patrimonio",
+  "robe": "Rubis soutenu",
+  "nez": "Cerise, violette, notes de maquis",
+  "bouche": "Tanins fermes, acidité vive, belle structure",
+  "pourquoi": "Cerise, maquis et tanins fermes avec une acidité vive : le niellucciu, cousin corse du sangiovese, sur les calcaires de Patrimonio."
+ },
+ {
+  "id": "banyuls",
+  "vin": "Banyuls",
+  "cepage": "grenache",
+  "app": "banyuls",
+  "robe": "Rouge tuilé",
+  "nez": "Pruneau, cacao, figue sèche, café",
+  "bouche": "Douce, chaleureuse, riche en alcool",
+  "pourquoi": "Un vin doux et riche en alcool, aux notes de fruits secs et de cacao : un vin doux naturel de grenache, muté puis vieilli, comme à Banyuls."
+ },
+ {
+  "id": "picpoul",
+  "vin": "Picpoul de Pinet",
+  "cepage": "picpoul",
+  "app": "picpoul",
+  "robe": "Jaune très pâle, reflets verts",
+  "nez": "Citron, pomme verte, notes iodées",
+  "bouche": "Très vive, légère, finale saline",
+  "pourquoi": "Une acidité qui « pique », du citron et des notes iodées : le picpoul, près de l’étang de Thau."
+ },
+ {
+  "id": "frontignan",
+  "vin": "Muscat de Frontignan",
+  "cepage": "muscat",
+  "app": "muscatfrontignan",
+  "robe": "Or",
+  "nez": "Raisin frais, rose, abricot confit",
+  "bouche": "Douce, onctueuse, finale fraîche",
+  "pourquoi": "Un vin qui sent le raisin frais, doux et onctueux : un muscat à petits grains muté, un vin doux naturel."
  }
 ]

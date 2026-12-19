@@ -2,7 +2,7 @@
 
 Apprendre le vin en jouant : un tour de France des vignobles, région par région. La carte se colore à mesure qu'on maîtrise les appellations, et un carnet de route se remplit de cépages et d'anecdotes.
 
-Version 0.3 : la carte de France et ses 13 régions viticoles (Bourgogne, Savoie, Jura, Beaujolais et vallée du Rhône jouables, les autres arrivent), quatre modes de jeu (Où est-ce ?, Qui suis-je ?, Dégustation à l'aveugle, De la vigne au verre) et l'Expédition du jour. Le jeu fonctionne sans Internet.
+Version 0.4 : la carte de France et ses 13 régions viticoles (8 jouables : Bourgogne, Savoie, Jura, Beaujolais, vallée du Rhône, Provence, Corse, Languedoc-Roussillon ; les autres arrivent), quatre modes de jeu (Où est-ce ?, Qui suis-je ?, Dégustation à l'aveugle, De la vigne au verre) et l'Expédition du jour. Le jeu fonctionne sans Internet.
 
 ## Installer l'application (Android)
 

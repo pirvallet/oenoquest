@@ -90,3 +90,30 @@ cairanne|Cairanne|rsud|rb|grenache,syrah,mourvedre,clairette,roussanne|84:Cairan
 vinsobres|Vinsobres|rsud|r|grenache,syrah|26:Vinsobres|
 tavel|Tavel|rsud|o|grenache,cinsault,clairette|30:Tavel|La seule appellation de la vallée du Rhône à ne produire que du rosé : un rosé de table, coloré et puissant.
 lirac|Lirac|rsud|rbo|grenache,syrah,mourvedre,cinsault,clairette|30:Lirac;30:Roquemaure|
+bandol|Bandol|pvar|rbo|mourvedre,grenache,cinsault,clairette|83:Bandol;83:Castellet;83:Cadière-d'Azur;83:Beausset|Le mourvèdre doit représenter au moins la moitié des rouges, qui vieillissent au moins dix-huit mois en fût.
+cassis|Cassis|pvar|bro|marsanne,clairette|13:Cassis|L'une des premières AOC françaises, en 1936, connue pour ses blancs de marsanne et de clairette au-dessus des calanques.
+bellet|Bellet|pvar|rbo|vermentino|06:Nice|Un petit vignoble sur les collines de Nice, où le rolle (vermentino) donne les blancs.
+cotesprovence|Côtes de Provence|pvar|rbo|grenache,cinsault,syrah,mourvedre,vermentino|83:Pierrefeu-du-Var;83:Londe-les-Maures;83:Vidauban|Environ neuf bouteilles sur dix y sont des rosés.
+coteauxvarois|Coteaux Varois en Provence|pvar|rbo|grenache,cinsault,syrah,mourvedre|83:Brignoles;83:Celle|
+palette|Palette|paix|rbo|mourvedre,grenache,cinsault,clairette|13:Meyreuil;13:Tholonet|L'une des plus petites appellations de Provence, aux portes d'Aix-en-Provence.
+coteauxaix|Coteaux d'Aix-en-Provence|paix|rbo|grenache,cinsault,syrah,mourvedre,vermentino|13:Rognes;13:Lambesc|
+baux|Les Baux-de-Provence|paix|rbo|grenache,syrah,cinsault,mourvedre|13:Baux-de-Provence;13:Saint-Rémy-de-Provence;13:Maussane-les-Alpilles|Au cœur des Alpilles ; la plupart des domaines y travaillent en agriculture biologique.
+patrimonio|Patrimonio|cnord|rbo|nielluccio,vermentino|2B:Patrimonio;2B:Barbaggio|Le niellucciu y donne des rouges charpentés, sur des sols calcaires rares en Corse.
+muscatcapcorse|Muscat du Cap Corse|cnord|b|muscat|2B:Rogliano;2B:Luri|Un vin doux naturel : on ajoute de l'alcool pendant la fermentation pour garder le sucre du raisin.
+ajaccio|Ajaccio|csud|rbo|sciaccarellu,vermentino|2A:Ajaccio;2A:Alata|Le sciaccarellu y est roi, sur des granites.
+vindecorse|Vin de Corse|csud|rbo|nielluccio,sciaccarellu,grenache,vermentino|2A:Sartène;2A:Figari;2A:Porto-Vecchio|L'appellation de toute l'île, avec cinq dénominations locales : Calvi, Coteaux du Cap Corse, Figari, Porto-Vecchio et Sartène.
+picpoul|Picpoul de Pinet|lherault|b|picpoul|34:Pinet;34:Pomérols;34:Florensac|Un blanc vif, le compagnon des huîtres de l'étang de Thau voisin.
+picsaintloup|Pic Saint-Loup|lherault|ro|syrah,grenache,mourvedre|34:Valflaunès;34:Lauret;34:Cazevieille|L'un des vignobles les plus frais du Languedoc, au pied du pic qui lui donne son nom.
+faugeres|Faugères|lherault|rbo|syrah,grenache,mourvedre,carignan|34:Faugères;34:Laurens;34:Cabrerolles|Tout son vignoble repose sur des schistes.
+saintchinian|Saint-Chinian|lherault|rbo|syrah,grenache,mourvedre,carignan|34:Saint-Chinian;34:Roquebrun;34:Berlou|Des schistes au nord, autour de Roquebrun et Berlou, des argiles et des calcaires au sud.
+terrasseslarzac|Terrasses du Larzac|lherault|r|syrah,grenache,mourvedre,carignan|34:Saint-Saturnin-de-Lucian;34:Montpeyroux;34:Jonquières|Au pied du causse du Larzac, les nuits fraîches gardent l'acidité des raisins.
+muscatfrontignan|Muscat de Frontignan|lherault|b|muscat|34:Frontignan|Un vin doux naturel de muscat à petits grains, vendu dans une bouteille torsadée.
+minervois|Minervois|laude|rbo|syrah,grenache,mourvedre,carignan|34:Minerve;11:Rieux-Minervois;11:Azille|Il tient son nom de Minerve, village perché qui fut un haut lieu cathare.
+corbieres|Corbières|laude|rbo|carignan,grenache,syrah,mourvedre|11:Lagrasse;11:Boutenac;11:Durban-Corbières|L'une des plus vastes appellations du Languedoc ; le carignan y reste très présent.
+fitou|Fitou|laude|r|carignan,grenache,syrah,mourvedre|11:Fitou;11:Tuchan;11:Paziols|La plus ancienne appellation de vin rouge du Languedoc-Roussillon, en 1948, en deux îlots séparés.
+cremantlimoux|Crémant de Limoux|laude|bo|chardonnay,pinotnoir|11:Limoux;11:Pieusse|Selon la tradition, les moines de l'abbaye de Saint-Hilaire y faisaient déjà des vins effervescents en 1531, avant la Champagne.
+collioure|Collioure|roussillon|rbo|grenache,syrah,mourvedre,carignan|66:Collioure;66:Port-Vendres|Les vins secs du même terroir que Banyuls, sur des terrasses de schiste au-dessus de la mer.
+banyuls|Banyuls|roussillon|rb|grenache|66:Banyuls-sur-Mer;66:Cerbère|Un vin doux naturel de grenache, que l'on fait parfois vieillir au soleil, dans des bonbonnes de verre.
+maury|Maury|roussillon|r|grenache|66:Maury|Un vin doux naturel de grenache sur des schistes noirs ; il existe aussi en vin sec depuis 2011.
+rivesaltes|Rivesaltes|roussillon|rb|grenache|66:Rivesaltes;66:Espira-de-l'Agly|Le Roussillon produit l'essentiel des vins doux naturels de France.
+cotesroussillonvillages|Côtes du Roussillon Villages|roussillon|r|carignan,grenache,syrah,mourvedre|66:Latour-de-France;66:Caramany;66:Lesquerde|Seuls les villages du nord du département, dans la vallée de l'Agly, y ont droit.

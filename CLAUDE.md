@@ -4,7 +4,7 @@
 
 Pivi a passé le WSET 2 et veut atteindre un niveau proche du WSET 3 en jouant : savoir parler du vin facilement et comprendre les procédés, sans bullshit. Oenoquest est son jeu, pour lui et quelques amis (pas de Play Store). Le fil narratif : un tour de France du vin, région par région, où la carte se colore à mesure qu'on maîtrise les appellations, et un carnet de route qui se remplit d'anecdotes.
 
-Le document de conception complet est dans Claude (« Appli vin — document de conception »). Ce dossier contient le jeu, qui devient pas à pas la V1 décrite dans ce document : la France entière (13 régions), 5 piliers (terroir, sols, cépages, dégustation, élaboration et étiquettes), 11 modes de jeu, un moteur de répétition espacée, un test de positionnement, des insignes et le cours « Comment naît un vin ». Pour l'instant, cinq régions ont des appellations (Bourgogne, Savoie, Jura, Beaujolais, vallée du Rhône) ; les 8 autres sont sur la carte, marquées « bientôt ».
+Le document de conception complet est dans Claude (« Appli vin — document de conception »). Ce dossier contient le jeu, qui devient pas à pas la V1 décrite dans ce document : la France entière (13 régions), 5 piliers (terroir, sols, cépages, dégustation, élaboration et étiquettes), 11 modes de jeu, un moteur de répétition espacée, un test de positionnement, des insignes et le cours « Comment naît un vin ». Pour l'instant, huit régions ont des appellations (Bourgogne, Savoie, Jura, Beaujolais, vallée du Rhône, Provence, Corse, Languedoc-Roussillon) ; les 5 autres sont sur la carte, marquées « bientôt ».
 
 Le projet frère **GéoQuest** (`~/Downloads/geoquest`) a servi de modèle : même architecture (un seul fichier HTML assemblé par `scripts/build.js`), même reconnaissance tolérante des réponses (`norm`, `lev`, `judge`), même zoom sur les cartes, même sauvegarde prévue pour Capacitor. Pour l'application Android, reprendre la démarche de GéoQuest (Capacitor 8, `@capacitor/preferences`, bouton retour, icônes).
 
@@ -16,14 +16,14 @@ Pivi n'est pas développeur. Explique chaque étape en français simple, dis ce 
 src/template.html        Le jeu : HTML, CSS et JavaScript
 data/regions.txt         13 régions dans l'ordre du tour : id|pays|nom|départements|centre sur la carte|accroche
 data/zones.txt           Sous-régions : id|région (id)|nom|sols
-data/appellations.txt    90 appellations : id|nom|zone|couleurs|cépages|communes|note
-data/cepages.txt         21 cépages : profil, arômes, autres noms, indices de « Qui suis-je ? », anecdote
+data/appellations.txt    117 appellations : id|nom|zone|couleurs|cépages|communes|note
+data/cepages.txt         27 cépages : profil, arômes, autres noms, indices de « Qui suis-je ? », anecdote
 data/vinification.json   Étapes du vin rouge et du vin blanc, avec une question par étape
-data/degustation.json    18 descriptions de dégustation (robe, nez, bouche) et leur explication
+data/degustation.json    24 descriptions de dégustation (robe, nez, bouche) et leur explication
 data/raw/                Contours des communes et départements viticoles (52 départements) et de la France, de france-geojson (d'après l'IGN) ; le build ne lit que les départements utiles
 scripts/build.js         Assemble template + données + contours + bibliothèques → dist/index.html
 tests/smoke.js           Joue chaque mode jusqu'au bout et échoue s'il y a une erreur JavaScript ; captures dans tests/shots/
-dist/index.html          Résultat : un seul fichier autonome (~640 Ko), jouable hors ligne. Deux topologies : `topo` (communes, finement simplifiées) et `ftopo` (fond des départements de France, très allégé, qui sert aussi de fond aux cartes de région)
+dist/index.html          Résultat : un seul fichier autonome (~740 Ko), jouable hors ligne. Deux topologies : `topo` (communes, finement simplifiées) et `ftopo` (fond des départements de France, très allégé, qui sert aussi de fond aux cartes de région)
 ```
 
 Commandes : `npm install`, `npm run build`, puis `npm test`. Le test utilise Google Chrome (chemin Linux ou Mac) ; sinon, `npx playwright install chromium`.
@@ -68,7 +68,7 @@ GitHub : dépôt public https://github.com/pirvallet/oenoquest (code complet). C
 ## Feuille de route de la V1 (validée par Pivi le 19/12/2026, un APK publié à la fin de chaque lot)
 
 1. ~~Le socle~~ : fait en 0.2.0 (carte de France à 13 régions, moteur de maîtrise sur 100 avec révisions, données pays > région > zone, lisibilité, 4 propositions en dégustation).
-2. **Le contenu France** (en cours) : fait en 0.3.0 pour le Jura, le Beaujolais et la vallée du Rhône. Reste : Provence, Corse, Languedoc-Roussillon, Sud-Ouest, Bordeaux, Loire, Champagne, Alsace, puis les crus de Bourgogne et les liens INAO. Règles suivies : vérifier chaque nom de commune dans `data/raw` avant de l'écrire (les fusions de communes changent les noms, ex. « Étoile ») ; les appellations régionales qui couvrent toute une région (Bourgogne, Côtes du Rhône, Crémant du Jura…) ne sont pas encore placées sur la carte, faute de pouvoir les rattacher à quelques communes ; les liens INAO restent à ajouter en vérifiant chaque adresse (ne pas les deviner). Objectif d'ensemble : les appellations des 13 régions (jusqu'aux crus en Bourgogne, à Bordeaux et en Champagne), environ 40 cépages, les sols, le lien vers le cahier des charges INAO sur chaque fiche, des anecdotes. Région par région. Les contours de communes sont déjà dans `data/raw`.
+2. **Le contenu France** (en cours) : fait en 0.3.0 (Jura, Beaujolais, vallée du Rhône) et en 0.4.0 (Provence, Corse, Languedoc-Roussillon). Reste : Sud-Ouest, Bordeaux, Loire, Champagne, Alsace, puis les crus de Bourgogne et les liens INAO. Règles suivies : vérifier chaque nom de commune dans `data/raw` avant de l'écrire (les fusions de communes changent les noms, et l'article est omis : « Étoile », « Castellet », « Baux-de-Provence ») ; vérification : `node scripts/communes.js "dép:Commune;…"` ; les appellations régionales qui couvrent toute une région (Bourgogne, Côtes du Rhône, Crémant du Jura…) ne sont pas encore placées sur la carte, faute de pouvoir les rattacher à quelques communes ; les liens INAO restent à ajouter en vérifiant chaque adresse (ne pas les deviner). Objectif d'ensemble : les appellations des 13 régions (jusqu'aux crus en Bourgogne, à Bordeaux et en Champagne), environ 40 cépages, les sols, le lien vers le cahier des charges INAO sur chaque fiche, des anecdotes. Région par région. Les contours de communes sont déjà dans `data/raw`.
 3. **Jeux de déduction et de liens** : Questions-réponses, Dégustation inversée, Itinéraire, Relier / l'intrus / la chaîne, Vrai ou idée reçue.
 4. **Sols, étiquettes et cours** : Coupe de terrain, Étiquette mystère (étiquettes fictives), cours « Comment naît un vin ».
 5. **Finitions** : test de positionnement, trois paliers par notion (reconnaître, restituer, raisonner), insignes et grades, version 1.0.

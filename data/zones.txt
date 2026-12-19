@@ -15,3 +15,10 @@ bnord|beaujolais|Les crus du Beaujolais|Granites roses et schistes, souvent déc
 bsud|beaujolais|Pays des Pierres dorées|Argiles et calcaires du sud ; les pierres dorées doivent leur teinte à l'oxyde de fer.
 rnord|rhone|Rhône septentrional|Coteaux escarpés de granite et de schistes, souvent en terrasses, au-dessus du fleuve.
 rsud|rhone|Rhône méridional|Terrasses de galets roulés, sables et calcaires, sous le soleil et le mistral.
+paix|provence|Pays d'Aix et Alpilles|Calcaires et argiles, au pied de la montagne Sainte-Victoire et des Alpilles.
+pvar|provence|Var et littoral|Calcaires à l'ouest, schistes et granites du massif des Maures à l'est, sous l'influence de la mer.
+cnord|corse|Patrimonio et cap Corse|Calcaires et argiles à Patrimonio, rares en Corse ; schistes dans le cap Corse.
+csud|corse|Ajaccio et le Sud|Granites décomposés en arène, autour d'Ajaccio et de Sartène.
+lherault|languedoc|Hérault|Schistes à Faugères et Saint-Chinian, calcaires au Pic Saint-Loup, sables et calcaires près de l'étang de Thau.
+laude|languedoc|Aude|Une mosaïque de calcaires, de schistes et de marnes, entre la Montagne noire et les Corbières.
+roussillon|languedoc|Roussillon|Schistes noirs, en terrasses au-dessus de la Méditerranée à Banyuls et Collioure, et dans la vallée de l'Agly à Maury.
