@@ -8,8 +8,13 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const lines = f => rd(f).split('\n').filter(l => l.trim() && !l.startsWith('#'));
 const normName = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
 
-// --- Données de jeu ---
-const zones = lines('data/zones.txt').map(l => { const [id, region, nom, sol] = l.split('|'); return { id, region, nom, sol: sol || '' }; });
+// --- Données de jeu : pays > région > zone > appellation ---
+const regions = lines('data/regions.txt').map((l, i) => {
+  const [id, pays, nom, deps, centre, accroche] = l.split('|');
+  return { id, pays, nom, ordre: i + 1, deps: deps.split(','), centre: centre.split(',').map(Number), accroche: accroche || '' };
+});
+const RBY = Object.fromEntries(regions.map(r => [r.id, r]));
+const zones = lines('data/zones.txt').map(l => { const [id, region, nom, sol] = l.split('|'); if (!RBY[region]) throw new Error('région inconnue : ' + region); return { id, region, nom, sol: sol || '' }; });
 const ZBY = Object.fromEntries(zones.map(z => [z.id, z]));
 const cepages = lines('data/cepages.txt').map(l => {
   const [id, nom, couleur, ac, tan, corps, aj, ae, alias, indices, savez] = l.split('|');
@@ -27,11 +32,13 @@ const degust = JSON.parse(rd('data/degustation.json'));
 for (const d of degust) { if (!CBY[d.cepage]) throw new Error('dégustation : cépage ' + d.cepage); if (!apps.find(a => a.id === d.app)) throw new Error('dégustation : appellation ' + d.app); }
 
 // --- Contours : communes viticoles (france-geojson, d'après l'IGN) et départements ---
-const DEPS = { '89': '89-yonne', '21': '21-cote-d-or', '71': '71-saone-et-loire', '73': '73-savoie', '74': '74-haute-savoie' };
-const communeFeat = {};
-for (const [dep, f] of Object.entries(DEPS)) {
-  for (const ft of JSON.parse(rd(`data/raw/communes-${f}.geojson`)).features) communeFeat[dep + ':' + normName(ft.properties.nom)] = ft;
-}
+// data/raw/communes-<code>-<nom>.geojson et dep-<code>-<nom>.geojson ; on ne lit que les départements utiles
+const FILES = {}; for (const f of fs.readdirSync(path.join(ROOT, 'data/raw'))) { const m = f.match(/^dep-(\w+?)-(.+)\.geojson$/); if (m) FILES[m[1]] = m[1] + '-' + m[2]; }
+for (const r of regions) for (const d of r.deps) if (!FILES[d]) throw new Error('contours manquants pour le département ' + d + ' (' + r.nom + ')');
+const communeFeat = {}, loaded = new Set();
+const loadDep = dep => { if (loaded.has(dep)) return; loaded.add(dep);
+  for (const ft of JSON.parse(rd(`data/raw/communes-${FILES[dep]}.geojson`)).features) communeFeat[dep + ':' + normName(ft.properties.nom)] = ft; };
+for (const a of apps) for (const c of a.communes) loadDep(c.split(':')[0]);
 const used = new Map(); // id commune -> feature
 for (const a of apps) {
   a.cids = a.communes.map(c => { const [dep, nom] = c.split(':'); const k = dep + ':' + normName(nom); const ft = communeFeat[k];
@@ -39,13 +46,19 @@ for (const a of apps) {
     used.set(k, { type: 'Feature', id: k, properties: { nom: ft.properties.nom }, geometry: ft.geometry }); return k; });
   delete a.communes;
 }
-const depFeats = Object.entries(DEPS).map(([dep, f]) => { const g = JSON.parse(rd(`data/raw/dep-${f}.geojson`)); const ft = g.type === 'Feature' ? g : g.features[0]; return { type: 'Feature', id: dep, properties: {}, geometry: ft.geometry }; });
-let topo = topojson.topology({ communes: { type: 'FeatureCollection', features: [...used.values()] }, deps: { type: 'FeatureCollection', features: depFeats } }, 1e5);
+// Fond des cartes de région : les départements des régions qui ont des appellations
+const withApps = new Set(apps.map(a => a.region));
+const DEPS = [...new Set(regions.filter(r => withApps.has(r.id)).flatMap(r => r.deps))];
+const depFeats = DEPS.map(dep => { const g = JSON.parse(rd(`data/raw/dep-${FILES[dep]}.geojson`)); const ft = g.type === 'Feature' ? g : g.features[0]; return { type: 'Feature', id: dep, properties: {}, geometry: ft.geometry }; });
+// Fond de la carte de France : départements métropolitains (version simplifiée)
+const france = JSON.parse(rd('data/raw/france-departements.geojson')).features.map(ft => ({ type: 'Feature', id: ft.properties.code, properties: {}, geometry: ft.geometry }));
+let topo = topojson.topology({ communes: { type: 'FeatureCollection', features: [...used.values()] }, deps: { type: 'FeatureCollection', features: depFeats }, france: { type: 'FeatureCollection', features: france } }, 1e5);
 topo = topoS.presimplify(topo);
 topo = topoS.simplify(topo, topoS.quantile(topo, 0.35));
 topo.arcs = topo.arcs.map(a => a.map(p => [p[0], p[1]]));
 
-const DB = { zones, cepages, apps, vinif, degust, topo };
+for (const r of regions) delete r.deps;
+const DB = { regions, zones, cepages, apps, vinif, degust, topo };
 const lib = p => rd('node_modules/' + p);
 const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 

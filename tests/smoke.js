@@ -13,17 +13,32 @@ fs.mkdirSync(SHOTS, { recursive: true });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto('file://' + path.join(__dirname, '..', 'dist', 'index.html'));
-  const shot = n => page.screenshot({ path: path.join(SHOTS, n + '.png') });
-  await shot('01-carte');
+  const url = 'file://' + path.join(__dirname, '..', 'dist', 'index.html');
+  // Une sauvegarde du prototype (niveaux 0 à 5) doit être reprise dans le nouveau format
+  await page.goto(url);
+  await page.evaluate(() => localStorage.setItem('oenoquest', JSON.stringify({ m: { 'a:chablis': 3, 'c:gamay': 1 }, d: { 'a:chablis': 1, 'c:gamay': 1 }, seen: { 'a:chablis': 1, 'c:gamay': 1, 'a:irancy': 1 }, anec: {}, xp: 0, opt: { region: 'Savoie', jeuReg: 'Savoie' } })));
+  await page.reload();
+  const mig = await page.evaluate(() => ({ n: Object.keys(S.k).length, chablis: S.k['a:chablis'].s, old: 'm' in S || 'seen' in S, jeu: jeuReg }));
+  if (mig.n !== 3 || mig.chablis < 40 || mig.old || mig.jeu !== 'savoie') throw new Error('reprise de la sauvegarde ratée : ' + JSON.stringify(mig));
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const shot = async n => { await page.waitForTimeout(450); await page.screenshot({ path: path.join(SHOTS, n + '.png') }); };
+  await shot('01-france');
+  await page.click('#frMap g[data-r="alsace"]');
+  await shot('02-region-bientot');
+  await page.click('#sheet .close');
+  await page.click('#frMap g[data-r="bourgogne"]');
+  await shot('03-bourgogne');
   await page.click('#ovMap [data-z]');
-  await shot('02-zone');
+  await shot('04-zone');
   await page.click('#zvList [data-a]');
-  await shot('03-fiche-app');
+  await shot('05-fiche-app');
   await page.click('#sheet .close');
   await page.click('#zvBack');
-  await page.click('#regSeg [data-r="Savoie"]');
-  await shot('04-savoie');
+  await page.click('#ovBack');
+  await page.click('#frMap g[data-r="savoie"]');
+  await shot('06-savoie');
+  await page.click('#ovBack');
 
   // Joue une partie complète d'un mode. step(page) répond à une question.
   async function play(mode, step, name) {

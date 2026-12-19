@@ -11,7 +11,7 @@
 :root{
   --bg:#fff; --surf:#faf8f6; --ink:#1c1a19; --muted:#6b6560; --line:#ece7e1; --acc:#7a1f2b;
   --s0:#f1eee9; --s0b:#d6cfc6; --s1:#ebc3c3; --s2:#b5485a; --s3:#6e1a2a;
-  --ok:#2e7d50; --ko:#b3261e; --chip:#f3efea;
+  --ok:#2e7d50; --ko:#b3261e; --chip:#f3efea; --tint:#f7efe9;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px}
@@ -63,6 +63,13 @@ button.chip{min-height:34px}
 .map .al{font-size:calc(9.5px / var(--z,1));font-weight:500}
 .map .ans{font-size:calc(12px / var(--z,1));font-weight:600}
 .map .al.hid{display:none} .map.zoomed .al.hid{display:block}
+/* Carte de France : les régions jouables en couleur, les autres en pointillé (« bientôt ») */
+.map.fr .c{stroke-width:2.2;stroke-linejoin:round}.map.fr .c.l0{stroke:#ddd5cb}.map.fr .c.l1{stroke:var(--s1)}.map.fr .c.l2{stroke:var(--s2)}.map.fr .c.l3{stroke:var(--s3)}
+.map .soon{fill:#fff;stroke:#c9beb2;stroke-width:1.4;stroke-dasharray:2 2}
+.map .rn{font-size:12px;font-weight:600} .map .rs{font-size:10.5px;fill:var(--muted);font-weight:400}
+.map g.rl.off .rn{fill:var(--muted);font-weight:500}
+.map g.rl{cursor:pointer} .map g.rl rect{fill:transparent;pointer-events:all}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none} .seg button{flex:none;white-space:nowrap}
 .zbtns{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
 .zbtns button{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:18px;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
 
@@ -103,10 +110,22 @@ nav.tabs button.on{color:var(--acc)}
 .opt.ok{border-color:var(--ok);background:#eaf4ee;color:var(--ok);font-weight:600}
 .opt.ko{border-color:var(--ko);background:#fbeceb;color:var(--ko)}
 .opt:disabled{cursor:default}
-.taste{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
-.taste div{display:flex;gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+/* Énoncé (fond teinté) puis « Ta réponse » : on distingue d'un coup d'œil ce qu'on lit de ce qu'on choisit */
+.stem{background:var(--tint);border-radius:16px;padding:16px 18px;margin-top:16px}
+.stem h2{font-size:22px}
+.stem .clues{margin:0} .stem .clues li{background:#fff;border-color:transparent}
+.stem .clues li.lock{background:transparent;border-color:#e3d3c9}
+.ans-t{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:24px 0 0}
+.ans-t+.opts{margin-top:10px}
+.field label.ans-t{color:var(--acc);font-size:12px}
+.opt{display:flex;align-items:center;gap:12px}
+.opt i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--chip);font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+.opt.ok i{background:var(--ok);color:#fff} .opt.ko i{background:var(--ko);color:#fff}
+.taste{padding:4px 18px}
+.taste div{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #ecdcd2;font-size:15px;line-height:1.45}
 .taste div:first-child{border-top:0}
-.taste span{flex:none;width:58px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.taste svg{flex:none;color:var(--acc);margin-top:1px}
+.taste span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:2px}
 .fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line);animation:in .25s ease}
 .fb .v{font-weight:600;margin-bottom:4px} .fb .v.ok{color:var(--ok)} .fb .v.ko{color:var(--ko)}
 .fb p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
@@ -149,14 +168,22 @@ nav.tabs button.on{color:var(--acc)}
 
 <!-- ========== CARTE ========== -->
 <section id="carte">
-  <div class="seg" id="regSeg"><button data-r="Bourgogne" class="on">Bourgogne</button><button data-r="Savoie">Savoie</button></div>
-  <div id="ov">
-    <div class="eyebrow">France · <span id="ovSub"></span></div>
-    <h1 id="ovTitle">Bourgogne</h1>
-    <div class="prog"><div class="bar"><i id="ovBar"></i></div><span id="ovCount"></span></div>
-    <div class="map" id="ovMap"></div>
+  <div id="fv">
+    <div class="eyebrow">Le tour de France du vin</div>
+    <h1>France</h1>
+    <div class="prog"><div class="bar"><i id="fvBar"></i></div><span id="fvCount"></span></div>
+    <div class="map fr" id="frMap"></div>
     <div class="legend"><span><i style="background:#ddd5cb"></i>À découvrir</span><span><i style="background:var(--s1)"></i>Vu</span><span><i style="background:var(--s2)"></i>En cours</span><span><i style="background:var(--s3)"></i>Maîtrisé</span></div>
     <button class="cta" id="expBtn"><span><b>Expédition du jour</b><small id="expSub">8 questions · 5 minutes</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div id="ov" class="hidden">
+    <button class="back" id="ovBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>France</button>
+    <div class="eyebrow" id="ovSub"></div>
+    <h1 id="ovTitle"></h1>
+    <p class="sol" id="ovAcc"></p>
+    <div class="prog"><div class="bar"><i id="ovBar"></i></div><span id="ovCount"></span></div>
+    <div class="map ov" id="ovMap"></div>
+    <div class="legend"><span><i style="background:#ddd5cb"></i>À découvrir</span><span><i style="background:var(--s1)"></i>Vu</span><span><i style="background:var(--s2)"></i>En cours</span><span><i style="background:var(--s3)"></i>Maîtrisé</span></div>
   </div>
   <div id="zv" class="hidden">
     <button class="back" id="zvBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="zvReg"></span></button>
@@ -172,7 +199,7 @@ nav.tabs button.on{color:var(--acc)}
 <section id="jeux" class="hidden">
   <div class="eyebrow">Choisis ton terrain</div>
   <h1>Jeux</h1>
-  <div class="seg" id="jeuReg" style="margin-top:16px"><button data-r="Tout" class="on">Tout</button><button data-r="Bourgogne">Bourgogne</button><button data-r="Savoie">Savoie</button></div>
+  <div class="seg" id="jeuReg" style="margin-top:16px"></div>
   <div class="list" id="modes"></div>
 </section>
 
@@ -249,49 +276,93 @@ function suggest(input, pool, k=5){
 }
 
 /* =================== DONNÉES =================== */
-const ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps, DEG = DB.degust, VINIF = DB.vinif;
+// Organisation : pays > région > zone > appellation (prête pour l'Espagne et l'Italie)
+const REGIONS = DB.regions, ZONES = DB.zones, CEPS = DB.cepages, APPS = DB.apps, DEG = DB.degust, VINIF = DB.vinif;
+const RBY = Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const ZBY = Object.fromEntries(ZONES.map(z=>[z.id,z]));
 const CBY = Object.fromEntries(CEPS.map(c=>[c.id,c]));
 const ABY = Object.fromEntries(APPS.map(a=>[a.id,a]));
 const CEP_POOL = CEPS.map(c=>({key:c.id, label:c.nom, al:[...new Set([c.nom, ...c.alias, c.nom.split(' ')[0]].map(norm))]}));
 const COMM = topojson.feature(DB.topo, DB.topo.objects.communes).features;
 const DEPF = topojson.feature(DB.topo, DB.topo.objects.deps).features;
+const FRF = topojson.feature(DB.topo, DB.topo.objects.france).features;
 const CF = Object.fromEntries(COMM.map(f=>[f.id,f]));
 const COMM_APPS = {}; for(const a of APPS) for(const c of a.cids) (COMM_APPS[c]=COMM_APPS[c]||[]).push(a);
-const REGIONS = ['Bourgogne','Savoie'];
+const PLAYABLE = REGIONS.filter(r=>APPS.some(a=>a.region===r.id)); // régions qui ont déjà des appellations
 const appsOf = r => APPS.filter(a=>r==='Tout'||a.region===r);
 const cepRegions = c => [...new Set(APPS.filter(a=>a.ceps.includes(c.id)).map(a=>a.region))];
 const COULEUR = {r:'Rouge', b:'Blanc', o:'Rosé'};
+
+/* =================== MAÎTRISE =================== */
+// Chaque notion (a: appellation, c: cépage, d: dégustation, v: vinification, s: étape) a sa fiche de révision :
+//   s   : maîtrise de 0 à 100
+//   iv  : intervalle en jours, c'est-à-dire combien de temps on la retient
+//   due : jour de la prochaine révision ; last : jour de la dernière réponse ; n : réponses ; lap : oublis
+// Répétition espacée inspirée de FSRS. Une bonne réponse allonge l'intervalle, d'autant plus que le souvenir était
+// fragile (réviser au bon moment ancre mieux). Une erreur le raccourcit et remet la notion en révision tout de suite.
+// Deux bonnes réponses le même jour ne comptent qu'une fois : c'est l'espacement qui fait retenir.
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
+const scoreOf = iv => iv>0 ? Math.round(100*(1-Math.exp(-(iv+1)/9))) : 5; // 1 j : 20, 4 j : 43, 10 j : 71, 30 j : 97
+const MASTER = 70; // maîtrisé à partir de 70 / 100 (retenu une dizaine de jours)
+// Probabilité de s'en souvenir aujourd'hui : 90 % au bout d'un intervalle, puis décroissance
+const recall = (r, t=today()) => r && r.iv ? Math.pow(0.9, Math.max(0, t-r.last)/r.iv) : 0;
+// Reprend les sauvegardes du prototype (niveau 0 à 5) dans le nouveau format
+function migrate(o){
+  if(!o.m && !o.seen) return;
+  const keys=new Set([...Object.keys(o.seen||{}), ...Object.keys(o.m||{})]);
+  for(const k of keys){ if(o.k[k]) continue;
+    const m=(o.m||{})[k]||0, iv=[0,1,2,4,8,15][m], last=(o.d||{})[k]||today();
+    o.k[k]={s:scoreOf(iv), iv, due:last+iv, last, n:Math.max(1,m), lap:0}; }
+  delete o.m; delete o.d; delete o.seen;
+}
 
 /* =================== SAUVEGARDE =================== */
 // Version web : localStorage. Application Android : @capacitor/preferences (durable), localStorage gardé en copie.
 const CAP = window.Capacitor, NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
 const Prefs = NATIVE ? CAP.registerPlugin('Preferences') : null;
 const KEY = 'oenoquest';
-const fresh = s => Object.assign({m:{}, d:{}, seen:{}, anec:{}, xp:0, opt:{}}, s||{});
+const fresh = s => { const o=Object.assign({k:{}, anec:{}, xp:0, opt:{}, ema:0.8}, s||{}); migrate(o); return o; };
 let S = fresh();
 try{ S = fresh(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){}
 const save = ()=>{ const j=JSON.stringify(S); try{ localStorage.setItem(KEY,j); }catch(e){} if(Prefs) Prefs.set({key:KEY, value:j}).catch(()=>{}); };
-if(Prefs) Prefs.get({key:KEY}).then(r=>{ if(r && r.value){ try{ S=fresh(JSON.parse(r.value)); renderAll(); }catch(e){} } }).catch(()=>{});
+if(Prefs) Prefs.get({key:KEY}).then(r=>{ if(r && r.value){ try{ S=fresh(JSON.parse(r.value)); renderAll(); }catch(e){} } else save(); }).catch(()=>{});
 
-/* =================== MAÎTRISE =================== */
-// Chaque notion a une maîtrise de 0 à 5. Elle monte d'au plus 1 par jour (répétition espacée), baisse de 1 en cas d'erreur.
-const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
-const lvl = k => S.m[k]||0;
+const seen = k => !!S.k[k];
+const score = k => S.k[k] ? S.k[k].s : 0;
 function credit(k, ok){
-  S.seen[k]=1;
-  if(ok){ if(S.d[k]!==today()){ S.m[k]=Math.min(5,lvl(k)+1); S.d[k]=today(); } }
-  else { S.m[k]=Math.max(0,lvl(k)-1); }
+  const t=today(), r=S.k[k] || (S.k[k]={s:0, iv:0, due:t, last:t, n:0, lap:0});
+  const el=Math.max(0, t-r.last), R=recall(r, t);
+  if(ok){
+    if(!r.iv) r.iv=1;                                    // première bonne réponse, ou après un oubli
+    else if(el>0) r.iv=Math.max(r.iv+1, Math.round(el*(1.8+1.2*(1-R))));
+    r.due=t+r.iv;
+  } else {
+    if(r.n) r.lap++;
+    r.iv=Math.floor(r.iv*0.4); r.due=t;                  // à revoir dès la prochaine partie
+  }
+  r.s=scoreOf(r.iv); r.last=t; r.n++;
+  S.ema=(S.ema??0.8)*0.9+(ok?0.1:0);                     // taux de réussite récent
 }
-// 0 : à découvrir, 1 : vu, 2 : en cours, 3 : maîtrisé (3 jours de bonnes réponses)
-const stage = k => !S.seen[k] ? 0 : lvl(k)>=3 ? 3 : lvl(k)>=1 ? 2 : 1;
-const mastered = k => lvl(k)>=3;
-// Tirage : favorise ce qui est mal connu, et évite ce qui a déjà été réussi aujourd'hui
-function weight(k){ const m=lvl(k); let w=(6-m)*(6-m); if(S.d[k]===today()) w*=0.25; if(!S.seen[k]) w*=1.3; return w; }
-function pickW(list, keyOf, n){
-  const pool=[...list], out=[];
-  while(out.length<n && pool.length){ const ws=pool.map(x=>weight(keyOf(x))), t=ws.reduce((a,b)=>a+b,0); let r=Math.random()*t, i=0; while(i<pool.length-1 && (r-=ws[i])>0) i++; out.push(pool.splice(i,1)[0]); }
-  return out;
+// 0 : à découvrir, 1 : vu, 2 : en cours, 3 : maîtrisé
+const stage = k => !S.k[k] ? 0 : S.k[k].s>=MASTER ? 3 : S.k[k].s>=25 ? 2 : 1;
+const mastered = k => score(k)>=MASTER;
+const dueCount = () => { const t=today(); return Object.values(S.k).filter(r=>r.due<=t).length; };
+function nextTxt(k){ const r=S.k[k]; if(!r) return ''; const d=r.due-today(); return d<=0?'à réviser aujourd’hui':d===1?'prochaine révision demain':`prochaine révision dans ${d} jours`; }
+// Tirage d'une série de n questions : environ 60 % de révisions arrivées à échéance (les plus fragiles d'abord),
+// 30 % de notions nouvelles proches de ce que tu connais (near), 10 % de défis (notions souvent ratées, ou loin de tes bases).
+// La part de nouveautés s'ajuste au taux de réussite récent pour viser environ 80 % de bonnes réponses.
+function pickW(list, keyOf, n, near){
+  const t=today(), due=[], neu=[], hard=[], rest=[];
+  for(const x of list){ const r=S.k[keyOf(x)]; if(!r) neu.push(x); else if(r.due<=t) due.push(x); else if(r.s<25 || r.lap>1) hard.push(x); else rest.push(x); }
+  const fragile=(a,b)=>recall(S.k[keyOf(a)])-recall(S.k[keyOf(b)]);
+  due.sort(fragile); rest.sort(fragile);
+  const nf = near ? [...shuffle(neu.filter(near)), ...shuffle(neu.filter(x=>!near(x)))] : shuffle(neu);
+  const share=Math.min(.5, Math.max(.1, .3+((S.ema??.8)-.8)*1.5));
+  const nFresh=Math.round(n*share), nHard=Math.max(n>=5?1:0, Math.round(n*.1)), nDue=Math.max(0, n-nFresh-nHard);
+  const out=new Set(), take=(arr,k)=>{ for(const x of arr){ if(k<=0 || out.size>=n) break; if(!out.has(x)){ out.add(x); k--; } } };
+  take(due, nDue); take(nf, nFresh); take(hard.length?shuffle(hard):[...nf].reverse(), nHard);
+  for(const arr of [due, nf, rest, hard]) take(arr, n-out.size);
+  return shuffle([...out]);
 }
 
 /* =================== CARTES =================== */
@@ -354,35 +425,77 @@ function enableZoom(el, svg, w, h){
   svg.addEventListener('wheel', e=>{ e.preventDefault(); const [px,py]=toSvg(e.clientX,e.clientY); zoomAt(e.deltaY<0?1.25:0.8, px, py); }, {passive:false});
 }
 const commStage = c => Math.max(...COMM_APPS[c].map(a=>stage('a:'+a.id)));
+// Carte de France : départements en fond, communes des régions jouables colorées selon la maîtrise,
+// un point en pointillé pour les régions à venir. Étiquettes placées à droite, à gauche, dessous ou dessus, sans chevauchement.
+function drawFrance(el, tap){
+  const w=360, fc={type:'FeatureCollection', features:FRF};
+  const b0=d3.geoPath(d3.geoMercator().fitWidth(w-16, fc)).bounds(fc), h=Math.ceil(b0[1][1]-b0[0][1])+16;
+  const proj=d3.geoMercator().fitExtent([[8,8],[w-8,h-8]], fc), path=d3.geoPath(proj);
+  let s=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte des régions viticoles de France">`;
+  for(const f of FRF) s+=`<path class="dep" d="${path(f)}"/>`;
+  const boxes=[], labels=[];
+  for(const r of REGIONS){
+    const as=APPS.filter(a=>a.region===r.id), cids=[...new Set(as.flatMap(a=>a.cids))];
+    let x, y;
+    if(as.length){
+      for(const c of cids) s+=`<path class="c l${commStage(c)}" data-r="${r.id}" d="${path(CF[c])}"/>`;
+      [x,y]=path.centroid({type:'Feature', geometry:topojson.merge(DB.topo, DB.topo.objects.communes.geometries.filter(g=>cids.includes(g.id)))});
+      boxes.push({x0:x-6,x1:x+6,y0:y-6,y1:y+6});
+    } else { [x,y]=proj(r.centre); s+=`<circle class="soon" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" data-r="${r.id}"/>`; boxes.push({x0:x-5,x1:x+5,y0:y-5,y1:y+5}); }
+    const sub = as.length ? `${as.filter(a=>mastered('a:'+a.id)).length} / ${as.length}` : 'bientôt';
+    labels.push({r, x, y, sub, on:!!as.length, lw:Math.max(r.nom.length*6.3, sub.length*5.4)+4});
+  }
+  // On place d'abord les étiquettes des zones chargées (le quart sud-est), là où la place manque
+  const crowd=l=>labels.filter(o=>Math.hypot(o.x-l.x,o.y-l.y)<70).length;
+  labels.sort((a,b)=>crowd(b)-crowd(a));
+  for(const l of labels){
+    const H=26, cands=[];
+    for(const dy of [-H/2, -H+4, -4, -H-2, 2]) cands.push([l.x+9, l.y+dy], [l.x-9-l.lw, l.y+dy]);
+    cands.push([l.x-l.lw/2, l.y+8], [l.x-l.lw/2, l.y-8-H]);
+    const fits=([bx,by])=>bx>=2 && bx+l.lw<=w-2 && by>=2 && by+H<=h-2;
+    const free=([bx,by])=>!boxes.some(o=>bx<o.x1 && bx+l.lw>o.x0 && by<o.y1 && by+H>o.y0);
+    const [bx,by]=cands.find(c=>fits(c)&&free(c)) || cands.find(fits) || cands[0];
+    boxes.push({x0:bx, x1:bx+l.lw, y0:by, y1:by+H});
+    s+=`<g class="rl${l.on?'':' off'}" data-r="${l.r.id}"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${l.lw.toFixed(1)}" height="${H}"/><text class="rn" x="${(bx+2).toFixed(1)}" y="${(by+11).toFixed(1)}">${esc(l.r.nom)}</text><text class="rs" x="${(bx+2).toFixed(1)}" y="${(by+23).toFixed(1)}">${esc(l.sub)}</text></g>`;
+  }
+  s+='</svg>';
+  el.innerHTML=s; el.classList.add('tap');
+  el.querySelector('svg').addEventListener('click', e=>{ const t=e.target.closest('[data-r]'); if(t) tap(t.dataset.r); });
+}
 
 /* =================== NAVIGATION =================== */
-let tab='carte', region=S.opt.region||'Bourgogne', zoneOpen=null;
+let tab='carte', regionOpen=null, zoneOpen=null;
 function show(id){ for(const s of ['carte','jeux','carnet','game','end']) $(s).classList.toggle('hidden', s!==id); $('tabs').classList.toggle('hidden', id==='game'); window.scrollTo(0,0); }
 function goTab(t){ tab=t; [...$('tabs').querySelectorAll('button')].forEach(b=>b.classList.toggle('on', b.dataset.t===t)); show(t); renderAll(); }
 $('tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goTab(b.dataset.t); });
 
 function renderAll(){ if(tab==='carte') renderCarte(); if(tab==='jeux') renderJeux(); if(tab==='carnet') renderCarnet(); }
 
-/* --- Carte --- */
+/* --- Carte : France, puis région, puis zone --- */
 function renderCarte(){
-  [...$('regSeg').children].forEach(b=>b.classList.toggle('on', b.dataset.r===region));
+  $('fv').classList.toggle('hidden', !!(regionOpen||zoneOpen)); $('ov').classList.toggle('hidden', !regionOpen||!!zoneOpen); $('zv').classList.toggle('hidden', !zoneOpen);
   if(zoneOpen) return renderZone();
-  $('ov').classList.remove('hidden'); $('zv').classList.add('hidden');
-  const as=appsOf(region), n=as.filter(a=>mastered('a:'+a.id)).length;
-  $('ovSub').textContent = region==='Bourgogne' ? 'Étape 1 sur 2' : 'Étape 2 sur 2';
-  $('ovTitle').textContent=region; $('ovBar').style.width=(100*n/as.length)+'%'; $('ovCount').textContent=`${n} / ${as.length} appellations`;
-  $('ovMap').classList.add('ov'); drawGeo($('ovMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'zones', tap:c=>{ zoneOpen=COMM_APPS[c][0].zone; renderCarte(); }, tapZone:z=>{ zoneOpen=z; renderCarte(); }});
+  if(regionOpen) return renderRegion();
+  const n=APPS.filter(a=>mastered('a:'+a.id)).length, due=dueCount();
+  $('fvBar').style.width=(100*n/APPS.length)+'%'; $('fvCount').textContent=`${n} / ${APPS.length} appellations`;
+  $('expSub').textContent = due ? `8 questions · ${due} révision${due>1?'s':''} à faire` : '8 questions · 5 minutes';
+  drawFrance($('frMap'), id=>{ if(PLAYABLE.includes(RBY[id])){ regionOpen=id; renderCarte(); } else ficheRegion(RBY[id]); });
+}
+function renderRegion(){
+  const r=RBY[regionOpen], as=appsOf(r.id), n=as.filter(a=>mastered('a:'+a.id)).length;
+  $('ovSub').textContent=`${r.pays} · Étape ${r.ordre} sur ${REGIONS.length}`; $('ovTitle').textContent=r.nom; $('ovAcc').textContent=r.accroche;
+  $('ovBar').style.width=(100*n/as.length)+'%'; $('ovCount').textContent=`${n} / ${as.length} appellations`;
+  drawGeo($('ovMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'zones', tap:c=>{ zoneOpen=COMM_APPS[c][0].zone; renderCarte(); }, tapZone:z=>{ zoneOpen=z; renderCarte(); }});
 }
 function renderZone(){
   const z=ZBY[zoneOpen], as=APPS.filter(a=>a.zone===z.id);
-  $('ov').classList.add('hidden'); $('zv').classList.remove('hidden');
-  $('zvReg').textContent=z.region; $('zvTitle').textContent=z.nom; $('zvSol').textContent=z.sol; $('zvSol').classList.toggle('hidden',!z.sol);
+  $('zvReg').textContent=RBY[z.region].nom; $('zvTitle').textContent=z.nom; $('zvSol').textContent=z.sol; $('zvSol').classList.toggle('hidden',!z.sol);
   drawGeo($('zvMap'), {apps:as, cls:c=>'l'+commStage(c), labels:'apps', zoom:true, tap:c=>{ const l=COMM_APPS[c]; ficheApp(l[0], l.slice(1)); }});
   $('zvList').innerHTML=as.map(a=>`<button class="chip" data-a="${a.id}"><span class="dot" style="background:${stage('a:'+a.id)?'var(--s'+stage('a:'+a.id)+')':'#ddd5cb'}"></span>${esc(a.nom)}</button>`).join('');
 }
 $('zvList').addEventListener('click', e=>{ const b=e.target.closest('[data-a]'); if(b) ficheApp(ABY[b.dataset.a]); });
-$('zvBack').onclick=()=>{ zoneOpen=null; renderCarte(); };
-$('regSeg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; region=b.dataset.r; zoneOpen=null; S.opt.region=region; save(); renderCarte(); });
+$('zvBack').onclick=()=>{ regionOpen=ZBY[zoneOpen].region; zoneOpen=null; renderCarte(); };
+$('ovBack').onclick=()=>{ regionOpen=null; renderCarte(); };
 $('expBtn').onclick=()=>start('exp');
 
 /* --- Jeux --- */
@@ -401,8 +514,9 @@ const MODES = [
   {id:'vin', t:'De la vigne au verre', d:'Remets les étapes de la vinification dans l\u2019ordre'},
 ];
 let jeuReg = S.opt.jeuReg || 'Tout';
+if(jeuReg!=='Tout' && !RBY[jeuReg]) jeuReg=(REGIONS.find(r=>r.nom===jeuReg)||{id:'Tout'}).id; // ancien format : le nom
 function renderJeux(){
-  [...$('jeuReg').children].forEach(b=>b.classList.toggle('on', b.dataset.r===jeuReg));
+  $('jeuReg').innerHTML=[{id:'Tout', nom:'Tout'}, ...PLAYABLE].map(r=>`<button data-r="${r.id}" class="${r.id===jeuReg?'on':''}">${esc(r.nom)}</button>`).join('');
   $('modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m.id]}</svg><span><b>${m.t}</b><small>${m.d}</small></span></button>`).join('');
 }
 $('jeuReg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; jeuReg=b.dataset.r; S.opt.jeuReg=jeuReg; save(); renderJeux(); });
@@ -416,12 +530,12 @@ function anecdotes(){
   return L;
 }
 function renderCarnet(){
-  $('cepList').innerHTML=CEPS.map(c=>`<button class="row" data-c="${c.id}"><span style="display:flex;gap:12px;align-items:center"><span class="dot ${c.couleur}"></span><span><b>${esc(c.nom)}</b><small>${cepRegions(c).join(', ')}${c.alias.length?' · aussi '+esc(c.alias.join(', ')):''}</small></span></span><span class="mini"><i style="width:${lvl('c:'+c.id)*20}%"></i></span></button>`).join('');
+  $('cepList').innerHTML=CEPS.map(c=>`<button class="row" data-c="${c.id}"><span style="display:flex;gap:12px;align-items:center"><span class="dot ${c.couleur}"></span><span><b>${esc(c.nom)}</b><small>${cepRegions(c).map(r=>RBY[r].nom).join(', ')}${c.alias.length?' · aussi '+esc(c.alias.join(', ')):''}</small></span></span><span class="mini"><i style="width:${score('c:'+c.id)}%"></i></span></button>`).join('');
   const all=anecdotes(), got=all.filter(x=>S.anec[x.k]);
   $('anecN').textContent=`· ${got.length} / ${all.length}`;
   $('anecList').innerHTML = got.length ? got.map((x,i)=>`<button class="row" data-x="${i}"><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('') : '<p class="muted" style="margin:0;font-size:14px">Les anecdotes se débloquent quand tu rencontres une appellation ou un cépage en jouant.</p>';
   $('anecList').onclick=e=>{ const b=e.target.closest('[data-x]'); if(b) got[+b.dataset.x].open(); };
-  $('vinList').innerHTML=['rouge','blanc'].map(t=>`<button class="row" data-v="${t}"><span><b>${esc(VINIF[t].titre)}</b><small>${VINIF[t].etapes.map(e=>e.nom).join(' → ')}</small></span><span class="mini"><i style="width:${lvl('v:'+t)*20}%"></i></span></button>`).join('');
+  $('vinList').innerHTML=['rouge','blanc'].map(t=>`<button class="row" data-v="${t}"><span><b>${esc(VINIF[t].titre)}</b><small>${VINIF[t].etapes.map(e=>e.nom).join(' → ')}</small></span><span class="mini"><i style="width:${score('v:'+t)}%"></i></span></button>`).join('');
 }
 $('cepList').addEventListener('click', e=>{ const b=e.target.closest('[data-c]'); if(b) ficheCep(CBY[b.dataset.c]); });
 $('vinList').addEventListener('click', e=>{ const b=e.target.closest('[data-v]'); if(b) ficheVin(b.dataset.v); });
@@ -432,12 +546,13 @@ function openSheet(html){ $('pane').innerHTML='<div class="grab"></div>'+html; $
 function closeSheet(){ $('sheet').classList.add('hidden'); sheetOpen=false; if(onSheetClose){ const f=onSheetClose; onSheetClose=null; f(); } }
 let onSheetClose=null;
 $('sheet').addEventListener('click', e=>{ if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet(); const c=e.target.closest('[data-fc]'); if(c) return ficheCep(CBY[c.dataset.fc]); const a=e.target.closest('[data-fa]'); if(a) return ficheApp(ABY[a.dataset.fa]); });
-const mastChip = k => `<span class="chip">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${S.seen[k]?' · '+lvl(k)+'/5':''}</span>`;
+const mastChip = k => `<span class="chip" title="${esc(nextTxt(k))}">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${seen(k)?' · '+score(k)+' / 100':''}</span>`;
+const nextLine = k => seen(k) ? `<p class="muted" style="font-size:12.5px;margin:6px 0 0;text-align:right">${esc(nextTxt(k)[0].toUpperCase()+nextTxt(k).slice(1))}</p>` : '';
 const closeBtn = '<button class="close back" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button>';
 function ficheApp(a, also=[]){
   const z=ZBY[a.zone];
-  openSheet(`<div class="ftop">${closeBtn}${mastChip('a:'+a.id)}</div>
-  <div class="eyebrow" style="margin-top:6px">${esc(a.region)} · ${esc(z.nom)}</div>
+  openSheet(`<div class="ftop">${closeBtn}${mastChip('a:'+a.id)}</div>${nextLine('a:'+a.id)}
+  <div class="eyebrow" style="margin-top:6px">${esc(RBY[a.region].nom)} · ${esc(z.nom)}</div>
   <h2 style="font-size:32px;margin-top:4px">${esc(a.nom)}</h2>
   <div class="chips" style="margin-top:12px">${a.couleurs.map(c=>`<span class="chip line">${COULEUR[c]}</span>`).join('')}</div>
   <div class="section-t">Cépages</div>
@@ -452,7 +567,7 @@ const LEAF = `<svg class="leaf" width="230" height="120" viewBox="0 0 300 172" f
 const dots = n => `<span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
 function ficheCep(c){
   const as=APPS.filter(a=>a.ceps.includes(c.id));
-  openSheet(`<div class="ftop">${closeBtn}${mastChip('c:'+c.id)}</div>${LEAF}
+  openSheet(`<div class="ftop">${closeBtn}${mastChip('c:'+c.id)}</div>${nextLine('c:'+c.id)}${LEAF}
   <h2 style="font-size:32px;margin-top:8px">${esc(c.nom)}</h2>
   <p class="muted" style="margin:6px 0 0;font-size:14px">Cépage ${c.couleur}${c.alias.length?' · aussi appelé '+esc(c.alias.join(', ')):''}</p>
   <div class="section-t">Profil</div>
@@ -467,6 +582,13 @@ function ficheVin(t){
   openSheet(`<div class="ftop">${closeBtn}${mastChip('v:'+t)}</div><h2 style="margin-top:8px">${esc(VINIF[t].titre)}</h2>
   <ol style="padding-left:20px;margin:16px 0 0;display:flex;flex-direction:column;gap:12px">${VINIF[t].etapes.map(e=>`<li><b>${esc(e.nom)}</b><br><span class="muted" style="font-size:14px;line-height:1.5">${esc(e.texte)}</span></li>`).join('')}</ol>`);
 }
+function ficheRegion(r){
+  openSheet(`<div class="ftop">${closeBtn}<span class="chip line">Bientôt</span></div>
+  <div class="eyebrow" style="margin-top:6px">${esc(r.pays)} · Étape ${r.ordre} sur ${REGIONS.length}</div>
+  <h2 style="font-size:32px;margin-top:4px">${esc(r.nom)}</h2>
+  <p style="line-height:1.5;margin:12px 0 0">${esc(r.accroche)}</p>
+  <p class="muted" style="font-size:14px;line-height:1.5;margin:12px 0 0">Ses appellations arrivent bientôt dans le jeu. En attendant, la Bourgogne et la Savoie t\u2019attendent.</p>`);
+}
 function ficheFor(x){ return x.type==='a' ? ()=>ficheApp(ABY[x.id]) : x.type==='c' ? ()=>ficheCep(CBY[x.id]) : ()=>ficheVin(x.id); }
 
 /* =================== PARTIE =================== */
@@ -474,18 +596,20 @@ let G=null, timer=null;
 const TOTALS={loc:10, qui:5, deg:6, vin:1, exp:8};
 function plan(mode, reg){
   const as=appsOf(reg), cs=CEPS.filter(c=>reg==='Tout'||cepRegions(c).includes(reg)), ds=DEG.filter(d=>reg==='Tout'||ABY[d.app].region===reg);
-  const loc=n=>pickW(as, a=>'a:'+a.id, n).map(a=>({k:'loc', a}));
-  const qui=n=>pickW(cs, c=>'c:'+c.id, n).map(c=>({k:'qui', c}));
-  const deg=n=>pickW(ds, d=>'d:'+d.id, n).map(d=>({k:'deg', d}));
+  // « Proche de ce que tu connais » : une zone où tu as déjà situé une appellation, un cépage déjà rencontré
+  const zonesVues=new Set(APPS.filter(a=>seen('a:'+a.id)).map(a=>a.zone));
+  const loc=n=>pickW(as, a=>'a:'+a.id, n, a=>zonesVues.has(a.zone)).map(a=>({k:'loc', a}));
+  const qui=n=>pickW(cs, c=>'c:'+c.id, n, c=>APPS.some(a=>a.ceps.includes(c.id) && seen('a:'+a.id))).map(c=>({k:'qui', c}));
+  const deg=n=>pickW(ds, d=>'d:'+d.id, n, d=>seen('c:'+d.cepage)).map(d=>({k:'deg', d}));
   const triv=n=>{ const all=['rouge','blanc'].flatMap(t=>VINIF[t].etapes.map((e,i)=>({t,i,e}))); return pickW(all, x=>'s:'+x.t+':'+x.i, n).map(x=>({k:'triv', ...x})); };
   if(mode==='loc') return loc(TOTALS.loc);
   if(mode==='qui') return qui(TOTALS.qui);
   if(mode==='deg') return deg(TOTALS.deg);
-  if(mode==='vin') return [{k:'vin', t: lvl('v:rouge')<=lvl('v:blanc') ? 'rouge' : 'blanc'}];
+  if(mode==='vin') return [{k:'vin', t: score('v:rouge')<=score('v:blanc') ? 'rouge' : 'blanc'}];
   return shuffle([...loc(3), ...qui(2), ...deg(2), ...triv(1)]);
 }
 function start(mode, reg){
-  reg = reg || region;
+  reg = reg || 'Tout';
   const qs=plan(mode, mode==='exp'?'Tout':reg);
   G={mode, reg, qs, i:0, score:0, ok:0, seen:[], newAnec:[]};
   show('game'); next();
@@ -508,6 +632,15 @@ function verdict(root, ok, title, text, fiche, auto){
   if(fiche) div.querySelector('[data-f]').onclick=()=>{ clearTimeout(timer); onSheetClose=null; fiche(); };
   if(auto) timer=setTimeout(()=>{ if(!sheetOpen) next(); }, 2200);
 }
+
+// Propositions de réponse, repérées par une lettre
+const optsHtml = (labels, attr) => `<div class="ans-t">Ta réponse</div><div class="opts">${labels.map((t,i)=>`<button class="opt" ${attr}="${i}"><i>${'ABCDEFGH'[i]}</i><span>${esc(t)}</span></button>`).join('')}</div>`;
+const ICO = {
+  robe:'<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>',
+  nez:'<path d="M4 8c2.7-2 5.3 2 8 0s5.3-2 8 0M4 13c2.7-2 5.3 2 8 0s5.3-2 8 0M4 18c2.7-2 5.3 2 8 0"/>',
+  bouche:'<path d="M3 12c3-3.2 6-4 9-2 3-2 6-1.2 9 2-3 4-6 5.5-9 5.5S6 16 3 12z"/><path d="M3 12h18"/>',
+};
+const ico = n => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
 
 /* --- Où est-ce ? --- */
 function askLoc(q){
@@ -536,8 +669,8 @@ function askQui(q){
   const pts=()=>Math.max(10, 50-shown*10);
   const render=()=>{
     $('q').innerHTML=`<div class="eyebrow qk">Qui suis-je ? · Cépage</div><h2>Trouve le cépage avec le moins d\u2019indices possible</h2>
-    <ol class="clues">${c.indices.slice(0,shown).map((t,i)=>`<li><span>${i+1}</span>${esc(t)}</li>`).join('')}${shown<c.indices.length&&!done?`<li class="lock">Indice ${shown+1} · −10 points<button class="btn ghost small" id="reveal">Révéler</button></li>`:''}</ol>
-    <div class="field"><label for="ans">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom du cépage"><div class="sugg" id="sugg"></div></div>
+    <div class="stem"><ol class="clues">${c.indices.slice(0,shown).map((t,i)=>`<li><span>${i+1}</span>${esc(t)}</li>`).join('')}${shown<c.indices.length&&!done?`<li class="lock">Indice ${shown+1} · −10 points<button class="btn ghost small" id="reveal">Révéler</button></li>`:''}</ol></div>
+    <div class="field"><label for="ans" class="ans-t" style="margin-bottom:10px">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom du cépage"><div class="sugg" id="sugg"></div></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:14px"><b>${pts()}</b> <span class="muted">points en jeu</span></span><span style="display:flex;gap:8px"><button class="btn ghost small" id="pass">Je ne sais pas</button><button class="btn small" id="go">Valider</button></span></div>`;
     const inp=$('ans');
     if($('reveal')) $('reveal').onclick=()=>{ shown++; render(); };
@@ -559,13 +692,14 @@ function askQui(q){
 /* --- Dégustation à l'aveugle --- */
 function askDeg(q){
   const d=q.d, col=CBY[d.cepage].couleur;
-  const others=shuffle(DEG.filter(x=>x!==d && CBY[x.cepage].couleur===col)).slice(0,3);
-  const opts=shuffle([d,...others]);
-  $('q').innerHTML=`<div class="eyebrow qk">Dégustation à l\u2019aveugle</div><h2>De quel vin s\u2019agit-il ?</h2>
-  <div class="taste"><div><span>Robe</span>${esc(d.robe)}</div><div><span>Nez</span>${esc(d.nez)}</div><div><span>Bouche</span>${esc(d.bouche)}</div></div>
-  <div class="opts">${opts.map(o=>`<button class="opt" data-d="${o.id}">${esc(o.vin)}</button>`).join('')}</div>`;
-  $('q').querySelector('.opts').onclick=e=>{ const b=e.target.closest('[data-d]'); if(!b||b.disabled) return;
-    const ok=b.dataset.d===d.id; [...$('q').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(x.dataset.d===d.id) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
+  // Quatre propositions : d'abord des vins de la même couleur, complétées par d'autres s'il en manque
+  const same=shuffle(DEG.filter(x=>x!==d && CBY[x.cepage].couleur===col)), other=shuffle(DEG.filter(x=>CBY[x.cepage].couleur!==col));
+  const opts=shuffle([d, ...[...same, ...other].slice(0,3)]);
+  $('q').innerHTML=`<div class="eyebrow qk">Dégustation à l’aveugle</div><h2>De quel vin s’agit-il ?</h2>
+  <div class="stem taste">${[['robe','Robe',d.robe],['nez','Nez',d.nez],['bouche','Bouche',d.bouche]].map(([i,t,v])=>`<div>${ico(i)}<p style="margin:0"><span>${t}</span>${esc(v)}</p></div>`).join('')}</div>
+  ${optsHtml(opts.map(o=>o.vin), 'data-i')}`;
+  $('q').querySelector('.opts').onclick=e=>{ const b=e.target.closest('.opt'); if(!b||b.disabled) return;
+    const ok=opts[+b.dataset.i]===d; [...$('q').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(opts[+x.dataset.i]===d) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
     credit('d:'+d.id, ok); credit('c:'+d.cepage, ok); meet('c', d.cepage); meet('a', d.app); if(ok) G.score+=20;
     verdict($('q'), ok, ok?'Belle déduction !':`C\u2019était : ${d.vin}.`, esc(d.pourquoi), ()=>ficheCep(CBY[d.cepage]), false); };
 }
@@ -573,7 +707,7 @@ function askDeg(q){
 /* --- Question sur une étape (Expédition) --- */
 function askTriv(q){
   const e=q.e, opts=shuffle([e.ok, ...e.ko]);
-  $('q').innerHTML=`<div class="eyebrow qk">De la vigne au verre · ${q.t==='rouge'?'Rouge':'Blanc'} · ${esc(e.nom)}</div><h2>${esc(e.q)}</h2><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  $('q').innerHTML=`<div class="eyebrow qk">De la vigne au verre · ${q.t==='rouge'?'Rouge':'Blanc'}</div><div class="stem"><div class="eyebrow" style="color:var(--acc);font-weight:600;margin-bottom:6px">${esc(e.nom)}</div><h2>${esc(e.q)}</h2></div>${optsHtml(opts, 'data-i')}`;
   $('q').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
     const ok=opts[+b.dataset.i]===e.ok; [...$('q').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(opts[+x.dataset.i]===e.ok) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
     credit('s:'+q.t+':'+q.i, ok); if(ok) G.score+=10;
@@ -598,7 +732,7 @@ function askVin(q){
   };
   const askStep=i=>{
     const e=steps[i], opts=shuffle([e.ok,...e.ko]);
-    $('vq').innerHTML=`<div class="fb" style="margin-top:0"><div class="v">${esc(e.nom)}</div><p>${esc(e.texte)}</p><p style="color:var(--ink);font-weight:500;margin-top:12px">${esc(e.q)}</p><div class="opts" style="margin-top:10px">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div></div>`;
+    $('vq').innerHTML=`<div><div class="stem" style="margin-top:0"><div class="eyebrow" style="color:var(--acc);font-weight:600;margin-bottom:6px">${esc(e.nom)}</div><p style="margin:0;line-height:1.5;font-size:14px">${esc(e.texte)}</p><p style="margin:10px 0 0;font-weight:600">${esc(e.q)}</p></div>${optsHtml(opts, 'data-j')}</div>`;
     $('vq').querySelector('.opts').onclick=ev=>{ const b=ev.target.closest('.opt'); if(!b||b.disabled) return;
       const ok=opts[+b.dataset.j]===e.ok; if(!ok) errors++; else G.score+=5;
       [...$('vq').querySelectorAll('.opt')].forEach(x=>{ x.disabled=true; if(opts[+x.dataset.j]===e.ok) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
@@ -651,6 +785,7 @@ if(NATIVE){
     else if(!$('game').classList.contains('hidden')) $('quit').click();
     else if(!$('end').classList.contains('hidden') || tab!=='carte') goTab('carte');
     else if(zoneOpen) $('zvBack').click();
+    else if(regionOpen) $('ovBack').click();
     else App.exitApp();
   });
   // Barre d'état blanche, icônes sombres
